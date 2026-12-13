@@ -131,6 +131,18 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | PDF | Presentation day · assessment · C adapted · fillable, 3 criteria and word choices | [File](s21-22-presentation-day/PRESENTATION_ASSESSMENT_C_adapted.pdf) |
 | PDF | Oral presentations · class grid · teacher · levels NA–AE, with the session 6 rubric | [File](s21-22-presentation-day/ASSESSMENT_GRID_teacher.pdf) |
 
+## Extra practice · Prepositions and directions
+
+| Type | Material | Link |
+| --- | --- | --- |
+| PDF | Prepositions of place · A · fillable, ball and box pictures | [File](extra-practice/PREPOSITIONS_OF_PLACE_A.pdf) |
+| PDF | Prepositions of place · B accessible · fillable, with Catalan support | [File](extra-practice/PREPOSITIONS_OF_PLACE_B_accessible.pdf) |
+| PDF | Prepositions of place · C adapted · fillable, 6 prepositions | [File](extra-practice/PREPOSITIONS_OF_PLACE_C_adapted.pdf) |
+| PDF | Giving directions practice booklet · A · fillable, on the class town map | [File](extra-practice/GIVING_DIRECTIONS_PRACTICE_A.pdf) |
+| PDF | Giving directions practice booklet · B accessible · fillable, with Catalan support | [File](extra-practice/GIVING_DIRECTIONS_PRACTICE_B_accessible.pdf) |
+| PDF | Giving directions practice booklet · C adapted · fillable, choices to circle | [File](extra-practice/GIVING_DIRECTIONS_PRACTICE_C_adapted.pdf) |
+| PDF | Giving directions dossier · D pictograms · 20 pages, colour, copy and trace | [File](extra-practice/GIVING_DIRECTIONS_DOSSIER_D_pictograms.pdf) |
+
 ## Whole scenario · Grammar and games
 
 | Type | Material | Link |
