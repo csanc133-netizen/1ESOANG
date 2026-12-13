@@ -101,6 +101,16 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | PDF | Word search: places in a city · B accessible | [File](s17-city-taboo-directions/WORD_SEARCH_PLACES_B_accessible.pdf) |
 | PDF | Word search: places in a city · C adapted | [File](s17-city-taboo-directions/WORD_SEARCH_PLACES_C_adapted.pdf) |
 
+## Sessions 18–19 · Make your presentation
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Sessions 18–19: Make your presentation · Canva workshop and script, with notes for the teacher | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s18-19-canva-and-script/slides/) |
+| PDF | Make your slides in Canva · guide · the 8 slides, a good slide, Canva step by step | [File](s18-19-canva-and-script/CANVA_GUIDE.pdf) |
+| PDF | My presentation script · A · fillable | [File](s18-19-canva-and-script/PRESENTATION_SCRIPT_A.pdf) |
+| PDF | My presentation script · B accessible · fillable, with examples | [File](s18-19-canva-and-script/PRESENTATION_SCRIPT_B_accessible.pdf) |
+| PDF | My presentation script · C adapted · fillable, 6 slides with word banks | [File](s18-19-canva-and-script/PRESENTATION_SCRIPT_C_adapted.pdf) |
+
 ## Whole scenario · Grammar and games
 
 | Type | Material | Link |
