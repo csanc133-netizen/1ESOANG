@@ -111,6 +111,16 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | PDF | My presentation script · B accessible · fillable, with examples | [File](s18-19-canva-and-script/PRESENTATION_SCRIPT_B_accessible.pdf) |
 | PDF | My presentation script · C adapted · fillable, 6 slides with word banks | [File](s18-19-canva-and-script/PRESENTATION_SCRIPT_C_adapted.pdf) |
 
+## Session 20 · Practice presentations
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Session 20: Practice presentations · groups, feedback and pronunciation, with notes for the teacher | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s20-practice-presentations/slides/) |
+| PDF | Practice feedback · A · fillable, 3 feedback cards + my plan | [File](s20-practice-presentations/PRACTICE_FEEDBACK_A.pdf) |
+| PDF | Practice feedback · B accessible · fillable, with Catalan support | [File](s20-practice-presentations/PRACTICE_FEEDBACK_B_accessible.pdf) |
+| PDF | Practice feedback · C adapted · fillable, faces and word choices | [File](s20-practice-presentations/PRACTICE_FEEDBACK_C_adapted.pdf) |
+| PDF | Observation grid · teacher · formative, no mark | [File](s20-practice-presentations/OBSERVATION_GRID_teacher.pdf) |
+
 ## Whole scenario · Grammar and games
 
 | Type | Material | Link |
