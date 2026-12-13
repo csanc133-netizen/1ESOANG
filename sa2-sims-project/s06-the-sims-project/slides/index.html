@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sims Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>*,*::before,*::after{margin:0;box-sizing:border-box}</style>
+<style>:root{--ink:#0E2A23;--soft:#3E5A52;--mint:#E9F7F1;--sky:#CFEAF8;--yel:#FFC93C;--card:#FBFDFC;--line:#B9D8CC;--noun:#8A5A2B}
+body{font-family:'Atkinson Hyperlegible',Arial,sans-serif;color:#0E2A23}
+section{padding:128px;background:#E9F7F1;color:#0E2A23;display:flex;flex-direction:column;counter-increment:page}
+section.sky{background:#CFEAF8}
+section.yel{background:#FFC93C}
+.d,h1,h2,h3{font-family:'Lilita One',Arial,sans-serif;font-weight:400;color:#0E2A23}
+h1{font-size:144px;line-height:1}
+h2{font-size:72px;line-height:1.05;margin-bottom:56px}
+h3{font-size:44px;line-height:1.1}
+p{font-size:32px;line-height:1.4}
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#3E5A52;margin-bottom:20px}
+.lead{font-size:44px;line-height:1.3}
+.small{font-size:24px;color:#3E5A52}
+.skyline{position:absolute;left:0;bottom:0;width:1920px;height:220px;object-fit:cover}
+.pagenum{position:absolute;right:128px;bottom:56px;width:200px;text-align:right;font-size:24px;font-weight:700;color:#3E5A52}
+/* cover */
+.cover{padding:128px 128px 260px}
+.cover .row{display:flex;gap:72px;align-items:center;flex:1}
+.cover .txt{flex:1}
+.cover .txt .lead{margin-top:32px;color:#0E2A23}
+.cover .pic{width:760px;height:380px;border:4px solid #0E2A23;border-radius:28px;object-fit:cover}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:36px 32px;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 0 #0E2A23}
+.card .num{font-family:'Lilita One',Arial,sans-serif;font-size:72px;line-height:1;color:#0E2A23}
+.card .when{font-size:24px;font-weight:700;color:#3E5A52}
+.card .txt{font-size:28px;line-height:1.35;color:#0E2A23}
+.card .tag{font-size:24px;font-weight:700;color:#FBFDFC;background:#0E2A23;border-radius:999px;padding:6px 18px;align-self:flex-start}
+.pill{font-size:28px;font-weight:700;background:#FFC93C;color:#0E2A23;border:3px solid #0E2A23;border-radius:999px;padding:10px 28px;align-self:flex-start}
+/* statement */
+.big{font-family:'Lilita One',Arial,sans-serif;font-size:144px;line-height:1;color:#0E2A23}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;flex:1;align-items:center}
+.datebox{background:#FBFDFC;border:4px solid #0E2A23;border-radius:32px;padding:56px;display:flex;flex-direction:column;gap:20px;box-shadow:0 10px 0 #0E2A23}
+.datebox .lab{font-size:32px;font-weight:700;color:#3E5A52}
+/* table */
+.cal{width:100%;font-size:28px;color:#0E2A23}
+.cal th{background:#0E2A23;color:#FBFDFC}
+.cal td{background:#FBFDFC}
+.cal .key td{background:#FFC93C;font-weight:700}
+/* lists */
+.checks{display:flex;flex-direction:column;gap:22px}
+.check{display:flex;gap:24px;align-items:flex-start}
+.check x-icon{width:44px;height:44px;color:#0E2A23;flex:none}
+.check p{font-size:32px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;flex:1}
+.panel{background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:20px}
+.word{font-family:'Lilita One',Arial,sans-serif;font-size:32px;color:#8A5A2B}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.card,.datebox,.check,.panel{animation:rise 500ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+.card h3{font-size:40px}
+.pic2{width:100%;height:100%;object-fit:cover;border:4px solid #0E2A23;border-radius:28px}
+.pages{width:100%;font-size:28px;color:#0E2A23}
+.pages th{background:#0E2A23;color:#FBFDFC}
+.pages td{background:#FBFDFC}
+.cal{font-size:26px}
+.yel .datebox .big{font-size:120px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
+.qcard{background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:32px 36px;display:flex;gap:24px;align-items:flex-start;box-shadow:0 8px 0 #0E2A23;animation:rise 500ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+.qcard .n{font-family:'Lilita One',Arial,sans-serif;font-size:56px;line-height:1;color:#0E2A23;width:48px;flex:none}
+.qcard p{font-size:32px}
+.today{padding:128px 128px 260px}
+.steps{display:flex;flex-direction:column;gap:20px}
+.example{background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:36px 40px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 0 #0E2A23}
+.example p{font-size:28px;line-height:1.35}
+.example .k{font-weight:700;color:#3E5A52}
+.fill{flex:1}
+.cards.fill .card{padding:44px 36px}
+.cards.fill .num{font-size:120px}
+.cards.fill .txt{font-size:32px;margin-top:auto}
+.cards.fill .tag{margin-top:8px}
+.grid2.fill{align-content:space-evenly}
+.grid2.fill .check p{font-size:36px}
+.grid2.fill .qcard p{font-size:36px}
+.grid2.fill .qcard{padding:44px 40px}
+.grid2.rows{grid-template-rows:1fr 1fr;align-content:stretch}
+.grid2.rows .qcard{align-items:center}
+.grid2.fill .qcard .n{font-size:80px;width:64px}
+</style>
+<style>
+html,body{margin:0;height:100%;background:#0E2A23;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute!important;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none!important;overflow:hidden}
+#stage>section.on{display:flex!important}
+#stage aside{display:none}
+x-icon{display:inline-flex;width:1em;height:1em;color:inherit;flex:none}
+x-icon svg{width:100%;height:100%}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,42,35,.82);color:#E9F7F1;
+ font:600 14px 'Atkinson Hyperlegible',Arial,sans-serif;border-radius:999px;padding:6px 10px;opacity:0;transition:opacity .25s;z-index:10}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{background:#E9F7F1;color:#0E2A23;border:0;border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #FFC93C}
+#notes{position:fixed;right:16px;top:16px;width:min(440px,40vw);max-height:70vh;overflow:auto;background:#FBFDFC;color:#0E2A23;border:3px solid #0E2A23;
+ border-radius:14px;padding:16px 18px;font:16px/1.45 'Atkinson Hyperlegible',Arial,sans-serif;display:none;z-index:11;box-shadow:0 6px 0 #0E2A23}
+#notes.on{display:block}
+#notes b{display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="The Sims Project">
+<section id="cover" class="sky cover" data-transition="fade">
+<img class="skyline" src="img/skyline.png" alt="">
+<div class="row">
+<div class="txt">
+<p class="eyebrow">1r ESO · English · Learning scenario 2</p>
+<h1>The Sims Project</h1>
+<p class="lead">Create two Sims, their house and their city. Then present them to the class!</p>
+</div>
+<img class="pic" src="img/house.jpg" alt="Drawing of a house with its rooms, a garage and a garden">
+</div>
+<aside>Welcome to the second term project. Ask: who plays The Sims? What can you do in the game? (create people, build houses, live a life). Today we start our own version in English.</aside>
+</section>
+
+<section id="project" data-transition="fade">
+<p class="eyebrow">The project</p>
+<h2>You are a Sims designer!</h2>
+<div class="two">
+<div class="checks">
+<div class="check" style="--i:0"><x-icon name="Users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><p>You create <b>two Sims</b>: two people who live together.</p></div>
+<div class="check" style="--i:1"><x-icon name="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></x-icon><p>You design <b>their house</b> and <b>their city</b>.</p></div>
+<div class="check" style="--i:2"><x-icon name="Book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></x-icon><p>You write everything in <b>your dossier</b>, step by step.</p></div>
+<div class="check" style="--i:3"><x-icon name="Star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></x-icon><p>At the end, you <b>present</b> your project in English with Canva slides.</p></div>
+<p class="pill" style="margin-top:12px">You work on your own</p>
+</div>
+<img class="pic2" src="img/living.jpg" alt="Drawing of a living room with an armchair, a sofa, a desk and a computer">
+</div>
+<aside>Individual project. Each student creates two Sims who live together (family, friends or flatmates).</aside>
+</section>
+
+<section id="steps" data-transition="fade">
+<p class="eyebrow">The project</p>
+<h2>Five steps</h2>
+<div class="cards fill">
+<div class="card" style="--i:0"><p class="num">1</p><h3>My Sims</h3><p class="when">19 January</p><p class="txt">Looks, clothes, personality and hobbies</p></div>
+<div class="card" style="--i:1"><p class="num">2</p><h3>Their day</h3><p class="when">20 January</p><p class="txt">A daily routine with the times</p></div>
+<div class="card" style="--i:2"><p class="num">3</p><h3>Their house</h3><p class="when">9 February</p><p class="txt">A plan and a description of the rooms</p></div>
+<div class="card" style="--i:3"><p class="num">4</p><h3>Their city</h3><p class="when">10 and 16 February</p><p class="txt">A map, places, the mayor and directions</p></div>
+<div class="card" style="--i:4"><p class="num">5</p><h3>Present it!</h3><p class="when">9–10 March</p><p class="txt">Canva slides and a talk to the class</p></div>
+</div>
+<aside>Each step has its own pages in the dossier. Between the steps we learn the language we need: furniture, types of houses, there is / there are, prepositions, places in a city and directions.</aside>
+</section>
+
+<section id="dossier" data-transition="fade">
+<p class="eyebrow">Your dossier</p>
+<h2>Everything goes in your dossier</h2>
+<div class="two">
+<table class="pages">
+<tr><th style="width:24%">Pages</th><th>What’s inside</th></tr>
+<tr><td>1–2</td><td>Cover and my project plan</td></tr>
+<tr><td>3</td><td>Meet my Sims (today!)</td></tr>
+<tr><td>4–6</td><td>Sim profiles and description</td></tr>
+<tr><td>7–8</td><td>Their daily routine</td></tr>
+<tr><td>9–10</td><td>The Sims’ house</td></tr>
+<tr><td>11–13</td><td>The Sims’ city</td></tr>
+<tr><td>14</td><td>Where did I find it? (sources)</td></tr>
+<tr><td>15–16</td><td>Learning diary · Get ready to present</td></tr>
+</table>
+<div class="panel" style="--i:1">
+<h3>Remember</h3>
+<div class="check"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon><p>Bring it to <b>every</b> English class.</p></div>
+<div class="check"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon><p>Use the <b>model texts</b> and the word banks.</p></div>
+<div class="check"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon><p>Tick your calendar when you finish a session.</p></div>
+<div class="check"><x-icon name="Clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></x-icon><p>Hand it in on <b>16 February</b>.</p></div>
+</div>
+</div>
+<aside>Hand out the dossiers now: version A for most of the class, B and C for the students who need them. Show the calendar on page 2.</aside>
+</section>
+
+<section id="calendar" data-transition="fade">
+<p class="eyebrow">Calendar</p>
+<h2>Our sessions</h2>
+<table class="cal">
+<tr><th style="width:14%">Session</th><th style="width:24%">Date</th><th>What do we do?</th></tr>
+<tr><td>6</td><td>13 January</td><td>Meet the project · Phase 1: ideas for your Sims</td></tr>
+<tr><td>7</td><td>19 January</td><td>My Sims: looks, clothes, personality</td></tr>
+<tr><td>8</td><td>20 January</td><td>Their daily routine</td></tr>
+<tr><td>9</td><td>26 January</td><td>Written exam 1</td></tr>
+<tr><td>10–12</td><td>27 Jan – 3 Feb</td><td>Furniture, types of houses, there is / there are, prepositions</td></tr>
+<tr><td>13</td><td>9 February</td><td>Their house</td></tr>
+<tr class="key"><td>14–15</td><td>10 and 16 February</td><td>Their city · Hand in your dossier on 16 February</td></tr>
+<tr><td>16–17</td><td>17 and 23 February</td><td>Written exam 2 · Taboo game</td></tr>
+<tr><td>18–20</td><td>24 Feb – 3 Mar</td><td>Canva slides, your script and practice</td></tr>
+<tr class="key"><td>21–22</td><td>9 and 10 March</td><td>Oral presentations</td></tr>
+</table>
+<aside>The same calendar is on page 2 of the dossier, with a box to tick after each session.</aside>
+</section>
+
+<section id="dates" class="yel" data-transition="fade">
+<p class="eyebrow" style="color:#0E2A23">Write them in your diary!</p>
+<h2>Two important dates</h2>
+<div class="split">
+<div class="datebox" style="--i:0"><p class="lab">Hand in your dossier</p><p class="big">16 Feb</p><p>Session 15</p></div>
+<div class="datebox" style="--i:1"><p class="lab">Oral presentations</p><p class="big">9–10 Mar</p><p>Sessions 21 and 22</p></div>
+</div>
+<aside>If a student is absent on the hand-in day, they bring the dossier the next English class.</aside>
+</section>
+
+<section id="assess" data-transition="fade">
+<p class="eyebrow">Assessment</p>
+<h2>How will my teacher assess me?</h2>
+<div class="cards c4 fill">
+<div class="card" style="--i:0"><x-icon name="Book" style="width:64px;height:64px;color:#0E2A23"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></x-icon><h3>Writing</h3><p class="txt">Your texts in the dossier: your Sims, their day, their house and their city.</p><p class="tag">CE5</p></div>
+<div class="card" style="--i:1"><x-icon name="Chat" style="width:64px;height:64px;color:#0E2A23"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></x-icon><h3>Speaking</h3><p class="txt">Your oral presentation and the speaking activities in class.</p><p class="tag">CE3</p></div>
+<div class="card" style="--i:2"><x-icon name="Search" style="width:64px;height:64px;color:#0E2A23"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></x-icon><h3>Sources</h3><p class="txt">You find pictures and information, check them and say where they come from.</p><p class="tag">CE6 · CD1</p></div>
+<div class="card" style="--i:3"><x-icon name="Lightbulb" style="width:64px;height:64px;color:#0E2A23"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg></x-icon><h3>Learning</h3><p class="txt">You make decisions, plan your work and learn from your mistakes.</p><p class="tag">CE3 · CPSAA5</p></div>
+</div>
+<p class="small" style="margin-top:32px">Levels: NA not achieved · AS satisfactory · AN good · AE excellent</p>
+<aside>The full teacher rubric uses these criteria with four levels. Reading and listening (CE2) is assessed in session 12.</aside>
+</section>
+
+<section id="excellent" data-transition="fade">
+<p class="eyebrow">Assessment</p>
+<h2>An excellent project…</h2>
+<div class="grid2 fill">
+<div class="check" style="--i:0"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>describes the Sims in detail, with the adjectives in the correct order.</p></div>
+<div class="check" style="--i:1"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>uses <b>he / she + -s</b>, the times and connectors in the routine.</p></div>
+<div class="check" style="--i:2"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>uses <b>there is / there are</b> and prepositions for the house and the city.</p></div>
+<div class="check" style="--i:3"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>is presented clearly: you look at the class and you don’t read.</p></div>
+<div class="check" style="--i:4"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>says where every picture and piece of information comes from.</p></div>
+<div class="check" style="--i:5"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>shows your decisions and how you fixed your mistakes in the learning diary.</p></div>
+</div>
+<aside>These are the AE (excellent) descriptors of the rubric in student words. Ask students to choose one they want to improve.</aside>
+</section>
+
+<section id="sources" data-transition="fade">
+<p class="eyebrow">Sources</p>
+<h2>Check it before you use it</h2>
+<div class="grid2 fill rows">
+<div class="qcard" style="--i:0"><p class="n">1</p><p><b>Who</b> made it? A school, a museum, a newspaper, an official website?</p></div>
+<div class="qcard" style="--i:1"><p class="n">2</p><p><b>When</b> was it made? Is the information new?</p></div>
+<div class="qcard" style="--i:2"><p class="n">3</p><p>Can I find the same information on <b>another</b> website?</p></div>
+<div class="qcard" style="--i:3"><p class="n">4</p><p>Can I <b>use</b> this picture? Is it free to use?</p></div>
+</div>
+<div style="display:flex;gap:28px;margin-top:48px;align-items:center">
+<p class="pill">Free pictures: Pixabay · Openverse · Canva · your own drawings</p>
+<p style="font-size:28px">Write it: <i>Picture: Pixabay</i></p>
+</div>
+<aside>Students write their sources on page 14 of the dossier. This is assessed in CE6 and CD1.</aside>
+</section>
+
+<section id="today" class="sky today" data-transition="fade">
+<img class="skyline" src="img/skyline.png" alt="">
+<p class="eyebrow">Today · Phase 1 · Dossier page 3</p>
+<h2>Meet my Sims</h2>
+<div class="two">
+<div class="steps">
+<div class="check" style="--i:0"><x-icon name="Book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></x-icon><p>Open your dossier at <b>page 3</b>.</p></div>
+<div class="check" style="--i:1"><x-icon name="Users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><p>Think of two Sims: name, age, job, looks, personality and hobbies.</p></div>
+<div class="check" style="--i:2"><x-icon name="Lightbulb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg></x-icon><p>Write <b>ideas</b>, not sentences.</p></div>
+<div class="check" style="--i:3"><x-icon name="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></x-icon><p>Decide: are they family, friends or flatmates? Why?</p></div>
+</div>
+<div class="example" style="--i:2">
+<h3>Example: Sim 1</h3>
+<p><span class="k">Name:</span> Leo Martin</p>
+<p><span class="k">Age:</span> 34</p>
+<p><span class="k">Job:</span> firefighter</p>
+<p><span class="k">Looks:</span> tall, short curly black hair</p>
+<p><span class="k">Personality:</span> brave, friendly, messy</p>
+<p><span class="k">Hobbies:</span> football, cooking, rock music</p>
+</div>
+</div>
+<aside>Give students about 15 minutes. Walk around and help with jobs and personality adjectives (word bank on page 3). Next session: Sim profiles on pages 4 and 5.</aside>
+</section>
+
+</main>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<nav id="bar" aria-label="Slide controls"><button id="bp" aria-label="Previous">◀</button><span id="cnt">1</span><button id="bn" aria-label="Next">▶</button><button id="bnotes">Notes (N)</button><button id="bfs">Full screen (F)</button></nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),S=[...stage.children],cnt=document.getElementById('cnt'),notes=document.getElementById('notes');
+let i=0;
+function frags(s){return [...s.querySelectorAll('.fragment')].map((f,k)=>({f,k,ix:f.dataset.fragmentIndex!==undefined?+f.dataset.fragmentIndex:null}))
+  .sort((a,b)=>((a.ix??a.k)-(b.ix??b.k))||a.k-b.k).map(o=>o.f)}
+function groups(s){const g=[];let last=null;frags(s).forEach(f=>{const ix=f.dataset.fragmentIndex;if(ix!==undefined&&ix===last&&g.length)g[g.length-1].push(f);else g.push([f]);last=ix});return g}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n,all){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  groups(s).forEach(g=>g.forEach(f=>{f.classList.toggle('visible',!!all);f.classList.remove('current-fragment')}));
+  s.classList.add('on');cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
+  const a=s.querySelector('aside');notes.innerHTML='<b>Notes · slide '+(i+1)+'</b>'+(a?a.innerHTML:'—')}
+function next(){const g=groups(S[i]),h=g.find(x=>!x[0].classList.contains('visible'));
+  if(h){S[i].querySelectorAll('.current-fragment').forEach(f=>f.classList.remove('current-fragment'));h.forEach(f=>f.classList.add('visible','current-fragment'))}
+  else if(i<S.length-1)show(i+1,false)}
+function prev(){const g=groups(S[i]).filter(x=>x[0].classList.contains('visible'));
+  if(g.length){g[g.length-1].forEach(f=>f.classList.remove('visible','current-fragment'))}else if(i>0)show(i-1,true)}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))if(e.key===' '||e.key==='Enter')return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1,true);
+  else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+stage.addEventListener('click',e=>{if(e.clientX<innerWidth/3)prev();else next()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null});
+document.getElementById('bp').onclick=prev;document.getElementById('bn').onclick=next;
+document.getElementById('bnotes').onclick=()=>notes.classList.toggle('on');
+document.getElementById('bfs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('resize',fit);fit();const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>

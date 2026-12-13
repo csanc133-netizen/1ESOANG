@@ -1,0 +1,197 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sims Warm-up Battle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* VOICE occasion: a classroom team game projected on the board
+   IDEA a block of flats at dusk: every window hides a question, open it and the light goes on
+   PICTURE the building facade with 28 windows, filling the left of the screen
+   COLOUR dusk navy sky, warm orange facade, lit windows in lamp yellow, team colours for scores
+   TYPE Fredoka for numbers and titles, Nunito for text
+   LAYOUT laptop: building left (about 65%), scoreboard right; phone: title, building, scores below */
+:root { color-scheme: dark; --sky1: #142038; --sky2: #2A4E86; --ink: #FFF8EE; --muted: #C9D4E6; --wall: #D9622A; --wall2: #B94E1D; --glass: #1F365A; --lit: #FFD36E; --card: #FFF8EE; --cardink: #1D2A47; --ok: #2E9E5B; --no: #C0392B; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: linear-gradient(180deg, var(--sky1), var(--sky2)); color: var(--ink); font: 16px/1.5 "Nunito", system-ui, sans-serif; overflow-x: clip; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--lit); outline-offset: 2px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-block: 18px 28px; padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+h1 { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; margin: 0; letter-spacing: -.01em; }
+header p { margin: 2px 0 0; color: var(--muted); font-weight: 700; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.tbtn { background: rgba(255,255,255,.12); color: var(--ink); border: 2px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px; }
+.tbtn:hover { background: rgba(255,255,255,.22); }
+main { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+
+/* building */
+.building { position: relative; padding: 0 0 0; }
+.roof { height: 22px; margin: 0 18px; background: var(--wall2); border-radius: 8px 8px 0 0; position: relative; }
+.roof::before { content: ""; position: absolute; right: 12%; bottom: 22px; width: 34px; height: 30px; background: var(--wall2); border-radius: 3px 3px 0 0; }
+.facade { background: var(--wall); border-radius: 6px 6px 0 0; padding: 18px; box-shadow: inset 0 -10px 0 rgba(0,0,0,.12); background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 2px, transparent 2px 26px); }
+.windows { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px 12px; }
+.win { aspect-ratio: 4 / 5; border-radius: 8px 8px 4px 4px; border: 4px solid #FFF1DE; background: linear-gradient(160deg, #2C4A78 0 45%, var(--glass) 45%); color: var(--ink); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: clamp(18px, 2.4vw, 30px); display: grid; place-items: center; position: relative; box-shadow: 0 5px 0 rgba(0,0,0,.18); transition: transform .12s; padding: 0; }
+.win::after { content: ""; position: absolute; left: -6px; right: -6px; bottom: -10px; height: 6px; background: #FFF1DE; border-radius: 2px; }
+.win:hover:not(:disabled) { transform: translateY(-3px); }
+.win:disabled { cursor: default; background: var(--lit); color: rgba(29,42,71,.55); box-shadow: 0 0 22px rgba(255,211,110,.55); }
+.win:disabled span { text-decoration: line-through; }
+.ground { height: 40px; background: #12233D; border-top: 6px solid #2D3F5C; display: flex; justify-content: center; }
+.door { width: 70px; height: 56px; margin-top: -56px; background: #6B3E1F; border: 4px solid #FFF1DE; border-bottom: 0; border-radius: 30px 30px 0 0; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; color: var(--muted); font-size: 14px; font-weight: 700; }
+
+/* scores */
+.panel { background: rgba(10, 18, 34, .55); border: 2px solid rgba(255,255,255,.18); border-radius: 18px; padding: 16px; }
+.panel h2 { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 10px; }
+.team { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; border: 2px solid transparent; }
+.team.turn { background: rgba(255,255,255,.12); border-color: var(--lit); }
+.team i { width: 14px; height: 14px; border-radius: 50%; }
+.team input { background: transparent; border: 0; border-bottom: 1px dashed rgba(255,255,255,.35); color: var(--ink); font: 800 17px "Nunito", sans-serif; padding: 2px 0; width: 100%; }
+.team b { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.turnlbl { font-size: 12px; font-weight: 900; color: var(--lit); grid-column: 2; margin-top: -4px; }
+.count { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-weight: 800; font-size: 14px; color: var(--muted); }
+.count button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: transparent; color: var(--ink); font-weight: 900; }
+.left { margin-top: 12px; color: var(--muted); font-weight: 700; font-size: 14px; }
+
+/* question card */
+.overlay { position: fixed; inset: 0; background: rgba(8, 14, 28, .72); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 10; }
+.card { width: min(860px, 100%); background: var(--card); color: var(--cardink); border-radius: 26px; padding: clamp(20px, 4vw, 40px); box-shadow: 0 10px 0 rgba(0,0,0,.25); animation: pop .25s ease-out; max-height: 100%; overflow: auto; }
+@keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+.ctop { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chip { font-weight: 900; font-size: 14px; border-radius: 999px; padding: 4px 14px; color: #fff; }
+.pts { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 22px; }
+.q { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: clamp(28px, 4.6vw, 52px); line-height: 1.12; margin: 18px 0 8px; }
+.who { font-weight: 800; color: #4A5570; margin: 0; }
+.ans { margin-top: 18px; background: #EAF0F9; border-radius: 14px; padding: 14px 18px; font-size: clamp(18px, 2.4vw, 24px); font-weight: 800; }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.btn { border: 0; border-radius: 14px; padding: 12px 20px; font-weight: 900; font-size: 18px; color: #fff; background: var(--cardink); }
+.btn.ok { background: var(--ok); } .btn.no { background: var(--no); } .btn.ghost { background: transparent; color: var(--cardink); border: 2px solid var(--cardink); }
+.power { text-align: center; }
+.power .big { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: clamp(44px, 8vw, 84px); margin: 10px 0 0; }
+.power p { font-size: 22px; font-weight: 800; margin: 6px 0 0; }
+.steal { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.confirm { margin-top: 10px; font-weight: 800; color: var(--lit); }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } .windows { gap: 10px 8px; } .facade { padding: 12px; } .win { border-width: 3px; } }
+@media (max-width: 480px) { .windows { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } .win { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div><h1>Sims Warm-up Battle</h1><p>Open a window, answer the question, win points for your team.</p></div>
+    <div class="tools"><button class="tbtn" id="newgame" type="button">New game</button></div>
+  </header>
+  <p class="confirm" id="confirmNew" hidden>Start a new game? Scores and windows reset. <button class="tbtn" id="yesNew" type="button">Yes, new game</button> <button class="tbtn" id="noNew" type="button">Cancel</button></p>
+  <main>
+    <section class="building" aria-label="Game board">
+      <div class="roof"></div>
+      <div class="facade"><div class="windows" id="windows"></div></div>
+      <div class="ground"></div>
+      <div class="legend"><span>28 windows: 24 questions and 4 surprises (Lucky +20, Steal 10, Oh no −10).</span></div>
+    </section>
+    <aside class="panel" aria-label="Scores">
+      <h2>Teams</h2>
+      <div id="teams"></div>
+      <div class="count">Teams: <button type="button" id="minus" aria-label="Fewer teams">−</button><span id="nteams">2</span><button type="button" id="plus" aria-label="More teams">+</button></div>
+      <p class="left" id="left"></p>
+    </aside>
+  </main>
+</div>
+<div class="overlay" id="overlay" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const Q = [
+  ["Clothes", "Name 3 things you wear in winter.", "coat, scarf, gloves, boots, hat, jumper…", 10],
+  ["House", "What room is it? You cook in it.", "the kitchen", 10],
+  ["Spelling", "Spell “wardrobe”.", "W-A-R-D-R-O-B-E", 10],
+  ["Speak!", "Describe what your teacher is wearing today.", "Teacher decides. Example: He’s wearing blue jeans and a black jumper.", 20],
+  ["House", "Name 4 rooms in a house.", "kitchen, bathroom, bedroom, living room, dining room…", 10],
+  ["Time", "What time is it? 8:45", "It’s quarter to nine.", 10],
+  ["Grammar", "Complete: She ___ (have) breakfast at eight.", "She has breakfast at eight.", 10],
+  ["House", "Name 3 things in a bathroom.", "shower, bath, toilet, mirror, sink…", 10],
+  ["People", "Say 3 adjectives of personality.", "kind, funny, shy, clever, friendly, brave…", 10],
+  ["House", "Where do you put your clothes?", "in the wardrobe", 10],
+  ["Speak!", "Describe your bedroom in 2 sentences.", "Example: My bedroom is small. There is a bed and a desk.", 20],
+  ["Clothes", "What do you wear on your feet? Say 2 words.", "trainers, boots, shoes, socks, sandals…", 10],
+  ["Grammar", "Correct the mistake: “He have got blue eyes.”", "He has got blue eyes.", 10],
+  ["House", "Name 3 things in a kitchen.", "fridge, cooker, table, sink, chairs…", 10],
+  ["Speak!", "Say a sentence about you with “always”.", "Example: I always have breakfast at home.", 20],
+  ["Spelling", "Spell “kitchen”.", "K-I-T-C-H-E-N", 10],
+  ["House", "What is it? You sit on it to watch TV.", "a sofa", 10],
+  ["Speak!", "Describe your partner’s hair.", "Example: She has got long curly black hair.", 20],
+  ["Routines", "Say 3 things you do in the morning.", "Example: I wake up, I have a shower and I have breakfast.", 20],
+  ["Grammar", "Make a question: what time / you / get up?", "What time do you get up?", 10],
+  ["Clothes", "Say 3 colours you are wearing today.", "Teacher checks: blue, black, white…", 10],
+  ["House", "Which room? There is a bed and a wardrobe.", "the bedroom", 10],
+  ["Translate", "How do you say “el menjador” in English?", "the dining room", 10],
+  ["Speak!", "Describe your favourite clothes.", "Example: My favourite clothes are my black hoodie and my red trainers.", 20]
+];
+const POWERS = [["lucky", "Lucky!", "+20 points for your team."], ["steal", "Steal 10!", "Choose a team and take 10 of their points."], ["ohno", "Oh no!", "−10 points for your team."], ["lucky", "Lucky!", "+20 points for your team."]];
+const CAT = { Clothes: "#8A5A2B", House: "#8A5A2B", Spelling: "#1D2A47", "Speak!": "#C0392B", Time: "#2E7D4F", Grammar: "#2F5E9E", People: "#0E7C86", Routines: "#2F5E9E", Translate: "#6B4FA0" };
+const COLORS = ["#4FC3F7", "#FF8A65", "#AED581", "#CE93D8"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+let S;
+function fresh(n) {
+  const tiles = Q.map((_, i) => ({ t: "q", i })).concat(POWERS.map((_, i) => ({ t: "p", i })));
+  for (let i = tiles.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tiles[i], tiles[j]] = [tiles[j], tiles[i]]; }
+  const old = S && S.teams ? S.teams : [];
+  return { tiles, open: [], turn: 0, teams: Array.from({ length: n }, (_, k) => ({ name: old[k] ? old[k].name : "Team " + (k + 1), score: 0 })) };
+}
+function save() { try { localStorage.setItem("sims-battle", JSON.stringify(S)); } catch (e) {} }
+function load(data) {
+  let st = data && data.tiles ? data : null;
+  if (!st) { try { st = JSON.parse(localStorage.getItem("sims-battle") || "null"); } catch (e) { st = null; } }
+  S = st && st.tiles && st.tiles.length === 28 ? st : fresh(2);
+}
+function renderBoard() {
+  $("windows").innerHTML = S.tiles.map((t, k) => `<button class="win" type="button" data-k="${k}" ${S.open.includes(k) ? "disabled" : ""} aria-label="Window ${k + 1}${S.open.includes(k) ? ", opened" : ""}"><span>${k + 1}</span></button>`).join("");
+  $("left").textContent = `${28 - S.open.length} windows left`;
+}
+function renderTeams() {
+  $("teams").innerHTML = S.teams.map((t, k) => `<div class="team${k === S.turn ? " turn" : ""}"><i style="background:${COLORS[k]}"></i><input id="tn${k}" value="${esc(t.name)}" aria-label="Team ${k + 1} name" maxlength="18"><b>${t.score}</b>${k === S.turn ? '<span class="turnlbl">Your turn!</span>' : ""}</div>`).join("");
+  $("nteams").textContent = S.teams.length;
+}
+function render() { renderBoard(); renderTeams(); save(); }
+function next() { S.turn = (S.turn + 1) % S.teams.length; }
+function closeCard() { $("overlay").hidden = true; render(); }
+function team(k) { return `<span style="color:${COLORS[k]};-webkit-text-stroke:.5px #1D2A47">${esc(S.teams[k].name)}</span>`; }
+function openTile(k) {
+  const t = S.tiles[k]; S.open.push(k); const card = $("card");
+  if (t.t === "q") {
+    const [cat, q, a, p] = Q[t.i];
+    card.innerHTML = `<div class="ctop"><span class="chip" style="background:${CAT[cat]}">${esc(cat)}</span><span class="pts">${p} points</span></div>
+      <p class="q">${esc(q)}</p><p class="who">${esc(S.teams[S.turn].name)}, it’s your turn.</p>
+      <div class="ans" id="ans" hidden>${esc(a)}</div>
+      <div class="acts"><button class="btn ghost" id="show" type="button">Show answer</button><button class="btn ok" id="ok" type="button">Correct +${p}</button><button class="btn no" id="no" type="button">Wrong</button></div>`;
+    $("show").onclick = () => { $("ans").hidden = false; $("show").hidden = true; };
+    $("ok").onclick = () => { S.teams[S.turn].score += p; next(); closeCard(); };
+    $("no").onclick = () => { next(); closeCard(); };
+  } else {
+    const [kind, title, text] = POWERS[t.i];
+    const others = S.teams.map((_, j) => j).filter(j => j !== S.turn);
+    card.innerHTML = `<div class="power"><span class="chip" style="background:#E0670E">Surprise window</span><p class="big">${title}</p><p>${esc(S.teams[S.turn].name)}: ${esc(text)}</p>
+      ${kind === "steal" ? `<div class="steal">${others.map(j => `<button class="btn" type="button" data-steal="${j}" style="background:#1D2A47">From ${esc(S.teams[j].name)}</button>`).join("")}</div>` : `<div class="acts" style="justify-content:center"><button class="btn" id="okp" type="button">OK</button></div>`}</div>`;
+    if (kind === "steal") card.querySelectorAll("[data-steal]").forEach(b => b.onclick = () => { const j = +b.dataset.steal, amt = Math.min(10, S.teams[j].score); S.teams[j].score -= amt; S.teams[S.turn].score += amt; next(); closeCard(); });
+    else $("okp").onclick = () => { S.teams[S.turn].score += kind === "lucky" ? 20 : -10; next(); closeCard(); };
+  }
+  $("overlay").hidden = false; renderBoard(); save();
+  const f = card.querySelector("button"); if (f) f.focus();
+}
+document.addEventListener("click", e => {
+  const w = e.target.closest(".win"); if (w && !w.disabled) openTile(+w.dataset.k);
+});
+document.addEventListener("input", e => { const m = /^tn(\d)$/.exec(e.target.id || ""); if (m) { S.teams[+m[1]].name = e.target.value || "Team " + (+m[1] + 1); save(); } });
+$("plus").onclick = () => { if (S.teams.length < 4) { S.teams.push({ name: "Team " + (S.teams.length + 1), score: 0 }); render(); } };
+$("minus").onclick = () => { if (S.teams.length > 2) { S.teams.pop(); if (S.turn >= S.teams.length) S.turn = 0; render(); } };
+$("newgame").onclick = () => { $("confirmNew").hidden = false; };
+$("noNew").onclick = () => { $("confirmNew").hidden = true; };
+$("yesNew").onclick = () => { S = fresh(S.teams.length); $("confirmNew").hidden = true; render(); };
+const start = data => { load(data); render(); };
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+
+</body></html>

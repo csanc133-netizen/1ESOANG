@@ -1,7 +1,7 @@
 # 1r ESO · English
 
-Materials for 1r d'ESO English (2026-27).
+Materials for 1r ESO English (2026–27). Website: https://csanc133-netizen.github.io/1ESOANG/
 
-| Material | Folder |
+| Learning scenario | Folder |
 | --- | --- |
-| My House: Vocabulary Booklet (Learning scenario 2 · The Sims Project) | [`my-house-vocabulary-booklet/`](my-house-vocabulary-booklet/) |
+| 2 · The Sims Project | [`sa2-sims-project/`](sa2-sims-project/) |

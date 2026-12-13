@@ -1,0 +1,97 @@
+# The Sims Project · Learning scenario 2
+
+1r ESO English. Open the materials as a website: https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/
+
+Slides, games and interactive pages open in the browser from the website. PDFs and other files open from this folder.
+
+## Sessions 1–2 · Warm-up: clothes and the house
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Game | Sims Warm-up Battle · team game for the projector | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s01-02-warm-up/warm-up-battle/) |
+| Game | Sims Bingo Wheel · spinning wheel that calls the bingo words | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s01-02-warm-up/bingo-wheel/) |
+| PDF | Picture bingo cards | [File](s01-02-warm-up/Picture_Bingo.pdf) |
+| PDF | Taboo cards | [File](s01-02-warm-up/Taboo_Cards.pdf) |
+| Excel | Kahoot questions · to import into Kahoot | [File](s01-02-warm-up/Kahoot_SA2_Warm-up.xlsx) |
+| PDF | Speaking: outfit and house · A | [File](s01-02-warm-up/Speaking_Outfit_House_A.pdf) |
+| PDF | Speaking: outfit and house · B accessible | [File](s01-02-warm-up/Speaking_Outfit_House_B_Accessible.pdf) |
+| PDF | Speaking: outfit and house · C adapted | [File](s01-02-warm-up/Speaking_Outfit_House_C_Adapted.pdf) |
+
+## Session 5 · The house: vocabulary
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Interactive | My House: Vocabulary Booklet · students tick the words they know | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s05-the-house/vocabulary-booklet/) |
+| Interactive | My House: Vocabulary Challenge · label the house, with “Copy my results” | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s05-the-house/vocabulary-challenge/) |
+| PDF | Vocabulary booklet · colour | [File](s05-the-house/VOCABULARY_BOOKLET_THE_HOUSE_city.pdf) |
+| PDF | Vocabulary booklet · black and white | [File](s05-the-house/VOCABULARY_BOOKLET_THE_HOUSE_city_BW.pdf) |
+| PowerPoint | Vocabulary slides | [File](s05-the-house/U1_VOCABULARY_THE_HOUSE_city.pptx) |
+
+## Session 6 · The Sims Project
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | The Sims Project · presenting the project, the dossier and the assessment | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s06-the-sims-project/slides/) |
+| PDF | Project dossier · A | [File](s06-the-sims-project/SIMS_PROJECT_DOSSIER_A.pdf) |
+| PDF | Project dossier · B accessible | [File](s06-the-sims-project/SIMS_PROJECT_DOSSIER_B_accessible.pdf) |
+| PDF | Project dossier · C adapted | [File](s06-the-sims-project/SIMS_PROJECT_DOSSIER_C_adapted.pdf) |
+| PDF | Project rubric | [File](s06-the-sims-project/SIMS_PROJECT_RUBRIC_teacher.pdf) |
+
+## Session 7 · Create your Sims
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Session 7: Create your Sims · looks, clothes and personality | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s07-create-your-sims/slides/) |
+
+## Session 8 · A day in the life
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Session 8: A day in the life · routines, the time, adverbs of frequency | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s08-a-day-in-the-life/slides/) |
+
+## Session 10 · Furniture games
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Game | Furniture games · buzzer race and image game for 2–8 teams | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s10-furniture-games/) |
+
+## Session 11 · Houses, there is / there are, prepositions
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Session 11: Houses, there is / there are and prepositions | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s11-houses-there-is-prepositions/slides/) |
+
+## Session 13 · Design your Sims’ house
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Session 13: Design your Sims’ house · the floor plan and the house description | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s13-design-your-sims-house/slides/) |
+
+## Session 14 · Create your Sims’ city
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Session 14: Create your Sims’ city · places, facts, flag and geography | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s14-create-your-sims-city/slides/) |
+| PDF | Places in a city · A · fillable | [File](s14-create-your-sims-city/PLACES_IN_A_CITY_A.pdf) |
+| PDF | Places in a city · B accessible · fillable | [File](s14-create-your-sims-city/PLACES_IN_A_CITY_B_accessible.pdf) |
+| PDF | Places in a city · C adapted · fillable | [File](s14-create-your-sims-city/PLACES_IN_A_CITY_C_adapted.pdf) |
+| PDF | Poster: Where is the cinema? · colour, A4 landscape | [File](s14-create-your-sims-city/POSTER_WHERE_IS_THE_CINEMA.pdf) |
+
+## Session 15 · Places, the mayor and directions
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Session 15: Places, the mayor and directions | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s15-places-mayor-directions/slides/) |
+| PDF | Giving directions · A · fillable | [File](s15-places-mayor-directions/GIVING_DIRECTIONS_A.pdf) |
+| PDF | Giving directions · B accessible · fillable | [File](s15-places-mayor-directions/GIVING_DIRECTIONS_B_accessible.pdf) |
+| PDF | Giving directions · C adapted · fillable | [File](s15-places-mayor-directions/GIVING_DIRECTIONS_C_adapted.pdf) |
+
+## Whole scenario · Grammar and games
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Interactive | Adjective Order Challenge · with “Copy my results” | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/grammar-and-games/adjective-order-challenge/) |
+| Infographic | The order of adjectives · web page | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/grammar-and-games/adjective-order-infographic/) |
+| PDF | The order of adjectives · printable · A4 | [File](grammar-and-games/adjective-order-infographic/Order_of_adjectives_infographic.pdf) |
+| Image | The order of adjectives · image · for Classroom | [File](grammar-and-games/adjective-order-infographic/Order_of_adjectives_infographic.png) |
+| Game | Roll & Say: People · dice game to describe people | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/grammar-and-games/roll-and-say-people/) |

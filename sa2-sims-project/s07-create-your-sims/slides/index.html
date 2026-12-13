@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 7: Create your Sims</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>*,*::before,*::after{margin:0;box-sizing:border-box}</style>
+<style>:root{--ink:#0E2A23;--soft:#3E5A52;--mint:#E9F7F1;--sky:#CFEAF8;--yel:#FFC93C;--card:#FBFDFC;--line:#B9D8CC;--noun:#8A5A2B}
+body{font-family:'Atkinson Hyperlegible',Arial,sans-serif;color:#0E2A23}
+section{padding:128px;background:#E9F7F1;color:#0E2A23;display:flex;flex-direction:column;counter-increment:page}
+section.sky{background:#CFEAF8}
+section.yel{background:#FFC93C}
+.d,h1,h2,h3{font-family:'Lilita One',Arial,sans-serif;font-weight:400;color:#0E2A23}
+h1{font-size:144px;line-height:1}
+h2{font-size:72px;line-height:1.05;margin-bottom:56px}
+h3{font-size:44px;line-height:1.1}
+p{font-size:32px;line-height:1.4}
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#3E5A52;margin-bottom:20px}
+.lead{font-size:44px;line-height:1.3}
+.small{font-size:24px;color:#3E5A52}
+.skyline{position:absolute;left:0;bottom:0;width:1920px;height:220px;object-fit:cover}
+.pagenum{position:absolute;right:128px;bottom:56px;width:200px;text-align:right;font-size:24px;font-weight:700;color:#3E5A52}
+/* cover */
+.cover{padding:128px 128px 260px}
+.cover .row{display:flex;gap:72px;align-items:center;flex:1}
+.cover .txt{flex:1}
+.cover .txt .lead{margin-top:32px;color:#0E2A23}
+.cover .pic{width:760px;height:380px;border:4px solid #0E2A23;border-radius:28px;object-fit:cover}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:36px 32px;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 0 #0E2A23}
+.card .num{font-family:'Lilita One',Arial,sans-serif;font-size:72px;line-height:1;color:#0E2A23}
+.card .when{font-size:24px;font-weight:700;color:#3E5A52}
+.card .txt{font-size:28px;line-height:1.35;color:#0E2A23}
+.card .tag{font-size:24px;font-weight:700;color:#FBFDFC;background:#0E2A23;border-radius:999px;padding:6px 18px;align-self:flex-start}
+.pill{font-size:28px;font-weight:700;background:#FFC93C;color:#0E2A23;border:3px solid #0E2A23;border-radius:999px;padding:10px 28px;align-self:flex-start}
+/* statement */
+.big{font-family:'Lilita One',Arial,sans-serif;font-size:144px;line-height:1;color:#0E2A23}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;flex:1;align-items:center}
+.datebox{background:#FBFDFC;border:4px solid #0E2A23;border-radius:32px;padding:56px;display:flex;flex-direction:column;gap:20px;box-shadow:0 10px 0 #0E2A23}
+.datebox .lab{font-size:32px;font-weight:700;color:#3E5A52}
+/* table */
+.cal{width:100%;font-size:28px;color:#0E2A23}
+.cal th{background:#0E2A23;color:#FBFDFC}
+.cal td{background:#FBFDFC}
+.cal .key td{background:#FFC93C;font-weight:700}
+/* lists */
+.checks{display:flex;flex-direction:column;gap:22px}
+.check{display:flex;gap:24px;align-items:flex-start}
+.check x-icon{width:44px;height:44px;color:#0E2A23;flex:none}
+.check p{font-size:32px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;flex:1}
+.panel{background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:20px}
+.word{font-family:'Lilita One',Arial,sans-serif;font-size:32px;color:#8A5A2B}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.card,.datebox,.check,.panel{animation:rise 500ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+.card h3{font-size:40px}
+.pic2{width:100%;height:100%;object-fit:cover;border:4px solid #0E2A23;border-radius:28px}
+.pages{width:100%;font-size:28px;color:#0E2A23}
+.pages th{background:#0E2A23;color:#FBFDFC}
+.pages td{background:#FBFDFC}
+.cal{font-size:26px}
+.yel .datebox .big{font-size:120px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
+.qcard{background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:32px 36px;display:flex;gap:24px;align-items:flex-start;box-shadow:0 8px 0 #0E2A23;animation:rise 500ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+.qcard .n{font-family:'Lilita One',Arial,sans-serif;font-size:56px;line-height:1;color:#0E2A23;width:48px;flex:none}
+.qcard p{font-size:32px}
+.today{padding:128px 128px 260px}
+.steps{display:flex;flex-direction:column;gap:20px}
+.example{background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:36px 40px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 0 #0E2A23}
+.example p{font-size:28px;line-height:1.35}
+.example .k{font-weight:700;color:#3E5A52}
+.fill{flex:1}
+.cards.fill .card{padding:44px 36px}
+.cards.fill .num{font-size:120px}
+.cards.fill .txt{font-size:32px;margin-top:auto}
+.cards.fill .tag{margin-top:8px}
+.grid2.fill{align-content:space-evenly}
+.grid2.fill .check p{font-size:36px}
+.grid2.fill .qcard p{font-size:36px}
+.grid2.fill .qcard{padding:44px 40px}
+.grid2.rows{grid-template-rows:1fr 1fr;align-content:stretch}
+.grid2.rows .qcard{align-items:center}
+.grid2.fill .qcard .n{font-size:80px;width:64px}
+/* session 7 */
+.adj{color:#0E7C86}
+.op{color:#0E7C86;font-weight:700}
+.nn{color:#8A5A2B;font-weight:700}
+.wcard{background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:32px 36px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 0 #0E2A23;animation:rise 500ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+.wcard .lab{font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#3E5A52}
+.wcard .w{font-size:36px;line-height:1.3;color:#0E7C86;font-weight:700}
+.wcard .wn{font-size:36px;line-height:1.3;color:#8A5A2B;font-weight:700}
+.wcard .ex{font-size:28px;line-height:1.35;color:#0E2A23;margin-top:auto}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;flex:1}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1}
+.formula{display:flex;gap:16px;align-items:center;margin-top:36px;flex-wrap:wrap}
+.chip{font-size:32px;font-weight:700;border:3px solid #0E2A23;border-radius:16px;padding:10px 22px;background:#FBFDFC;color:#0E2A23}
+.chip.a{background:#E2F4F5;color:#0A5A61;border-color:#0E7C86}
+.chip.o{background:#0E7C86;color:#FBFDFC;border-color:#0E7C86}
+.chip.n{background:#8A5A2B;color:#FBFDFC;border-color:#8A5A2B}
+.chip.t{border:none;background:none;padding:10px 4px}
+.people{width:1664px;height:640px;object-fit:contain;border:4px solid #0E2A23;border-radius:28px;background:#A8D9BC}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px}
+.nums p{font-family:'Lilita One',Arial,sans-serif;font-size:56px;text-align:center;color:#0E2A23}
+.strip{display:grid;grid-template-columns:repeat(11,1fr);gap:10px}
+.strip .s{border:3px solid #0E7C86;background:#E2F4F5;color:#0A5A61;border-radius:14px;padding:12px 6px;text-align:center;font-size:24px;font-weight:700;line-height:1.15}
+.strip .s.o{background:#0E7C86;color:#FBFDFC}
+.strip .s.n{background:#8A5A2B;border-color:#8A5A2B;color:#FBFDFC}
+.ex3{display:flex;flex-direction:column;gap:26px;margin-top:48px}
+.ex3 p{font-size:44px;line-height:1.2}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;flex:1}
+.pcard{background:#FBFDFC;border:3px solid #0E2A23;border-radius:20px;padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.pcard .w{font-size:34px;font-weight:700;color:#0E7C86}
+.pcard .def{font-size:24px;line-height:1.3;color:#3E5A52}
+.vtab{width:100%;font-size:30px;color:#0E2A23}
+.vtab th{background:#0E2A23;color:#FBFDFC;font-size:32px}
+.vtab td{background:#FBFDFC}
+.modeltxt{font-size:40px;line-height:1.55;background:#FBFDFC;border:3px solid #0E2A23;border-radius:24px;padding:44px 52px;box-shadow:0 8px 0 #0E2A23}
+.legend{display:flex;gap:24px;margin-top:36px;align-items:center}
+.legend .chip{font-size:24px}
+.qrow{display:flex;flex-direction:column;gap:18px}
+.q{font-size:36px;background:#FBFDFC;border:3px solid #0E2A23;border-radius:18px;padding:18px 28px}
+.wcard .w,.wcard .wn{font-size:48px;line-height:1.35}
+.wcard .ex{font-size:32px}
+.pgrid{grid-auto-rows:1fr}
+.pcard{justify-content:center;gap:10px}
+.pcard .w{font-size:44px}
+.pcard .def{font-size:28px}
+.ex3{gap:56px;margin-top:72px}
+.ex3 p{font-size:64px}
+.ex3 .small{font-size:28px}
+.vtab{font-size:38px}
+.vtab th{font-size:38px}
+.modeltxt{font-size:46px}
+.pcard{padding:14px 22px;gap:6px}
+.pcard .w{font-size:40px;line-height:1.2}
+.pcard .def{font-size:26px;line-height:1.3}
+</style>
+<style>
+html,body{margin:0;height:100%;background:#0E2A23;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute!important;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none!important;overflow:hidden}
+#stage>section.on{display:flex!important}
+#stage aside{display:none}
+x-icon{display:inline-flex;width:1em;height:1em;color:inherit;flex:none}
+x-icon svg{width:100%;height:100%}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,42,35,.82);color:#E9F7F1;
+ font:600 14px 'Atkinson Hyperlegible',Arial,sans-serif;border-radius:999px;padding:6px 10px;opacity:0;transition:opacity .25s;z-index:10}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{background:#E9F7F1;color:#0E2A23;border:0;border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #FFC93C}
+#notes{position:fixed;right:16px;top:16px;width:min(440px,40vw);max-height:70vh;overflow:auto;background:#FBFDFC;color:#0E2A23;border:3px solid #0E2A23;
+ border-radius:14px;padding:16px 18px;font:16px/1.45 'Atkinson Hyperlegible',Arial,sans-serif;display:none;z-index:11;box-shadow:0 6px 0 #0E2A23}
+#notes.on{display:block}
+#notes b{display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Session 7: Create your Sims">
+<section id="cover" class="sky cover" data-transition="fade">
+<img class="skyline" src="img/skyline.png" alt="">
+<div class="row">
+<div class="txt">
+<p class="eyebrow">The Sims Project · Session 7 · 19 January</p>
+<h1>Create your Sims</h1>
+<p class="lead">Looks, clothes and personality. Dossier pages 4–6.</p>
+</div>
+<img class="pic" src="img/people3d.jpg" alt="Four 3D game-style people standing in a row">
+</div>
+<aside>Today students design their two Sims: appearance, clothes (with the order of adjectives) and personality.</aside>
+</section>
+
+<section id="whois" data-transition="fade">
+<p class="eyebrow">Warm-up</p>
+<h2>Who is it? Listen and say the number.</h2>
+<img class="people" style="height:520px" src="img/people3d.jpg" alt="Four 3D game-style people: a tall man in a green jumper, a girl in a red dress, a boy in a yellow T-shirt and an older woman in an orange cardigan">
+<div class="nums" style="width:1080px;align-self:center"><p>1</p><p>2</p><p>3</p><p>4</p></div>
+<aside>Read one description at a time; students say the number. Then students describe one person and the class guesses.
+Number 1: He is tall. He has got short, curly, black hair, a beard and glasses. He is wearing a green jumper, blue jeans and brown boots.
+Number 2: She has got long, straight, blond hair and blue eyes. She is wearing a red dress and white trainers.
+Number 3: He has got short red hair. He is wearing a blue cap, a yellow T-shirt, grey shorts and blue trainers.
+Number 4: She has got short, wavy, grey hair and a big smile. She is wearing an orange cardigan, a scarf and a long brown skirt.</aside>
+</section>
+
+<section id="hair" data-transition="fade">
+<p class="eyebrow">Appearance</p>
+<h2>Height and hair</h2>
+<div class="row4">
+<div class="wcard" style="--i:0"><p class="lab">Height</p><p class="w">tall<br>medium height<br>short</p><p class="ex">He <b>is</b> tall.</p></div>
+<div class="wcard" style="--i:1"><p class="lab">Hair length</p><p class="w">long<br>medium-length<br>short</p><p class="ex">She has got <b>long</b> hair.</p></div>
+<div class="wcard" style="--i:2"><p class="lab">Hair style</p><p class="w">straight<br>wavy<br>curly<br>spiky</p><p class="ex">He has got <b>curly</b> hair.</p></div>
+<div class="wcard" style="--i:3"><p class="lab">Hair colour</p><p class="w">black · brown<br>blond · red<br>grey · white</p><p class="ex">She has got <b>grey</b> hair.</p></div>
+</div>
+<div class="formula"><p class="chip t">He has got</p><p class="chip a">short</p><p class="chip a">curly</p><p class="chip a">black</p><p class="chip n">hair</p><p class="chip t">→ length, style, colour, noun</p></div>
+<aside>Point at the people from the warm-up. Remember: hair is uncountable — no “a” and no “-s”: She has got long hair (not a long hair, not hairs).</aside>
+</section>
+
+<section id="face" data-transition="fade">
+<p class="eyebrow">Appearance</p>
+<h2>Eyes and face</h2>
+<div class="row4">
+<div class="wcard" style="--i:0"><p class="lab">Eyes</p><p class="w">big · small<br>blue · brown<br>green · grey</p><p class="ex">She has got <span class="adj">big blue</span> <span class="nn">eyes</span>.</p></div>
+<div class="wcard" style="--i:1"><p class="lab">Nose</p><p class="w">big<br>small<br>long</p><p class="ex">He has got a <span class="adj">small</span> <span class="nn">nose</span>.</p></div>
+<div class="wcard" style="--i:2"><p class="lab">Mouth</p><p class="w">big · small<br>wide</p><p class="ex">She has got a <span class="adj">big</span> <span class="nn">smile</span>.</p></div>
+<div class="wcard" style="--i:3"><p class="lab">Extras</p><p class="wn">glasses<br>a beard<br>a moustache<br>freckles</p><p class="ex">He has got <span class="nn">glasses</span> and a <span class="nn">beard</span>.</p></div>
+</div>
+<aside>Adjectives in teal, nouns in brown, as in unit 1. Ask: Who has got glasses? (Number 1) Who has got blue eyes? (Number 2)</aside>
+</section>
+
+<section id="clothes" data-transition="fade">
+<p class="eyebrow">Clothes</p>
+<h2>What is he or she wearing?</h2>
+<div class="row4">
+<div class="wcard" style="--i:0"><p class="lab">Tops</p><p class="wn">a T-shirt<br>a shirt<br>a jumper<br>a cardigan<br>a hoodie</p></div>
+<div class="wcard" style="--i:1"><p class="lab">Bottoms and dresses</p><p class="wn">jeans<br>trousers<br>shorts<br>a skirt<br>a dress</p></div>
+<div class="wcard" style="--i:2"><p class="lab">Outdoors</p><p class="wn">a jacket<br>a coat<br>a scarf<br>a cap<br>a hat</p></div>
+<div class="wcard" style="--i:3"><p class="lab">Feet</p><p class="wn">trainers<br>boots<br>shoes<br>socks</p></div>
+</div>
+<p class="lead" style="margin-top:36px">She <b>is wearing</b> a <span class="adj">red</span> <span class="nn">dress</span> and <span class="adj">white</span> <span class="nn">trainers</span>.</p>
+<aside>Jeans, trousers and shorts are always plural: “He is wearing blue jeans” (no “a”). Ask: What is number 4 wearing? (an orange cardigan, a scarf and a long brown skirt)</aside>
+</section>
+
+<section id="order" data-transition="fade">
+<p class="eyebrow">Grammar</p>
+<h2>The order of adjectives</h2>
+<div class="strip">
+<p class="s o">Opinion</p><p class="s">Size</p><p class="s">Physical quality</p><p class="s">Shape</p><p class="s">Age</p><p class="s">Colour</p><p class="s">Origin</p><p class="s">Material</p><p class="s">Type</p><p class="s">Purpose</p><p class="s n">NOUN</p>
+</div>
+<div class="ex3">
+<p>a <span class="op">lovely</span> <span class="adj">long red</span> <span class="nn">dress</span> <span class="small">opinion · size · colour</span></p>
+<p>a <span class="op">comfortable</span> <span class="adj">old green</span> <span class="nn">jumper</span> <span class="small">opinion · age · colour</span></p>
+<p><span class="adj">big brown leather</span> <span class="nn">boots</span> <span class="small">size · colour · material</span></p>
+</div>
+<aside>Same order as the infographic and the Adjective Order Challenge (Cambridge). Opinion adjectives first (dark teal), fact adjectives after (light teal), the noun at the end (brown).</aside>
+</section>
+
+<section id="personality" data-transition="fade">
+<p class="eyebrow">Personality</p>
+<h2>What is he or she like?</h2>
+<div class="pgrid">
+<div class="pcard"><p class="w">funny</p><p class="def">makes people laugh</p></div>
+<div class="pcard"><p class="w">kind</p><p class="def">helps other people</p></div>
+<div class="pcard"><p class="w">shy</p><p class="def">is quiet with new people</p></div>
+<div class="pcard"><p class="w">brave</p><p class="def">is not afraid</p></div>
+<div class="pcard"><p class="w">lazy</p><p class="def">doesn’t like working</p></div>
+<div class="pcard"><p class="w">clever</p><p class="def">learns quickly</p></div>
+<div class="pcard"><p class="w">friendly</p><p class="def">is nice to everybody</p></div>
+<div class="pcard"><p class="w">messy</p><p class="def">leaves things everywhere</p></div>
+<div class="pcard"><p class="w">tidy</p><p class="def">puts things in order</p></div>
+<div class="pcard"><p class="w">bossy</p><p class="def">tells everybody what to do</p></div>
+<div class="pcard"><p class="w">generous</p><p class="def">shares things</p></div>
+<div class="pcard"><p class="w">creative</p><p class="def">has lots of ideas</p></div>
+<div class="pcard"><p class="w">sporty</p><p class="def">loves sport</p></div>
+<div class="pcard"><p class="w">chatty</p><p class="def">talks a lot</p></div>
+<div class="pcard"><p class="w">calm</p><p class="def">is relaxed</p></div>
+<div class="pcard"><p class="w">grumpy</p><p class="def">is often in a bad mood</p></div>
+</div>
+<aside>These are the same 16 adjectives as the word bank on pages 4 and 5. Quick game: say a definition, students say the adjective. Then: “Which three are you?”</aside>
+</section>
+
+<section id="verbs" data-transition="fade">
+<p class="eyebrow">Grammar</p>
+<h2>is, has got or is wearing?</h2>
+<table class="vtab">
+<tr><th style="width:33%">He / She <b>is</b> …</th><th style="width:34%">He / She <b>has got</b> …</th><th>He / She <b>is wearing</b> …</th></tr>
+<tr><td>tall / short</td><td><span class="adj">long blond</span> <span class="nn">hair</span></td><td>a <span class="adj">red</span> <span class="nn">dress</span></td></tr>
+<tr><td>34 years old</td><td><span class="adj">blue</span> <span class="nn">eyes</span></td><td><span class="adj">blue</span> <span class="nn">jeans</span></td></tr>
+<tr><td>friendly and funny</td><td><span class="nn">glasses</span> and a <span class="nn">beard</span></td><td>a <span class="adj">yellow</span> <span class="nn">T-shirt</span></td></tr>
+<tr><td>a firefighter</td><td>a <span class="adj">big</span> <span class="nn">smile</span></td><td><span class="adj">white</span> <span class="nn">trainers</span></td></tr>
+</table>
+<div class="formula"><p class="chip">he → <b>his</b></p><p class="chip">she → <b>her</b></p><p class="chip t">His hair is black. Her eyes are blue.</p></div>
+<aside>Common mistake: “He has 34 years” → He is 34 (years old). And: “She has got a long hair” → She has got long hair.</aside>
+</section>
+
+<section id="model" data-transition="fade">
+<p class="eyebrow">Model text · Dossier page 6</p>
+<h2>Meet Leo</h2>
+<p class="modeltxt">This is Leo Martin. He is thirty-four years old and he is a <span class="nn">firefighter</span>. He is <span class="adj">tall</span> and <span class="adj">strong</span>. He has got <span class="adj">short, curly, black</span> <span class="nn">hair</span> and <span class="adj">small brown</span> <span class="nn">eyes</span>. He is wearing a <span class="op">comfortable</span> <span class="adj">old blue</span> <span class="nn">jacket</span> and <span class="adj">black</span> <span class="nn">jeans</span>. Leo is <span class="adj">brave</span>, <span class="adj">friendly</span> and a bit <span class="adj">messy</span>. He likes playing football and cooking.</p>
+<div class="legend"><p class="chip o">opinion adjective</p><p class="chip a">fact adjective</p><p class="chip n">noun</p></div>
+<aside>This is the model text from page 6 of the dossier (slightly shorter). Ask students to find: one opinion adjective (comfortable), three hair adjectives in order (short, curly, black) and three personality adjectives.</aside>
+</section>
+
+<section id="guess" data-transition="fade">
+<p class="eyebrow">Speaking · in pairs</p>
+<h2>Guess who!</h2>
+<div class="two">
+<div class="qrow">
+<p style="font-size:32px">Choose a person from the warm-up. Your partner asks yes/no questions.</p>
+<p class="q">Is he / she <b>tall</b>?</p>
+<p class="q">Has he / she got <b>long hair</b>?</p>
+<p class="q">Is he / she wearing <b>a cap</b>?</p>
+<p class="q">Is it number <b>3</b>?</p>
+</div>
+<div class="panel" style="--i:1">
+<h3>Answers</h3>
+<p>Yes, he <b>is</b>. / No, she <b>isn’t</b>.</p>
+<p>Yes, she <b>has</b>. / No, he <b>hasn’t</b>.</p>
+<p>Yes, he <b>is</b>. / No, she <b>isn’t</b>.</p>
+<p class="small" style="margin-top:auto">Round 2: play with your own Sims after you finish page 4!</p>
+</div>
+</div>
+<aside>About 5 minutes, CE3 speaking practice. Students can only ask yes/no questions; a correct guess in 4 questions or fewer wins.</aside>
+</section>
+
+<section id="task" class="sky today" data-transition="fade">
+<img class="skyline" src="img/skyline.png" alt="">
+<p class="eyebrow">Your turn · Dossier pages 4–6</p>
+<h2>Create your Sims</h2>
+<div class="two">
+<div class="steps">
+<div class="check" style="--i:0"><x-icon name="Users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><p><b>Pages 4 and 5:</b> complete a profile for each Sim and draw them.</p></div>
+<div class="check" style="--i:1"><x-icon name="Book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></x-icon><p><b>Page 6:</b> describe each Sim. Use the model text.</p></div>
+<div class="check" style="--i:2"><x-icon name="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></x-icon><p>A picture from the internet? Write the source on <b>page 14</b>.</p></div>
+</div>
+<div class="example" style="--i:2">
+<h3>Check your text</h3>
+<p>• <i>he / she</i> and <i>his / her</i></p>
+<p>• <i>has got</i> for hair and eyes</p>
+<p>• <i>is wearing</i> for clothes</p>
+<p>• the adjectives in the correct order</p>
+<p>• capital letters and full stops</p>
+<p class="small">Finished? Play the Adjective Order Challenge.</p>
+</div>
+</div>
+<aside>Next session (20 January): the Sims’ daily routine, pages 7–8.</aside>
+</section>
+
+</main>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<nav id="bar" aria-label="Slide controls"><button id="bp" aria-label="Previous">◀</button><span id="cnt">1</span><button id="bn" aria-label="Next">▶</button><button id="bnotes">Notes (N)</button><button id="bfs">Full screen (F)</button></nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),S=[...stage.children],cnt=document.getElementById('cnt'),notes=document.getElementById('notes');
+let i=0;
+function frags(s){return [...s.querySelectorAll('.fragment')].map((f,k)=>({f,k,ix:f.dataset.fragmentIndex!==undefined?+f.dataset.fragmentIndex:null}))
+  .sort((a,b)=>((a.ix??a.k)-(b.ix??b.k))||a.k-b.k).map(o=>o.f)}
+function groups(s){const g=[];let last=null;frags(s).forEach(f=>{const ix=f.dataset.fragmentIndex;if(ix!==undefined&&ix===last&&g.length)g[g.length-1].push(f);else g.push([f]);last=ix});return g}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n,all){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  groups(s).forEach(g=>g.forEach(f=>{f.classList.toggle('visible',!!all);f.classList.remove('current-fragment')}));
+  s.classList.add('on');cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
+  const a=s.querySelector('aside');notes.innerHTML='<b>Notes · slide '+(i+1)+'</b>'+(a?a.innerHTML:'—')}
+function next(){const g=groups(S[i]),h=g.find(x=>!x[0].classList.contains('visible'));
+  if(h){S[i].querySelectorAll('.current-fragment').forEach(f=>f.classList.remove('current-fragment'));h.forEach(f=>f.classList.add('visible','current-fragment'))}
+  else if(i<S.length-1)show(i+1,false)}
+function prev(){const g=groups(S[i]).filter(x=>x[0].classList.contains('visible'));
+  if(g.length){g[g.length-1].forEach(f=>f.classList.remove('visible','current-fragment'))}else if(i>0)show(i-1,true)}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))if(e.key===' '||e.key==='Enter')return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1,true);
+  else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+stage.addEventListener('click',e=>{if(e.clientX<innerWidth/3)prev();else next()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null});
+document.getElementById('bp').onclick=prev;document.getElementById('bn').onclick=next;
+document.getElementById('bnotes').onclick=()=>notes.classList.toggle('on');
+document.getElementById('bfs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('resize',fit);fit();const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>
