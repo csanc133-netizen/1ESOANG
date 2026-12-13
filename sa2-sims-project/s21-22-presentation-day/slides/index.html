@@ -492,13 +492,14 @@ p{font-size:32px;line-height:1.4}
 .rot{margin-top:48px;display:flex;flex-direction:column;gap:14px}
 
 /* sessions 21-22 */
-.ptx{width:100%;border-collapse:collapse;margin-top:48px}
-.ptx th,.ptx td{border:3px solid #0E2A23;padding:26px 16px;text-align:center;font-size:36px;background:#FBFDFC}
-.ptx th{padding:16px 10px;font-size:28px;line-height:1.2;background:#E9F7F1;vertical-align:bottom}
-.ptx td.who{text-align:left;font-weight:700}
-.ptx td.big{font-family:'Lilita One',Arial,sans-serif;font-size:64px;line-height:1}
-.ptx td.tk x-icon{width:52px;height:52px;color:#0E7C86}
-.ptx td.tot{background:#FFC93C;font-family:'Lilita One',Arial,sans-serif;font-size:56px;line-height:1}
+.ptg{display:grid;grid-template-columns:1.6fr 1fr 1.1fr 1.3fr 0.8fr 0.8fr 0.8fr 0.8fr 1fr;margin-top:48px;border:3px solid #0E2A23;border-radius:20px;background:#FBFDFC}
+.ptg .h{font-size:26px;font-weight:700;line-height:1.2;padding:16px 10px;text-align:center;background:#E9F7F1;border-bottom:3px solid #0E2A23}
+.ptg .c{padding:22px 10px;text-align:center;display:flex;align-items:center;justify-content:center}
+.ptg .l{text-align:left;justify-content:flex-start;padding-left:24px}
+.ptg p.c{font-size:36px;font-weight:700}
+.ptg .n{font-family:'Lilita One',Arial,sans-serif;font-size:60px!important;font-weight:400!important;line-height:1}
+.ptg .tk x-icon{width:52px;height:52px;color:#0E7C86}
+.ptg .tot{background:#FFC93C;font-family:'Lilita One',Arial,sans-serif;font-size:52px!important;font-weight:400!important;line-height:1;border-radius:0 0 17px 0}
 .ptnote{font-size:34px;margin-top:36px}
 .nkey{display:flex;gap:28px;align-items:center}
 .nkey .face p{font-size:40px}
@@ -601,11 +602,11 @@ body:hover #bar,#bar:focus-within{opacity:1}
     <path fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="M28,46c1.5805-2.5575,4.9043-4.1349,8.4211-4.0038C39.6499,42.1166,42.5622,43.6595,44,46"/>
   </g>
 </svg><p class="fnum">1</p><p>= Practise</p></div></div>
-<table class="ptx">
-<tr><th>Speaker</th><th>Volume</th><th>Eye contact</th><th>Pronun&shy;ciation</th><th>Pace</th><th>Sims</th><th>House</th><th>City</th><th>Total</th></tr>
-<tr><td class="who">Student 1</td><td class="big">3</td><td class="big">2</td><td class="big">3</td><td class="big">2</td><td class="tk"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></td><td class="tk"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></td><td class="tk"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></td><td class="tot">13/15</td></tr>
-</table>
-<p class="ptnote">Write a number for each thing. Write <b>✓ = 1 point</b> for each part: Sims, house, city.</p>
+<div class="ptg">
+<p class="h l">Speaker</p><p class="h">Volume</p><p class="h">Eye contact</p><p class="h">Pronun&shy;ciation</p><p class="h">Pace</p><p class="h">Sims</p><p class="h">House</p><p class="h">City</p><p class="h">Total</p>
+<p class="c l">Student 1</p><p class="c n">3</p><p class="c n">2</p><p class="c n">3</p><p class="c n">2</p><div class="c tk"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></div><div class="c tk"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></div><div class="c tk"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></div><p class="c tot">13/15</p>
+</div>
+<p class="ptnote">Write a number for each thing. Tick each part the speaker talks about: <b>1 point</b> each (Sims, house, city).</p>
 <aside>Example row: 3 + 2 + 3 + 2 = 10, plus 1 point for each part the speaker talks about (Sims, house, city) = 13 out of 15. Students write the name of each speaker in a new row. Version C has three columns (volume, eye contact, “I understand”) and a total out of 12; if it is too much for them, they can assess every second speaker. Peer totals are optional information for the teacher: you can collect the sheets at the end of session 22.</aside>
 </section>
 <section id="questions" data-transition="fade">
