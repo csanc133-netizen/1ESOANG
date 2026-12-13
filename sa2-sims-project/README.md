@@ -121,6 +121,16 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | PDF | Practice feedback · C adapted · fillable, faces and word choices | [File](s20-practice-presentations/PRACTICE_FEEDBACK_C_adapted.pdf) |
 | PDF | Observation grid · teacher · formative, no mark | [File](s20-practice-presentations/OBSERVATION_GRID_teacher.pdf) |
 
+## Sessions 21–22 · Presentation day
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Sessions 21–22: Presentation day · presentations, audience rules, questions, self-assessment, with notes for the teacher | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s21-22-presentation-day/slides/) |
+| PDF | Presentation day · assessment · A · fillable, peer assessment + self-assessment | [File](s21-22-presentation-day/PRESENTATION_ASSESSMENT_A.pdf) |
+| PDF | Presentation day · assessment · B accessible · fillable, with Catalan support | [File](s21-22-presentation-day/PRESENTATION_ASSESSMENT_B_accessible.pdf) |
+| PDF | Presentation day · assessment · C adapted · fillable, 3 criteria and word choices | [File](s21-22-presentation-day/PRESENTATION_ASSESSMENT_C_adapted.pdf) |
+| PDF | Oral presentations · class grid · teacher · levels NA–AE, with the session 6 rubric | [File](s21-22-presentation-day/ASSESSMENT_GRID_teacher.pdf) |
+
 ## Whole scenario · Grammar and games
 
 | Type | Material | Link |
