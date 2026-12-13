@@ -61,6 +61,15 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | --- | --- | --- |
 | Slides | Session 11: Houses, there is / there are and prepositions | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s11-houses-there-is-prepositions/slides/) |
 
+## Session 12 · Rooms to rent
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Session 12: Rooms to rent · reading, listening (Maluma’s house) and writing, with notes for the teacher | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s12-rooms-to-rent/slides/) |
+| PDF | Rooms to rent · A · fillable, reading, listening and writing | [File](s12-rooms-to-rent/ROOMS_TO_RENT_A.pdf) |
+| PDF | Rooms to rent · B accessible · fillable, with Catalan support | [File](s12-rooms-to-rent/ROOMS_TO_RENT_B_accessible.pdf) |
+| PDF | Rooms to rent · C adapted · fillable, adapted questions | [File](s12-rooms-to-rent/ROOMS_TO_RENT_C_adapted.pdf) |
+
 ## Session 13 · Design your Sims’ house
 
 | Type | Material | Link |
