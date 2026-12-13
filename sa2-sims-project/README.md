@@ -86,6 +86,21 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | PDF | Giving directions · B accessible · fillable | [File](s15-places-mayor-directions/GIVING_DIRECTIONS_B_accessible.pdf) |
 | PDF | Giving directions · C adapted · fillable | [File](s15-places-mayor-directions/GIVING_DIRECTIONS_C_adapted.pdf) |
 
+## Session 17 · City Taboo and directions
+
+| Type | Material | Link |
+| --- | --- | --- |
+| Slides | Session 17: City Taboo and directions · plan for the session, with notes for the teacher | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s17-city-taboo-directions/slides/) |
+| Game | City Taboo · hot-seat team game for the projector | [Open](https://csanc133-netizen.github.io/1ESOANG/sa2-sims-project/s17-city-taboo-directions/city-taboo/) |
+| PDF | City Taboo · printable cards · if there is no projector | [File](s17-city-taboo-directions/CITY_TABOO_CARDS.pdf) |
+| PDF | Speaking: giving directions · Student A · fillable | [File](s17-city-taboo-directions/SPEAKING_DIRECTIONS_STUDENT_A.pdf) |
+| PDF | Speaking: giving directions · Student B · fillable | [File](s17-city-taboo-directions/SPEAKING_DIRECTIONS_STUDENT_B.pdf) |
+| PDF | Speaking with support · Student A · fillable | [File](s17-city-taboo-directions/SPEAKING_DIRECTIONS_STUDENT_A_support.pdf) |
+| PDF | Speaking with support · Student B · fillable | [File](s17-city-taboo-directions/SPEAKING_DIRECTIONS_STUDENT_B_support.pdf) |
+| PDF | Word search: places in a city · A | [File](s17-city-taboo-directions/WORD_SEARCH_PLACES_A.pdf) |
+| PDF | Word search: places in a city · B accessible | [File](s17-city-taboo-directions/WORD_SEARCH_PLACES_B_accessible.pdf) |
+| PDF | Word search: places in a city · C adapted | [File](s17-city-taboo-directions/WORD_SEARCH_PLACES_C_adapted.pdf) |
+
 ## Whole scenario · Grammar and games
 
 | Type | Material | Link |
