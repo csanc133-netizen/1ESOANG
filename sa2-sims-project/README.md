@@ -4,6 +4,15 @@
 
 Slides, games and interactive pages open in the browser from the website. PDFs and other files open from this folder.
 
+## Whole term · Class calendar
+
+| Type | Material | Link |
+| --- | --- | --- |
+| PDF | Calendar · 1r ESO A · A4, sessions, exams and key dates | [File](calendar/ENGLISH_CALENDAR_1ESO_A.pdf) |
+| Image | Calendar · 1r ESO A · image · for Classroom | [File](calendar/ENGLISH_CALENDAR_1ESO_A.png) |
+| PDF | Calendar · 1r ESO B · A4, sessions, exams and key dates | [File](calendar/ENGLISH_CALENDAR_1ESO_B.pdf) |
+| Image | Calendar · 1r ESO B · image · for Classroom | [File](calendar/ENGLISH_CALENDAR_1ESO_B.png) |
+
 ## Sessions 1–2 · Warm-up: clothes and the house
 
 | Type | Material | Link |
