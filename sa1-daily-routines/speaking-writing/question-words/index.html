@@ -1,0 +1,228 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Question Words</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: lesson app in four stages — learn the question words, match answers, build questions, do or does? */
+:root {
+  --bg: #FFF8EE; --sheet: #FFFFFF; --ink: #1D2A47; --muted: #5A6785; --line: #D6DEEA;
+  --accent: #E0670E; --accent-ink: #B34E0A; --focus: #2F5E9E; --chip: #FFFFFF; --chip-line: #CBD5E4;
+  --ok: #2E7D4F; --ok-bg: #E3F3E8; --bad: #C2372B; --bad-bg: #FBE4E1; --soft: #FDEBDD; --soft-b: #EAF2FB;
+  --qw: #B34E0A; --qw-bg: #FCE9DA; --aux: #2F5E9E; --aux-bg: #E4EDF8;
+  --display: "Fredoka", "Nunito", system-ui, sans-serif; --body: "Nunito", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121A2C; --sheet: #1B253B; --ink: #EEF2F9; --muted: #A9B4CB; --line: #33415E;
+  --accent: #F5893A; --accent-ink: #F5A04A; --focus: #8FB3E8; --chip: #22304B; --chip-line: #3A4A6B;
+  --ok: #6FD196; --ok-bg: #173A28; --bad: #FF8A7E; --bad-bg: #44201D; --soft: #3A2A1C; --soft-b: #1E2E4A;
+  --qw: #F5A04A; --qw-bg: #3F2A17; --aux: #8FB3E8; --aux-bg: #1F3352; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121A2C; --sheet: #1B253B; --ink: #EEF2F9; --muted: #A9B4CB; --line: #33415E;
+  --accent: #F5893A; --accent-ink: #F5A04A; --focus: #8FB3E8; --chip: #22304B; --chip-line: #3A4A6B;
+  --ok: #6FD196; --ok-bg: #173A28; --bad: #FF8A7E; --bad-bg: #44201D; --soft: #3A2A1C; --soft-b: #1E2E4A;
+  --qw: #F5A04A; --qw-bg: #3F2A17; --aux: #8FB3E8; --aux-bg: #1F3352; color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 20px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { display: flex; justify-content: space-between; gap: 12px; font: 800 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+h1 { font: 700 clamp(30px, 6vw, 44px)/1.1 var(--display); margin: 18px 0 6px; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 14px; max-width: 62ch; }
+button { font-family: inherit; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.qw { color: var(--qw); font-weight: 800; } .aux { color: var(--aux); font-weight: 800; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 800; font-size: 14px; margin: 0 0 16px; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.step { background: var(--sheet); border: 2px solid var(--line); border-radius: 14px; padding: 9px 10px; text-align: left; cursor: pointer; color: var(--ink); display: flex; gap: 8px; align-items: center; min-width: 0; }
+.step .n { font: 700 15px/1 var(--display); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--soft-b); color: var(--ink); }
+.step b { font: 600 15px/1.15 var(--display); display: block; min-width: 0; }
+.step small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.step[aria-current="step"] { border-color: var(--accent); background: var(--soft); }
+.step.done .n { background: var(--ok); color: var(--sheet); }
+.box { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-top: 16px; }
+.box h2 { font: 600 26px/1.15 var(--display); margin: 0 0 4px; }
+.how { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+.btn { font: 600 16px var(--display); border-radius: 12px; padding: 9px 18px; cursor: pointer; border: 2px solid var(--ink); background: var(--sheet); color: var(--ink); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.sm { font-size: 14px; padding: 6px 12px; border-width: 1.5px; }
+.nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+.fb { font-weight: 800; margin: 8px 0 0; min-height: 1.3em; }
+.fb.ok { color: var(--ok); } .fb.bad { color: var(--bad); }
+/* learn cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.wcard { background: var(--chip); border: 2px solid var(--chip-line); border-radius: 16px; padding: 14px; cursor: pointer; text-align: left; color: var(--ink); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wcard:hover { border-color: var(--accent); }
+.wcard .w { font: 600 26px/1.1 var(--display); color: var(--qw); }
+.wcard .about { font-weight: 800; font-size: 15px; color: var(--muted); }
+.wcard .em { font-size: 26px; }
+.wcard .ex { border-top: 1.5px dashed var(--line); padding-top: 8px; margin-top: 2px; font-size: 15px; font-weight: 700; }
+.wcard .ex > span { display: block; }
+.wcard .ex .an { color: var(--muted); font-style: italic; margin-top: 2px; }
+.wcard .tap { font-size: 13px; font-weight: 800; color: var(--accent-ink); }
+.wcard.open { border-color: var(--qw); background: var(--qw-bg); }
+/* options */
+.q { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 12px; }
+.q .lab { font-weight: 800; margin: 0 0 8px; font-size: 18px; }
+.q .lab .k { color: var(--accent-ink); margin-right: 8px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { font: 700 16px var(--body); color: var(--ink); background: var(--chip); border: 2px solid var(--chip-line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.opt.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .opt.bad, .line.bad { animation: shake .35s; } @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } } }
+.ans { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.ans i { color: var(--muted); }
+/* build */
+.line { min-height: 50px; border: 2px dashed var(--chip-line); border-radius: 12px; padding: 6px 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+.line.ok { border-style: solid; border-color: var(--ok); background: var(--ok-bg); }
+.line.bad { border-color: var(--bad); }
+.line .ph { color: var(--muted); font-size: 15px; font-weight: 700; }
+.wchip { font: 700 18px var(--body); color: var(--ink); background: var(--chip); border: 2px solid var(--chip-line); border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+.wchip.c-q { color: var(--qw); border-color: var(--qw); }
+.wchip.c-a { color: var(--aux); border-color: var(--aux); }
+.wchip:disabled { opacity: .35; cursor: default; }
+.placed { padding: 2px 4px; }
+.placed.c-q { color: var(--qw); } .placed.c-a { color: var(--aux); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+/* rules */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+.rule { border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.rule h3 { font: 600 18px var(--display); margin: 0 0 6px; }
+.rule p { margin: 4px 0; font-size: 17px; }
+.sent { font-size: 19px; font-weight: 700; margin: 0 0 8px; }
+.blank { display: inline-block; min-width: 64px; border-bottom: 2.5px solid var(--ink); text-align: center; color: var(--aux); }
+.blank.v { color: var(--ink); }
+@media (max-width: 640px) {
+  .step { flex-direction: column; align-items: center; text-align: center; padding: 8px 4px; }
+  .step b { font-size: 12px; } .step small { display: none; }
+  .rules { grid-template-columns: 1fr; }
+  .box { padding: 14px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .wcard .w { font-size: 22px; }
+}
+</style>
+
+<div class="wrap">
+  <div class="top"><span>English · 1 ESO</span><span>Speaking · Daily routines interview</span></div>
+  <h1>Question words</h1>
+  <p class="lead">Get ready for the interview! Learn the question words and practise making questions about daily routines. Do the four stages in order.</p>
+  <p class="key"><span><span class="qw">orange</span> = question word</span><span><span class="aux">blue</span> = do / does</span></p>
+  <nav class="steps" id="steps" aria-label="Stages"></nav>
+  <main id="stage"></main>
+</div>
+
+<script>
+const WORDS = [
+  { w: "What", em: "🥣", about: "a thing or an activity", q: "What do you have for breakfast?", a: "Cereal and milk." },
+  { w: "What time", em: "⏰", about: "the exact time", q: "What time do you get up?", a: "At seven o’clock." },
+  { w: "When", em: "🗓️", about: "a moment or part of the day", q: "When do you do your homework?", a: "In the evening." },
+  { w: "Where", em: "📍", about: "a place", q: "Where do you have lunch?", a: "At school." },
+  { w: "Who", em: "🧑‍🤝‍🧑", about: "a person", q: "Who do you walk to school with?", a: "With my sister." },
+  { w: "How", em: "🚌", about: "the way you do something", q: "How do you go to school?", a: "By bus." },
+  { w: "How often", em: "🔁", about: "frequency", q: "How often do you play football?", a: "Twice a week." },
+  { w: "Why", em: "💬", about: "a reason", q: "Why do you get up early?", a: "Because school starts at eight." }
+];
+const MATCH = [
+  { a: "At half past seven.", k: "What time" }, { a: "In the park.", k: "Where" },
+  { a: "On foot.", k: "How" }, { a: "Every day.", k: "How often" },
+  { a: "My grandma.", k: "Who" }, { a: "Because I’m hungry.", k: "Why" },
+  { a: "Pasta and salad.", k: "What" }, { a: "At the weekend.", k: "When" }
+];
+// build: [word, colour] in the right order; shown scrambled by "mix"
+const BUILD = [
+  { w: [["What time", "q"], ["do", "a"], ["you", ""], ["get up", ""]], mix: [2, 3, 0, 1], a: "At seven o’clock." },
+  { w: [["Where", "q"], ["does", "a"], ["she", ""], ["have lunch", ""]], mix: [3, 1, 2, 0], a: "At school." },
+  { w: [["How often", "q"], ["do", "a"], ["you", ""], ["play football", ""]], mix: [1, 3, 0, 2], a: "Three times a week." },
+  { w: [["How", "q"], ["does", "a"], ["he", ""], ["go to school", ""]], mix: [2, 0, 3, 1], a: "By bike." },
+  { w: [["What", "q"], ["do", "a"], ["you", ""], ["do", ""], ["after school", ""]], mix: [4, 3, 0, 2, 1], a: "I play basketball." }
+];
+const DODOES = [
+  { s: ["What time", " ", " your sister get up?"], o: ["do", "does"], k: 1, why: "your sister = she → does", hint: "Who gets up? Your sister = she." },
+  { s: ["Where", " ", " you do your homework?"], o: ["do", "does"], k: 0, why: "you → do", hint: "Look at the person: you." },
+  { s: ["How often", " ", " he play video games?"], o: ["do", "does"], k: 1, why: "he → does", hint: "Look at the person: he." },
+  { s: ["When", " ", " your friends go to the park?"], o: ["do", "does"], k: 0, why: "your friends = they → do", hint: "Your friends = they." },
+  { s: ["What time", " does he ", " to bed?"], o: ["go", "goes"], k: 0, verb: true, why: "after does, the verb has no -s", hint: "Look at does. Does the verb need -s?" },
+  { s: ["What", " does she ", " for breakfast?"], o: ["have", "has"], k: 0, verb: true, why: "after does we say have, not has", hint: "Look at does. Has or have?" }
+];
+
+const S = {
+  cur: 0, open: WORDS.map(() => false),
+  match: MATCH.map(() => ({ done: false, wrong: [] })),
+  build: BUILD.map(() => ({ placed: [], ok: false, bad: false })),
+  dd: DODOES.map(() => ({ done: false, wrong: [] }))
+};
+const STAGES = [{ t: "Learn", s: "8 question words" }, { t: "Match", s: "Answer → word" }, { t: "Build", s: "Make questions" }, { t: "Do or does?", s: "Check the verb" }];
+const doneStage = i => i === 0 ? S.open.every(Boolean) : i === 1 ? S.match.every(x => x.done) : i === 2 ? S.build.every(x => x.ok) : S.dd.every(x => x.done);
+const colourQ = q => { const w = WORDS.map(x => x.w).sort((a, b) => b.length - a.length).find(x => q.startsWith(x)); return `<span class="qw">${w}</span> <span class="aux">${q.slice(w.length + 1).split(" ")[0]}</span> ${q.slice(w.length + 1).split(" ").slice(1).join(" ")}`; };
+
+function stepsHtml() {
+  return STAGES.map((s, i) => `<button class="step${doneStage(i) ? " done" : ""}" type="button" data-go="${i}"${i === S.cur ? ' aria-current="step"' : ""}><span class="n">${doneStage(i) ? "✓" : i + 1}</span><span><b>${s.t}</b><small>${s.s}</small></span></button>`).join("");
+}
+function navHtml() {
+  const prev = S.cur > 0 ? `<button class="btn" type="button" data-go="${S.cur - 1}">← Back</button>` : "<span></span>";
+  const next = S.cur < 3 ? `<button class="btn main" type="button" data-go="${S.cur + 1}">Next stage →</button>` : ([0, 1, 2, 3].every(doneStage) ? `<p class="fb ok">Well done! Now write your interview questions.</p>` : "");
+  return `<div class="nav">${prev}${next}</div>`;
+}
+function optBtn(st, label, attr, val, correct) {
+  const cls = st.wrong.includes(label) ? " bad" : (st.done && correct ? " ok" : "");
+  return `<button class="opt${cls}" type="button" ${attr}="${val}"${st.done || st.wrong.includes(label) ? " disabled" : ""}>${label}</button>`;
+}
+
+function render() {
+  document.getElementById("steps").innerHTML = stepsHtml();
+  const el = document.getElementById("stage");
+  if (S.cur === 0) {
+    el.innerHTML = `<section class="box"><h2>1 · Learn the question words</h2><p class="how">Tap each card to see an example question and answer. Open all 8 cards.</p>
+      <div class="cards">${WORDS.map((w, i) => `<button class="wcard${S.open[i] ? " open" : ""}" type="button" data-card="${i}" aria-expanded="${S.open[i]}"><span class="em" aria-hidden="true">${w.em}</span><span class="w">${w.w}</span><span class="about">asks about ${w.about}</span>${S.open[i] ? `<span class="ex"><span>${colourQ(w.q)}</span><span class="an">${w.a}</span></span>` : `<span class="tap">Tap to see an example</span>`}</button>`).join("")}</div>
+      ${navHtml()}</section>`;
+  } else if (S.cur === 1) {
+    el.innerHTML = `<section class="box"><h2>2 · Match the answer</h2><p class="how">Read the answer. Which question word does the question start with?</p>
+      ${MATCH.map((m, i) => { const st = S.match[i]; return `<div class="q"><p class="lab"><span class="k">${i + 1}</span>“${m.a}”</p><div class="opts">${WORDS.map(w => optBtn(st, w.w, "data-m", i + "|" + w.w, w.w === m.k)).join("")}</div><p class="fb${st.done ? " ok" : st.wrong.length ? " bad" : ""}">${st.done ? `Yes! <span class="qw">${m.k}</span> asks about ${WORDS.find(w => w.w === m.k).about}.` : st.wrong.length ? "Try again. What does the answer tell you: a time, a place, a person…?" : ""}</p></div>`; }).join("")}
+      ${navHtml()}</section>`;
+  } else if (S.cur === 2) {
+    el.innerHTML = `<section class="box"><h2>3 · Build the question</h2><p class="how">Tap the words in the right order: <span class="qw">question word</span> + <span class="aux">do / does</span> + person + verb.</p>
+      ${BUILD.map((b, i) => { const st = S.build[i];
+        const line = st.placed.length ? st.placed.map(j => `<span class="placed c-${b.w[j][1] || "x"}">${b.w[j][0]}</span>`).join("") + (st.ok ? "?" : "") : `<span class="ph">Tap the words below…</span>`;
+        return `<div class="q"><p class="ans"><span class="k qw">${i + 1}</span> Answer: <i>${b.a}</i></p><div class="line${st.ok ? " ok" : st.bad ? " bad" : ""}">${line}</div>
+          <div class="row"><div class="opts">${b.mix.map(j => `<button class="wchip c-${b.w[j][1] || "x"}" type="button" data-b="${i}|${j}"${st.placed.includes(j) || st.ok ? " disabled" : ""}>${b.w[j][0]}</button>`).join("")}</div>${st.ok ? "" : `<button class="btn sm" type="button" data-reset="${i}">Start again</button>`}</div>
+          <p class="fb${st.ok ? " ok" : st.bad ? " bad" : ""}">${st.ok ? "Perfect question!" : st.bad ? "Not quite. Press Start again and remember: question word first, then do / does." : ""}</p></div>`; }).join("")}
+      ${navHtml()}</section>`;
+  } else {
+    el.innerHTML = `<section class="box"><h2>4 · Do or does?</h2><p class="how">Read the rules. Then choose the right word for each question.</p>
+      <div class="rules"><div class="rule"><h3>I · you · we · they</h3><p><span class="qw">Where</span> <span class="aux">do</span> you live?</p></div><div class="rule"><h3>he · she · it</h3><p><span class="qw">Where</span> <span class="aux">does</span> she live?</p><p style="font-size:15px;color:var(--muted);font-weight:700">After <span class="aux">does</span>, the verb has no -s: does she <b>live</b></p></div></div>
+      ${DODOES.map((d, i) => { const st = S.dd[i]; const fill = st.done ? d.o[d.k] : "";
+        return `<div class="q"><p class="sent"><span class="k qw" style="margin-right:8px">${i + 1}</span><span class="qw">${d.s[0]}</span>${d.verb ? ` <span class="aux">${d.s[1].trim().split(" ")[0]}</span> ${d.s[1].trim().split(" ").slice(1).join(" ")} <span class="blank v">${fill || "&nbsp;"}</span>` : ` <span class="blank">${fill || "&nbsp;"}</span>`}${d.s[2]}</p>
+          <div class="opts">${d.o.map((o, oi) => optBtn(st, o, "data-d", i + "|" + oi, oi === d.k)).join("")}</div>
+          <p class="fb${st.done ? " ok" : st.wrong.length ? " bad" : ""}">${st.done ? "Correct! " + d.why[0].toUpperCase() + d.why.slice(1) + "." : st.wrong.length ? "Not quite. " + d.hint : ""}</p></div>`; }).join("")}
+      ${navHtml()}</section>`;
+  }
+}
+
+document.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]");
+  if (go) { S.cur = +go.dataset.go; render(); window.scrollTo(0, 0); return; }
+  const card = e.target.closest("[data-card]");
+  if (card) { const i = +card.dataset.card; S.open[i] = true; render(); const c = document.querySelector(`[data-card="${i}"]`); if (c) c.focus(); return; }
+  const m = e.target.closest("[data-m]");
+  if (m) { const [i, w] = m.dataset.m.split("|"); const st = S.match[+i]; if (st.done) return;
+    if (w === MATCH[+i].k) st.done = true; else if (!st.wrong.includes(w)) st.wrong.push(w); render(); return; }
+  const b = e.target.closest("[data-b]");
+  if (b) { const [i, j] = b.dataset.b.split("|").map(Number); const st = S.build[i]; if (st.ok || st.placed.includes(j)) return;
+    st.placed.push(j); st.bad = false;
+    if (st.placed.length === BUILD[i].w.length) {
+      const said = st.placed.map(k => BUILD[i].w[k][0]).join(" "), right = BUILD[i].w.map(x => x[0]).join(" ");
+      if (said === right) st.ok = true; else st.bad = true;
+    }
+    render(); return; }
+  const r = e.target.closest("[data-reset]");
+  if (r) { const st = S.build[+r.dataset.reset]; st.placed = []; st.bad = false; render(); return; }
+  const d = e.target.closest("[data-d]");
+  if (d) { const [i, oi] = d.dataset.d.split("|").map(Number); const st = S.dd[i]; if (st.done) return;
+    if (oi === DODOES[i].k) st.done = true; else if (!st.wrong.includes(DODOES[i].o[oi])) st.wrong.push(DODOES[i].o[oi]); render(); return; }
+});
+render();
+</script>
+
+</body></html>

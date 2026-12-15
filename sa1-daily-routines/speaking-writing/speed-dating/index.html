@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed Dating: Daily Routines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&amp;display=swap">
+<style>*,*::before,*::after{margin:0;box-sizing:border-box}</style>
+<style></style>
+<style>
+html,body{margin:0;height:100%;background:#0E2A23;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute!important;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none!important;overflow:hidden}
+#stage>section.on{display:flex!important}
+#stage aside{display:none}
+x-icon{display:inline-flex;width:1em;height:1em;color:inherit;flex:none}
+x-icon svg{width:100%;height:100%}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,42,35,.82);color:#E9F7F1;
+ font:600 14px 'Atkinson Hyperlegible',Arial,sans-serif;border-radius:999px;padding:6px 10px;opacity:0;transition:opacity .25s;z-index:10}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{background:#E9F7F1;color:#0E2A23;border:0;border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #FFC93C}
+#notes{position:fixed;right:16px;top:16px;width:min(440px,40vw);max-height:70vh;overflow:auto;background:#FBFDFC;color:#0E2A23;border:3px solid #0E2A23;
+ border-radius:14px;padding:16px 18px;font:16px/1.45 'Atkinson Hyperlegible',Arial,sans-serif;display:none;z-index:11;box-shadow:0 6px 0 #0E2A23}
+#notes.on{display:block}
+#notes b{display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Speed Dating: Daily Routines">
+<section id="cover" data-transition="fade" style="background:#1D2A47;color:#FFF8EE;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:row;align-items:center;gap:80px">
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#F5A04A">English · 1 ESO</p>
+<h1 style="font-family:'Fredoka', Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.05;color:#FFF8EE">Speed dating</h1>
+<p style="font-size:44px;color:#C9D6EA">Daily routines · 20 minutes</p>
+<div style="display:flex;flex-direction:row;gap:16px">
+<p style="font-size:32px;font-weight:800;color:#141B2E;background:#F5A04A;padding:14px 32px;border-radius:999px">What time do you get up?</p>
+</div>
+</div>
+<div style="width:560px;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:40px;font-weight:700;color:#141B2E;background:#FFF8EE;padding:24px 36px;border-radius:24px">Do you play football?</p>
+<p style="font-size:40px;font-weight:700;color:#FFF8EE;background:#2A3A5E;padding:24px 36px;border-radius:24px">Yes, I do. And you?</p>
+<p style="font-size:40px;font-weight:700;color:#141B2E;background:#FFF8EE;padding:24px 36px;border-radius:24px">No, I don’t. I ride a bike.</p>
+</div>
+<aside>Speaking: students interview several classmates about their daily routines. Practise the present simple, question formation and turn-taking. Hand out the record sheet first (A, B for the accessible group, C for Aleix M.).</aside>
+</section>
+
+<section id="howto" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Set-up</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">How it works</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:28px">
+<div style="background:#FFFFFF;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#B34E0A">1</p><p style="font-size:36px">Sit <b>opposite</b> a partner.</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#B34E0A">2</p><p style="font-size:36px">Ask and answer for <b>2 minutes</b>.</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#B34E0A">3</p><p style="font-size:36px">Write <b>short notes</b> on your sheet.</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#B34E0A">4</p><p style="font-size:36px">“Change!” Row B moves <b>one seat</b>.</p></div>
+</div>
+<div style="display:flex;flex-direction:row;gap:24px;align-items:center">
+<p style="font-size:32px;font-weight:800;color:#FFF8EE;background:#1D2A47;padding:14px 32px;border-radius:999px">Row A stays</p>
+<p style="font-size:32px;font-weight:800;color:#141B2E;background:#F5A04A;padding:14px 32px;border-radius:999px">Row B moves →</p>
+<p style="font-size:32px;color:#4A5568">5 partners · 2 minutes each</p>
+</div>
+<aside>Put the desks in two rows facing each other (row A and row B). Give 2 minutes per round, then say “Change!”; row B moves one seat to the right and the last student goes to the first seat. Five rounds is about 12 minutes, which leaves time to report back. Pair version C (Aleix M.) with a patient partner in row A so he can stay seated.</aside>
+</section>
+
+<section id="questions" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Ask</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Questions about routines</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:20px 32px">
+<p style="font-size:38px;font-weight:700;color:#B34E0A;background:#FFFFFF;border-radius:16px;padding:20px 32px">⏰ What time do you get up?</p>
+<p style="font-size:38px;font-weight:700;color:#B34E0A;background:#FFFFFF;border-radius:16px;padding:20px 32px">🥣 What do you have for breakfast?</p>
+<p style="font-size:38px;font-weight:700;color:#B34E0A;background:#FFFFFF;border-radius:16px;padding:20px 32px">🚌 How do you go to school?</p>
+<p style="font-size:38px;font-weight:700;color:#B34E0A;background:#FFFFFF;border-radius:16px;padding:20px 32px">⚽ What do you do after school?</p>
+<p style="font-size:38px;font-weight:700;color:#B34E0A;background:#FFFFFF;border-radius:16px;padding:20px 32px">📅 What do you do on Saturday morning?</p>
+<p style="font-size:38px;font-weight:700;color:#B34E0A;background:#FFFFFF;border-radius:16px;padding:20px 32px">🎸 Do you play the guitar?</p>
+<p style="font-size:38px;font-weight:700;color:#B34E0A;background:#FFFFFF;border-radius:16px;padding:20px 32px">📺 How often do you watch TV?</p>
+<p style="font-size:38px;font-weight:700;color:#B34E0A;background:#FFFFFF;border-radius:16px;padding:20px 32px">🛏️ What time do you go to bed?</p>
+</div>
+<p style="font-size:32px;color:#4A5568">Question: <b style="color:#1D2A47">(question word) + do + you + verb?</b></p>
+<aside>Drill the questions chorally before starting, especially the intonation of yes / no questions. These are the same questions as on the record sheet.</aside>
+</section>
+
+<section id="talk" data-transition="fade" style="background:#EAF2FB;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2F5E9E">Answer and take turns</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Keep the conversation going</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;background:#FFFFFF;border-top:12px solid #2F5E9E;border-radius:24px;padding:36px 44px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#2F5E9E">Answer</h3>
+<p style="font-size:38px">Yes, I <b>do</b>. / No, I <b>don’t</b>.</p>
+<p style="font-size:38px">I get up <b>at seven</b>.</p>
+<p style="font-size:38px"><b>On Saturday morning</b> I play football.</p>
+</div>
+<div style="flex:1;background:#FFFFFF;border-top:12px solid #E0670E;border-radius:24px;padding:36px 44px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">Take turns</h3>
+<p style="font-size:38px"><b>And you?</b> · <b>Your turn!</b></p>
+<p style="font-size:38px"><b>Me too!</b> · <b>Really?</b></p>
+<p style="font-size:38px"><b>Sorry, can you repeat?</b></p>
+</div>
+</div>
+<p style="font-size:32px;color:#4A5568">One question each, then swap. Don’t only ask: answer and say <b style="color:#1D2A47">“And you?”</b></p>
+<aside>Model a 30-second conversation with a student so the class hears the turn-taking: question, answer, “And you?”, answer, next question.</aside>
+</section>
+
+<section id="change" data-transition="fade" style="background:#E0670E;color:#141B2E;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px">
+<h1 style="font-family:'Fredoka', Verdana, sans-serif;font-size:220px;font-weight:600;line-height:1;color:#141B2E;text-align:center">Change!</h1>
+<p style="font-size:48px;font-weight:800;color:#141B2E;text-align:center">Row B: move one seat →</p>
+<p style="font-size:36px;font-weight:700;color:#FFF8EE;background:#1D2A47;padding:16px 40px;border-radius:999px">New partner · 2 minutes</p>
+<aside>Show this slide at the end of each round. Go back one slide if students need the language again.</aside>
+</section>
+
+<section id="report" data-transition="fade" style="background:#1D2A47;color:#FFF8EE;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#F5A04A">Report back</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#FFF8EE">Tell the class about your partners</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:28px">
+<p style="font-size:56px;font-weight:700;color:#FFF8EE;background:#2A3A5E;padding:28px 44px;border-radius:24px">Marc get<span style="color:#F5A04A">s</span> up at seven.</p>
+<p style="font-size:56px;font-weight:700;color:#FFF8EE;background:#2A3A5E;padding:28px 44px;border-radius:24px">Laia go<span style="color:#F5A04A">es</span> to school by bus.</p>
+<p style="font-size:56px;font-weight:700;color:#FFF8EE;background:#2A3A5E;padding:28px 44px;border-radius:24px">Pol <span style="color:#F5A04A">doesn’t</span> play the guitar.</p>
+</div>
+<div style="display:flex;flex-direction:row;gap:16px">
+<p style="font-size:32px;font-weight:800;color:#141B2E;background:#F5A04A;padding:14px 32px;border-radius:999px">he / she + verb + -s · doesn’t</p>
+</div>
+<aside>Students write two sentences in exercise 2 of the sheet, then a few read them aloud. Check the third person -s and doesn’t.</aside>
+</section>
+
+</main>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<nav id="bar" aria-label="Slide controls"><button id="bp" aria-label="Previous">◀</button><span id="cnt">1</span><button id="bn" aria-label="Next">▶</button><button id="bnotes">Notes (N)</button><button id="bfs">Full screen (F)</button></nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),S=[...stage.children],cnt=document.getElementById('cnt'),notes=document.getElementById('notes');
+let i=0;
+function frags(s){return [...s.querySelectorAll('.fragment')].map((f,k)=>({f,k,ix:f.dataset.fragmentIndex!==undefined?+f.dataset.fragmentIndex:null}))
+  .sort((a,b)=>((a.ix??a.k)-(b.ix??b.k))||a.k-b.k).map(o=>o.f)}
+function groups(s){const g=[];let last=null;frags(s).forEach(f=>{const ix=f.dataset.fragmentIndex;if(ix!==undefined&&ix===last&&g.length)g[g.length-1].push(f);else g.push([f]);last=ix});return g}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n,all){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  groups(s).forEach(g=>g.forEach(f=>{f.classList.toggle('visible',!!all);f.classList.remove('current-fragment')}));
+  s.classList.add('on');cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
+  const a=s.querySelector('aside');notes.innerHTML='<b>Notes · slide '+(i+1)+'</b>'+(a?a.innerHTML:'—')}
+function next(){const g=groups(S[i]),h=g.find(x=>!x[0].classList.contains('visible'));
+  if(h){S[i].querySelectorAll('.current-fragment').forEach(f=>f.classList.remove('current-fragment'));h.forEach(f=>f.classList.add('visible','current-fragment'))}
+  else if(i<S.length-1)show(i+1,false)}
+function prev(){const g=groups(S[i]).filter(x=>x[0].classList.contains('visible'));
+  if(g.length){g[g.length-1].forEach(f=>f.classList.remove('visible','current-fragment'))}else if(i>0)show(i-1,true)}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))if(e.key===' '||e.key==='Enter')return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1,true);
+  else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+stage.addEventListener('click',e=>{if(e.clientX<innerWidth/3)prev();else next()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null});
+document.getElementById('bp').onclick=prev;document.getElementById('bn').onclick=next;
+document.getElementById('bnotes').onclick=()=>notes.classList.toggle('on');
+document.getElementById('bfs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('resize',fit);fit();const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>

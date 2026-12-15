@@ -1,0 +1,306 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Present Simple Board Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700;800&display=swap">
+<style>
+/* Layout: board (5 × 6 snake) beside a turn panel; stacks on narrow screens. Squares follow the worksheet code: sentence = Write (purple), action squares = neutral grey. */
+:root {
+  --bg: #ffffff; --surface: #ffffff; --ink: #1a1a1a; --muted: #555b66; --line: #d5d8de; --soft: #f1f2f4; --act: #e6e8ec;
+  --wri: #6b3fc4; --wri-bg: #f3eefc; --wri-ink: #ffffff;
+  --ok: #18794a; --ok-bg: #e2f5ea; --bad: #b42318; --bad-bg: #fdecea;
+  --p1: #d9480f; --p2: #0e7c86; --p3: #b7791f; --p4: #1a1a1a;
+  --display: 'Lexend', 'Arial Rounded MT Bold', Arial, sans-serif;
+  --body: 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15171c; --surface: #1d2027; --ink: #f1f2f4; --muted: #a9afba; --line: #3a3f4a; --soft: #262a33; --act: #2c3039;
+  --wri: #b49af0; --wri-bg: #2a2142; --wri-ink: #15171c; --ok: #5cc28d; --ok-bg: #14301f; --bad: #f08a80; --bad-bg: #3a1a17;
+  --p1: #ff7a45; --p2: #3cc2cc; --p3: #e9b44c; --p4: #f1f2f4; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15171c; --surface: #1d2027; --ink: #f1f2f4; --muted: #a9afba; --line: #3a3f4a; --soft: #262a33; --act: #2c3039;
+  --wri: #b49af0; --wri-bg: #2a2142; --wri-ink: #15171c; --ok: #5cc28d; --ok-bg: #14301f; --bad: #f08a80; --bad-bg: #3a1a17;
+  --p1: #ff7a45; --p2: #3cc2cc; --p3: #e9b44c; --p4: #f1f2f4; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.4;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 32px }
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer }
+:focus-visible { outline: 3px solid var(--wri); outline-offset: 2px }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.logo { width: 48px; height: 48px; border: 2px solid var(--ink); border-radius: 14px; display: grid; place-items: center; flex: none }
+.top h1 { font-size: clamp(24px, 4.6vw, 32px); font-weight: 800 }
+.pill { display: inline-block; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 2px 11px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; align-self: flex-start }
+.rule { height: 3px; background: var(--ink); border-radius: 2px }
+.game { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start }
+@media (max-width: 900px) { .game { grid-template-columns: 1fr } }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; min-width: 0 }
+.sq { position: relative; aspect-ratio: 1.55; border-radius: 12px; padding: 6px 8px 22px; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: clamp(10px, 1.25vw, 14px); line-height: 1.18; overflow: hidden; border: 2px solid transparent }
+.sq .no { position: absolute; right: 7px; bottom: 4px; font-family: var(--display); font-weight: 800; font-size: clamp(11px, 1.3vw, 15px); font-variant-numeric: tabular-nums; opacity: .9 }
+.sq.s { background: var(--wri-bg); border-color: var(--wri) }
+.sq.s .no { color: var(--wri) }
+.sq.s b { color: var(--wri) }
+.sq.a { background: var(--act); color: var(--ink); font-weight: 700 }
+.sq.a svg { display: block; margin: 0 auto 3px; width: clamp(16px, 2.2vw, 26px); height: auto }
+.sq.end { background: var(--ink); color: var(--bg); font-family: var(--display); font-weight: 800; font-size: clamp(15px, 2.4vw, 26px); padding-bottom: 8px }
+.sq.here { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink) }
+.toks { position: absolute; left: 5px; bottom: 4px; display: flex; gap: 2px; flex-wrap: wrap; max-width: 70% }
+.tok { width: clamp(16px, 2vw, 24px); height: clamp(16px, 2vw, 24px); border-radius: 50%; border: 2px solid var(--bg); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: clamp(9px, 1vw, 12px); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.35); transition: transform .2s }
+.tok.t2 { border-radius: 4px } .tok.t3 { border-radius: 50% 50% 4px 50% } .tok.t4 { border-radius: 6px; transform: rotate(45deg) } .tok.t4 span { transform: rotate(-45deg) }
+.panel { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.turn { display: flex; align-items: center; gap: 10px }
+.turn .tok { width: 34px; height: 34px; font-size: 15px }
+.turn h2 { font-size: 21px }
+.dicebox { display: flex; align-items: center; gap: 14px }
+.die { width: 74px; height: 74px; border-radius: 16px; border: 3px solid var(--ink); background: var(--surface); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 9px; flex: none }
+.die i { width: 13px; height: 13px; border-radius: 50%; background: var(--ink); place-self: center; visibility: hidden }
+.die i.on { visibility: visible }
+.die.rolling { animation: shake .45s ease-in-out }
+@keyframes shake { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-14deg) scale(1.05) } 50% { transform: rotate(10deg) } 75% { transform: rotate(-6deg) } }
+.btn { background: var(--ink); color: var(--bg); border: 0; border-radius: 12px; padding: 12px 20px; font-family: var(--display); font-weight: 700; font-size: 17px; min-height: 50px }
+.btn.purple { background: var(--wri); color: var(--wri-ink) }
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line) }
+.btn.okb { background: var(--ok); color: #fff } .btn.badb { background: var(--bad); color: #fff }
+.btn:disabled { opacity: .4; cursor: default }
+.card { border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px }
+.card.s { background: var(--wri-bg); border: 2px solid var(--wri) }
+.card.a { background: var(--act) }
+.card .sent { font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1.3 }
+.card .sent b { color: var(--wri); white-space: nowrap }
+.card label { font-weight: 700; font-size: 15px }
+.card input { width: 100%; border: 2px solid var(--wri); border-radius: 12px; padding: 11px 13px; font-size: 19px; background: var(--surface); min-height: 50px }
+.fb { border-radius: 12px; padding: 10px 12px; font-weight: 700 }
+.fb.ok { background: var(--ok-bg); color: var(--ok) } .fb.no { background: var(--bad-bg); color: var(--bad) }
+.fb span { color: var(--ink); font-weight: 400 }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
+.scores { display: flex; flex-direction: column; gap: 6px; border-top: 2px solid var(--line); padding-top: 12px }
+.scores div { display: flex; align-items: center; gap: 8px; font-size: 15px }
+.scores .tok { width: 22px; height: 22px; font-size: 11px }
+.scores b { margin-left: auto; font-variant-numeric: tabular-nums }
+.small { font-size: 14px; color: var(--muted) }
+.setup { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; max-width: 760px }
+.players { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px }
+.pl { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 12px; padding: 8px 10px }
+.pl input { border: 0; background: transparent; font-size: 17px; font-weight: 700; width: 100%; min-width: 0 }
+.pl input:focus { outline: none }
+.pl:focus-within { border-color: var(--ink) }
+.seg { display: flex; gap: 8px; flex-wrap: wrap }
+.seg label { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; min-height: 48px; font-weight: 700; cursor: pointer }
+.seg input { width: 20px; height: 20px; accent-color: var(--wri) }
+.seg label:has(input:checked) { border-color: var(--wri); background: var(--wri-bg) }
+.win { text-align: center; align-items: center }
+.win .big { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 6vw, 44px) }
+.rules { font-size: 15px; color: var(--muted) }
+.rules summary { cursor: pointer; font-weight: 700; color: var(--ink) }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"></circle><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle></svg></div>
+    <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+      <span class="pill">English · 1r d'ESO · Present simple</span>
+      <h1>The Present Simple Board Game</h1>
+    </div>
+  </header>
+  <div class="rule"></div>
+  <main id="app"></main>
+</div>
+
+<script>
+const SQ = [
+  { t: 'start' },
+  { s: 'He (wake up) at seven o’clock.', a: ['wakes up', 'wakes'] },
+  { s: 'She (go) to school every day.', a: ['goes'] },
+  { act: 'miss' },
+  { s: 'Tony (wash) his face in the morning.', a: ['washes'] },
+  { act: 'back' },
+  { s: 'Tom and Mary (go) to school at 8 o’clock.', a: ['go'] },
+  { act: 'fwd' },
+  { s: 'I always (relax) after school.', a: ['relax'] },
+  { s: 'Children (have) breakfast at 7.30.', a: ['have'] },
+  { s: 'Ann (do) her homework after school.', a: ['does'] },
+  { act: 'miss' },
+  { s: 'My friends and I (work) hard at school.', a: ['work'] },
+  { s: 'My mother (come) home at 6 o’clock.', a: ['comes'] },
+  { s: 'I (brush) my teeth twice a day.', a: ['brush'] },
+  { s: 'They (get) dressed after breakfast.', a: ['get', 'get dressed'] },
+  { act: 'back' },
+  { s: 'Mandy (have) lunch at school every day.', a: ['has'] },
+  { act: 'fwd' },
+  { s: 'Tony (play) with his brother in the evening.', a: ['plays'] },
+  { act: 'miss' },
+  { s: 'Tim (read) comics in the evening.', a: ['reads'] },
+  { act: 'back' },
+  { act: 'fwd' },
+  { s: 'Children (watch) TV every evening.', a: ['watch'] },
+  { s: 'Andy (have) dinner at 5 o’clock.', a: ['has'] },
+  { act: 'back' },
+  { act: 'miss' },
+  { s: 'We (like) playing games.', a: ['like'] },
+  { t: 'finish' }
+];
+const LAST = SQ.length - 1;
+const ACT = {
+  miss: { label: 'Miss a turn', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M10 9v6M14 9v6"></path></svg>' },
+  back: { label: 'Go back 3 spaces', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>' },
+  fwd: { label: 'Go forward 2 spaces', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>' }
+};
+const COLORS = ['var(--p1)', 'var(--p2)', 'var(--p3)', 'var(--p4)'];
+const SHAPES = ['circle', 'square', 'drop', 'diamond'];
+const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/[.!?,]/g, ' ').replace(/\s+/g, ' ').trim();
+const sentHTML = s => esc(s).replace(/\(([^)]+)\)/, '<b>($1)</b>');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// board position (row, col) for square index: 5 per row, snake
+function cell(i) { const r = Math.floor(i / 5), k = i % 5; return { r, c: r % 2 ? 4 - k : k }; }
+
+let G = null;  // game state
+function tokHTML(p, k) { return `<span class="tok t${k + 1}" style="background:${COLORS[k]};${k === 3 ? 'color:var(--bg)' : ''}" title="${esc(p.name)}"><span>${k + 1}</span></span>`; }
+
+function setup() {
+  const saved = (() => { try { return JSON.parse(localStorage.getItem('psbg-setup') || 'null'); } catch (e) { return null; } })();
+  const names = saved?.names || ['Team 1', 'Team 2', 'Team 3', 'Team 4'];
+  const n = saved?.n || 2, mode = saved?.mode || 'type';
+  app.innerHTML = `<section class="setup">
+    <h2 style="font-size:23px">Who is playing?</h2>
+    <div class="seg" role="radiogroup" aria-label="Number of players">${[2, 3, 4].map(k => `<label><input type="radio" name="np" value="${k}" ${k === n ? 'checked' : ''}>${k} players</label>`).join('')}</div>
+    <div class="players" id="pls"></div>
+    <div><p style="margin:0 0 8px;font-weight:700">How do players answer?</p>
+    <div class="seg" role="radiogroup" aria-label="Answer mode"><label><input type="radio" name="mode" value="type" ${mode === 'type' ? 'checked' : ''}>They type the verb</label><label><input type="radio" name="mode" value="say" ${mode === 'say' ? 'checked' : ''}>They say it, the teacher decides</label></div></div>
+    <details class="rules"><summary>Rules</summary><ul style="margin:8px 0 0;padding-left:20px">
+      <li>Roll the dice and move.</li><li>Purple square: put the verb in the present simple. Right answer: you stay. Wrong answer: go back to where you were.</li><li>Grey squares: miss a turn, go back 3 or go forward 2.</li><li>The first player to reach Finish wins.</li></ul></details>
+    <div class="row"><button class="btn purple" id="go">Start the game</button></div>
+  </section>`;
+  const draw = () => {
+    const k = +document.querySelector('input[name=np]:checked').value;
+    const cur = [...document.querySelectorAll('#pls input')].map(i => i.value);
+    $('#pls').innerHTML = Array.from({ length: k }, (_, j) => `<div class="pl">${tokHTML({ name: cur[j] || names[j] }, j)}<label for="pn${j}" style="position:absolute;left:-9999px">Player ${j + 1} name</label><input id="pn${j}" maxlength="16" value="${esc(cur[j] || names[j])}"></div>`).join('');
+  };
+  draw();
+  document.querySelectorAll('input[name=np]').forEach(r => r.addEventListener('change', draw));
+  $('#go').addEventListener('click', () => {
+    const ps = [...document.querySelectorAll('#pls input')].map((i, j) => ({ name: i.value.trim() || 'Team ' + (j + 1), pos: 0, skip: false, right: 0, tries: 0 }));
+    const mode = document.querySelector('input[name=mode]:checked').value;
+    try { localStorage.setItem('psbg-setup', JSON.stringify({ n: ps.length, names: ps.map(p => p.name).concat(names.slice(ps.length)), mode })); } catch (e) {}
+    G = { ps, cur: 0, mode, phase: 'roll', die: 1, msg: '', from: 0 };
+    play();
+  });
+}
+
+function boardHTML() {
+  const grid = Array.from({ length: 6 }, () => Array(5));
+  SQ.forEach((q, i) => { const { r, c } = cell(i); grid[r][c] = i; });
+  return grid.flat().map(i => {
+    const q = SQ[i];
+    const here = G.ps.map((p, k) => p.pos === i ? tokHTML(p, k) : '').join('');
+    const isHere = G.ps[G.cur].pos === i && G.phase !== 'over';
+    if (q.t) return `<div class="sq end ${isHere ? 'here' : ''}" aria-label="${q.t}">${q.t === 'start' ? 'Start' : 'Finish'}<div class="toks">${here}</div></div>`;
+    if (q.act) return `<div class="sq a ${isHere ? 'here' : ''}">${ACT[q.act].icon}${ACT[q.act].label}<span class="no">${i}</span><div class="toks">${here}</div></div>`;
+    return `<div class="sq s ${isHere ? 'here' : ''}"><span>${sentHTML(q.s)}</span><span class="no">${i}</span><div class="toks">${here}</div></div>`;
+  }).join('');
+}
+function dieHTML(v) { return Array.from({ length: 9 }, (_, k) => `<i class="${PIPS[v].includes(k) ? 'on' : ''}"></i>`).join(''); }
+
+function play() {
+  const p = G.ps[G.cur];
+  app.innerHTML = `<div class="game">
+    <div class="board" id="board" aria-label="Game board">${boardHTML()}</div>
+    <aside class="panel" aria-live="polite">
+      ${G.phase === 'over' ? '' : `<div class="turn">${tokHTML(p, G.cur)}<h2>${esc(p.name)}’s turn</h2></div>`}
+      <div id="stage"></div>
+      <div class="scores">${G.ps.map((q, k) => `<div>${tokHTML(q, k)}<span>${esc(q.name)}</span><span class="small">square ${q.pos === LAST ? 'Finish' : q.pos}</span><b title="right answers">${q.right} ✓</b></div>`).join('')}</div>
+      <p class="small" style="margin:0"><a href="#" id="newg" style="color:var(--muted)">New game</a></p>
+    </aside></div>`;
+  $('#newg').addEventListener('click', e => { e.preventDefault(); G = null; setup(); });
+  stage();
+}
+function refreshBoard() { const b = $('#board'); if (b) b.innerHTML = boardHTML(); }
+
+function stage() {
+  const st = $('#stage'), p = G.ps[G.cur];
+  if (G.phase === 'roll') {
+    st.innerHTML = `${G.msg ? `<div class="fb ${G.msgOk ? 'ok' : 'no'}">${G.msg}</div>` : ''}<div class="dicebox"><div class="die" id="die" aria-hidden="true">${dieHTML(G.die)}</div><button class="btn" id="roll">Roll the dice</button></div>`;
+    $('#roll').focus();
+    $('#roll').addEventListener('click', roll);
+  } else if (G.phase === 'answer') {
+    const q = SQ[p.pos];
+    st.innerHTML = `<div class="card s"><span class="small" style="font-weight:700">Square ${p.pos} · Put the verb in the present simple.</span><div class="sent">${sentHTML(q.s)}</div>
+      ${G.mode === 'type' ? `<form id="af" style="display:flex;flex-direction:column;gap:8px"><label for="ans">The verb:</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn purple" type="submit">Check</button></form>`
+      : `<p style="margin:0">Say the sentence. Is it right?</p><div class="row"><button class="btn okb" id="yes">Right</button><button class="btn badb" id="no">Wrong</button></div><button class="btn ghost" id="show" type="button">Show the answer</button><div id="shown"></div>`}
+    </div>`;
+    if (G.mode === 'type') {
+      $('#ans').focus();
+      $('#af').addEventListener('submit', e => { e.preventDefault(); const v = $('#ans').value; if (!v.trim()) return $('#ans').focus(); judge(q.a.includes(norm(v)) || q.a.includes(norm(v).replace(/^\S+\s/, ''))); });
+    } else {
+      $('#yes').addEventListener('click', () => judge(true)); $('#no').addEventListener('click', () => judge(false));
+      $('#show').addEventListener('click', () => { $('#shown').innerHTML = `<div class="fb ok"><span>Answer:</span> ${esc(q.a[0])}</div>`; });
+    }
+  } else if (G.phase === 'over') {
+    const w = G.ps[G.cur];
+    const ranked = G.ps.map((q, k) => ({ q, k })).sort((a, b) => b.q.pos - a.q.pos || b.q.right - a.q.right);
+    st.innerHTML = `<div class="card win">${tokHTML(w, G.cur)}<div class="big">${esc(w.name)} wins!</div>
+      <ol style="text-align:left;margin:0;padding-left:20px">${ranked.map(({ q }) => `<li>${esc(q.name)} — ${q.right} right answer${q.right === 1 ? '' : 's'} of ${q.tries}</li>`).join('')}</ol>
+      <div class="row" style="justify-content:center"><button class="btn purple" id="again">Play again</button></div></div>`;
+    $('#again').addEventListener('click', () => { G.ps.forEach(q => Object.assign(q, { pos: 0, skip: false, right: 0, tries: 0 })); Object.assign(G, { cur: 0, phase: 'roll', msg: '' }); play(); });
+  }
+}
+
+async function roll() {
+  $('#roll').disabled = true;
+  const die = $('#die');
+  const v = 1 + Math.floor(Math.random() * 6);
+  if (!reduce) { die.classList.add('rolling'); for (let k = 0; k < 7; k++) { die.innerHTML = dieHTML(1 + Math.floor(Math.random() * 6)); await wait(60); } die.classList.remove('rolling'); }
+  G.die = v; die.innerHTML = dieHTML(v);
+  await wait(250);
+  const p = G.ps[G.cur];
+  G.from = p.pos;
+  await walk(p, Math.min(LAST, p.pos + v));
+  land();
+}
+async function walk(p, to) {
+  const step = to > p.pos ? 1 : -1;
+  while (p.pos !== to) { p.pos += step; refreshBoard(); await wait(reduce ? 0 : 230); }
+}
+async function land() {
+  const p = G.ps[G.cur], q = SQ[p.pos];
+  if (p.pos === LAST) { G.phase = 'over'; return play(); }
+  if (q.s) { G.phase = 'answer'; return play(); }
+  if (q.act === 'miss') { p.skip = true; return endTurn(`${esc(p.name)} misses the next turn.`, false); }
+  const to = q.act === 'back' ? Math.max(0, p.pos - 3) : Math.min(LAST, p.pos + 2);
+  $('#stage').innerHTML = `<div class="card a"><b>${ACT[q.act].label}</b></div>`;
+  await wait(600); await walk(p, to);
+  if (p.pos === LAST) { G.phase = 'over'; return play(); }
+  endTurn(`${esc(p.name)}: ${ACT[q.act].label.toLowerCase()}.`, q.act === 'fwd');
+}
+async function judge(ok) {
+  const p = G.ps[G.cur], q = SQ[p.pos];
+  p.tries++;
+  if (ok) { p.right++; return endTurn(`Correct! <span>${sentHTML(q.s).replace(/<b>\([^)]+\)<\/b>/, '<b>' + esc(q.a[0]) + '</b>')}</span>`, true); }
+  $('#stage').innerHTML = `<div class="fb no">Not quite. <span>The answer is <b>${esc(q.a[0])}</b>. Go back to square ${G.from === 0 ? 'Start' : G.from}.</span></div>`;
+  await wait(reduce ? 400 : 1400);
+  await walk(p, G.from);
+  endTurn(`${esc(p.name)} went back. <span>Answer: ${esc(q.a[0])}</span>`, false);
+}
+function endTurn(msg, ok) {
+  G.msg = msg; G.msgOk = ok;
+  let n = G.ps.length, k = G.cur;
+  for (let i = 0; i < n * 2; i++) { k = (k + 1) % n; if (G.ps[k].skip) { G.ps[k].skip = false; G.msg += ` <span>${esc(G.ps[k].name)} misses this turn.</span>`; continue; } break; }
+  G.cur = k; G.phase = 'roll';
+  play();
+}
+
+window.claude?.hot?.snapshot?.(() => ({ G }));
+function boot(data) { if (data && data.G) { G = data.G; play(); } else setup(); }
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+</script>
+
+</body></html>

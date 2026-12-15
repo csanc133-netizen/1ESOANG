@@ -1,0 +1,535 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>What Time Is It?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Layout: one scrolling page — live-clock hero, "Learn" rule cards, then a practice station with three modes. One deliberate light look (cream paper, navy ink, orange minute hand) matching the printed 1 ESO time worksheets. */
+:root {
+  color-scheme: light;
+  --paper: #FFF8EE;
+  --card: #FFFFFF;
+  --ink: #1D2A47;
+  --ink-soft: #4A5568;
+  --line: #EADFCD;
+  --orange: #E0670E;
+  --orange-ink: #B34E0A;
+  --blue: #2F5E9E;
+  --tint-blue: #EAF2FB;
+  --tint-orange: #FCE6D4;
+  --good: #2E7D5B;
+  --tint-good: #E3F2EA;
+  --bad: #B3261E;
+  --tint-bad: #FBE4E2;
+  --display: 'Fredoka', 'Trebuchet MS', sans-serif;
+  --body: 'Nunito', 'Segoe UI', Verdana, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0; text-wrap: balance; }
+.eyebrow { font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-ink); }
+
+/* nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--ink); }
+nav .wrap { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; padding-block: 10px; }
+nav .logo { font-family: var(--display); font-weight: 600; font-size: 22px; color: var(--paper); margin-right: auto; text-decoration: none; }
+nav a.l { color: #C9D6EA; font-weight: 800; font-size: 15px; text-decoration: none; padding: 4px 2px; border-bottom: 2px solid transparent; }
+nav a.l:hover { color: #FFFFFF; border-bottom-color: #F5A04A; }
+
+/* hero */
+.hero { padding-block: 40px 32px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.hero h1 { font-size: clamp(44px, 7vw, 84px); }
+.hero p.lead { font-size: 20px; color: var(--ink-soft); max-width: 46ch; margin: 14px 0 0; }
+.now { margin-top: 22px; background: var(--card); border: 2px solid var(--line); border-left: 10px solid var(--orange); border-radius: 16px; padding: 14px 20px; display: flex; flex-direction: column; gap: 2px; max-width: 520px; }
+.now .k { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.now .w { font-family: var(--display); font-weight: 600; font-size: clamp(24px, 3.2vw, 34px); color: var(--orange-ink); }
+.now .d { font-weight: 800; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.heroclock { justify-self: center; width: min(360px, 80vw); }
+.heroclock svg { width: 100%; height: auto; display: block; }
+
+/* learn */
+section.block { padding-block: 36px; }
+.sechead { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.sechead h2 { font-size: clamp(32px, 4.5vw, 48px); }
+.sechead p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rule { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 16px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; }
+.rule svg { width: 96px; height: 96px; }
+.rule h3 { font-size: 24px; }
+.rule .ex { font-weight: 800; color: var(--orange-ink); }
+.rule .ca { font-size: 15px; color: var(--ink-soft); font-style: italic; }
+.halves { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.half { background: var(--card); border: 2px solid var(--line); border-top: 8px solid; border-radius: 16px; padding: 16px 20px; }
+.half.past { border-top-color: var(--orange); background: linear-gradient(var(--card), var(--card)); }
+.half.to { border-top-color: var(--blue); }
+.half h3 { font-size: 26px; }
+.half ul { margin: 8px 0 0; padding-left: 20px; }
+.half li { margin: 2px 0; }
+.half li b { font-variant-numeric: tabular-nums; }
+.tipbar { margin-top: 18px; background: var(--ink); color: var(--paper); border-radius: 16px; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700; }
+.tipbar b { color: #F5A04A; }
+.days { margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.day { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; }
+.day .e { font-size: 28px; line-height: 1.2; }
+.day b { font-family: var(--display); font-weight: 600; font-size: 22px; }
+.day span { font-weight: 800; font-size: 15px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* practice */
+.station { background: var(--card); border: 2px solid var(--line); border-radius: 22px; overflow: hidden; }
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--line); background: var(--paper); }
+.tab { flex: 1 1 180px; border: 0; background: transparent; padding: 14px 16px; font-weight: 800; font-size: 17px; color: var(--ink-soft); border-bottom: 4px solid transparent; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--orange); background: var(--card); }
+.panel { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+.toprow { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
+.levels { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.levels span { font-weight: 800; font-size: 15px; color: var(--ink-soft); margin-right: 4px; }
+.levels button { border: 2px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: 15px; }
+.levels button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.prog { display: flex; align-items: center; gap: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bar { width: 160px; max-width: 40vw; height: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--orange); width: 0; transition: width .25s ease; }
+.game { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.game .clk svg { width: 100%; height: auto; display: block; }
+.q { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.4vw, 36px); }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.opt { border: 2px solid var(--line); background: var(--card); border-radius: 14px; padding: 12px 16px; font-weight: 800; font-size: 19px; text-align: left; }
+.opt:hover:not(:disabled) { border-color: var(--orange); }
+.opt.right { background: var(--tint-good); border-color: var(--good); color: var(--good); }
+.opt.wrong { background: var(--tint-bad); border-color: var(--bad); color: var(--bad); }
+.opt:disabled { cursor: default; }
+.fb { min-height: 28px; font-weight: 800; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.fb.good { color: var(--good); } .fb.bad { color: var(--bad); }
+.btn { border: 0; border-radius: 999px; padding: 10px 22px; font-weight: 800; font-size: 17px; background: var(--ink); color: var(--paper); }
+.btn.alt { background: var(--orange); color: #1A1206; }
+.btn.ghost { background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+.setter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; max-width: 420px; }
+.setter div { background: var(--paper); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.setter .lab { font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.setter .row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.setter button { width: 52px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); font-weight: 800; font-size: 20px; }
+.setter .hh { color: var(--ink); } .setter .mm { color: var(--orange-ink); }
+.writebox { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.writebox input { width: 160px; font-family: var(--display); font-weight: 600; font-size: 34px; padding: 6px 14px; border: 2px solid var(--line); border-radius: 12px; text-align: center; font-variant-numeric: tabular-nums; background: var(--card); }
+.digital { font-family: var(--display); font-weight: 600; font-size: clamp(60px, 9vw, 110px); line-height: 1; text-align: center; color: var(--ink); font-variant-numeric: tabular-nums; background: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 24px 12px; }
+.result { text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 20px 0; }
+.result .big { font-family: var(--display); font-weight: 600; font-size: clamp(54px, 9vw, 96px); line-height: 1; color: var(--orange-ink); font-variant-numeric: tabular-nums; }
+.result p { margin: 0; font-size: 20px; color: var(--ink-soft); }
+.best { font-size: 15px; font-weight: 800; color: var(--ink-soft); }
+footer { padding-block: 28px 40px; color: var(--ink-soft); font-size: 15px; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.step { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; }
+.step svg { width: 76px; height: 76px; display: block; }
+.step .tm { font-family: var(--display); font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+.step .tm .e { font-size: 24px; }
+.step .tm small { font-family: var(--body); font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.step p { margin: 2px 0 0; font-size: 17px; }
+.vb { color: var(--blue); font-weight: 800; }
+.tw { color: var(--orange-ink); font-weight: 800; }
+.badge { font-size: 54px; line-height: 1; text-align: center; margin-top: 6px; }
+@media (max-width: 860px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .timeline { grid-template-columns: 1fr; } }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .heroclock { order: -1; width: min(260px, 70vw); }
+  .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game { grid-template-columns: 1fr; }
+  .game .clk { width: min(260px, 70vw); justify-self: center; }
+}
+@media (max-width: 560px) {
+  .rules, .halves, .opts { grid-template-columns: 1fr; }
+  nav a.l { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a class="logo" href="#top">🕒 What time is it?</a>
+  <a class="l" href="#learn">Learn</a>
+  <a class="l" href="#day">Holly’s day</a>
+  <a class="l" href="#practice">Practise</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="eyebrow">English · 1 ESO · Telling the time</p>
+    <h1>What time is it?</h1>
+    <p class="lead">Learn how to say the time in English, see Holly’s daily routine, then practise with four games: read the clock, set the clock, write the time and routines.</p>
+    <div class="now" aria-live="polite">
+      <span class="k">Right now it’s about…</span>
+      <span class="w" id="nowWords">…</span>
+      <span class="d" id="nowDigital"></span>
+    </div>
+  </div>
+  <div class="heroclock" id="heroClock" aria-hidden="true"></div>
+</div></header>
+
+<main>
+<section class="block" id="learn"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Learn</p>
+    <h2>How to say the time</h2>
+    <p>Look at the long orange hand first: it tells you the minutes. Then look at the short hand: it tells you the hour.</p>
+  </div>
+  <div class="rules" id="rules"></div>
+  <div class="halves">
+    <div class="half past">
+      <h3>past · minutes 1–30</h3>
+      <p class="ca">“past” = i (després de l’hora)</p>
+      <ul><li><b>4:05</b> five past four</li><li><b>4:10</b> ten past four</li><li><b>4:20</b> twenty past four</li><li><b>4:25</b> twenty-five past four</li><li><b>4:23</b> twenty-three <b>minutes</b> past four</li></ul>
+    </div>
+    <div class="half to">
+      <h3>to · minutes 31–59</h3>
+      <p class="ca">“to” = menys (falten minuts per a la següent hora)</p>
+      <ul><li><b>4:35</b> twenty-five to five</li><li><b>4:40</b> twenty to five</li><li><b>4:50</b> ten to five</li><li><b>4:55</b> five to five</li><li><b>4:48</b> twelve <b>minutes</b> to five</li></ul>
+    </div>
+  </div>
+  <div class="tipbar"><span>⚠️ With <b>to</b>, say the <b>next</b> hour: 4:45 = quarter to <b>five</b>.</span><span>Not 5, 10, 15, 20, 25? Say <b>minutes</b>: 4:23 = twenty-three <b>minutes</b> past four.</span><span>Ask: <b>What time is it?</b> → It’s…</span></div>
+  <div class="days">
+    <div class="day"><span class="e">🌅</span><b>a.m.</b><span>midnight → noon</span></div>
+    <div class="day"><span class="e">🌙</span><b>p.m.</b><span>noon → midnight</span></div>
+    <div class="day"><span class="e">☀️</span><b>12 p.m.</b><span>noon / midday</span></div>
+    <div class="day"><span class="e">🌌</span><b>12 a.m.</b><span>midnight</span></div>
+  </div>
+</div></section>
+
+<section class="block" id="day"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Daily routines</p>
+    <h2>Holly’s day</h2>
+    <p>Read Holly’s routine. Look at the clock and the time. Remember: she → verb + <b>-s</b> (gets up, has, goes, does).</p>
+  </div>
+  <div class="timeline" id="timeline"></div>
+  <div class="tipbar"><span>❓ <b>What time does</b> Holly get up? → <b>At</b> seven o’clock.</span><span>She <b>gets</b> up · she <b>has</b> breakfast · she <b>goes</b> to school</span></div>
+</div></section>
+
+<section class="block" id="practice"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Practise</p>
+    <h2>Play and check</h2>
+    <p>Each game has 10 questions. Choose a level (Easy, Medium or Hard) and try to beat your best score.</p>
+  </div>
+  <div class="station">
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button class="tab" role="tab" id="tab-read" aria-controls="panel" aria-selected="true" data-mode="read">🕐 Read the clock</button>
+      <button class="tab" role="tab" id="tab-set" aria-controls="panel" aria-selected="false" data-mode="set">✋ Set the clock</button>
+      <button class="tab" role="tab" id="tab-write" aria-controls="panel" aria-selected="false" data-mode="write">✏️ Write the time</button>
+      <button class="tab" role="tab" id="tab-routine" aria-controls="panel" aria-selected="false" data-mode="routine">🏠 Routines</button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel">
+      <div class="toprow">
+        <div class="levels" role="group" aria-label="Level"><span>Level:</span>
+          <button type="button" data-level="easy" aria-pressed="true">Easy</button>
+          <button type="button" data-level="medium" aria-pressed="false">Medium</button>
+          <button type="button" data-level="hard" aria-pressed="false">Hard</button>
+        </div>
+        <div class="prog"><span id="qnum">1 / 10</span><span class="bar"><i id="barFill"></i></span><span id="score">⭐ 0</span></div>
+      </div>
+      <div id="stage"></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Easy: o’clock, half past, quarter past and quarter to. Medium: every five minutes. Hard: any minute (twenty-three minutes past four). Routines: time + daily routines in the present simple (he / she + -s).</div></footer>
+
+<script>
+const NUM = ['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const MIN = { 5: 'five', 10: 'ten', 15: 'quarter', 20: 'twenty', 25: 'twenty-five', 30: 'half' };
+const hourWord = (h) => NUM[((h - 1) % 12 + 12) % 12 + 1];
+
+const UNITS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+function numWord(n) { return n < 20 ? UNITS[n] : 'twenty' + (n > 20 ? '-' + UNITS[n - 20] : ''); }
+function minPhrase(n) {
+  if (MIN[n]) return MIN[n];
+  return `${numWord(n)} minute${n === 1 ? '' : 's'}`;
+}
+function timeWords(h, m) {
+  if (m === 0) return `${hourWord(h)} o’clock`;
+  if (m <= 30) return `${minPhrase(m)} past ${hourWord(h)}`;
+  return `${minPhrase(60 - m)} to ${hourWord(h + 1)}`;
+}
+const digital = (h, m) => `${((h - 1) % 12) + 1}:${String(m).padStart(2, '0')}`;
+
+function clockSVG(h, m, opts = {}) {
+  const C = 200, pt = (deg, r) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)];
+  let s = `<svg viewBox="0 0 400 400" role="img" aria-label="${opts.label || 'A clock'}"><circle cx="200" cy="200" r="188" fill="#FFFFFF" stroke="#1D2A47" stroke-width="9"/>`;
+  if (opts.shade === 'past') s += `<path d="M200 200 L200 12 A188 188 0 0 1 200 388 Z" fill="#FCE6D4"/>`;
+  if (opts.shade === 'to') s += `<path d="M200 200 L200 388 A188 188 0 0 1 200 12 Z" fill="#EAF2FB"/>`;
+  s += `<g stroke="#1D2A47" stroke-linecap="round">`;
+  for (let i = 0; i < 60; i++) {
+    const [r1, w] = i % 5 === 0 ? [156, 6] : [168, 3];
+    const [x1, y1] = pt(i * 6, r1), [x2, y2] = pt(i * 6, 178);
+    s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${w}"/>`;
+  }
+  s += `</g>`;
+  if (!opts.noNumbers) {
+    s += `<g fill="#1D2A47" font-family="Nunito, Verdana, sans-serif" font-size="34" font-weight="800" text-anchor="middle">`;
+    for (let k = 1; k <= 12; k++) { const [x, y] = pt(k * 30, 122); s += `<text x="${x.toFixed(0)}" y="${(y + 12).toFixed(0)}">${k}</text>`; }
+    s += `</g>`;
+  }
+  const [hx, hy] = pt((h % 12) * 30 + m * 0.5, 92), [mx, my] = pt(m * 6, 140);
+  s += `<line x1="200" y1="200" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#1D2A47" stroke-width="18" stroke-linecap="round"/>`;
+  s += `<line x1="200" y1="200" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#E0670E" stroke-width="9" stroke-linecap="round"/>`;
+  s += `<circle cx="200" cy="200" r="11" fill="#1D2A47"/></svg>`;
+  return s;
+}
+
+/* ---------- hero: live time ---------- */
+function tick() {
+  const d = new Date();
+  let h = d.getHours(), m = Math.round(d.getMinutes() / 5) * 5;
+  if (m === 60) { m = 0; h += 1; }
+  const h12 = ((h + 11) % 12) + 1;
+  document.getElementById('heroClock').innerHTML = clockSVG(d.getHours(), d.getMinutes() + d.getSeconds() / 60, { label: 'Clock showing the time now' });
+  document.getElementById('nowWords').textContent = `It’s ${timeWords(h12, m)}.`;
+  const part = h < 12 ? 'a.m.' : 'p.m.';
+  document.getElementById('nowDigital').textContent = `${((d.getHours() + 11) % 12) + 1}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'a.m.' : 'p.m.'}`;
+}
+tick(); setInterval(tick, 15000);
+
+/* ---------- learn cards ---------- */
+const RULES = [
+  { h: 3, m: 0, t: 'o’clock', ex: '3:00 · three o’clock', ca: 'en punt' },
+  { h: 3, m: 15, t: 'quarter past', ex: '3:15 · quarter past three', ca: 'un quart de quatre', shade: 'past' },
+  { h: 3, m: 30, t: 'half past', ex: '3:30 · half past three', ca: 'dos quarts de quatre', shade: 'past' },
+  { h: 3, m: 45, t: 'quarter to', ex: '3:45 · quarter to four', ca: 'tres quarts de quatre', shade: 'to' },
+  { h: 3, m: 10, t: 'minutes past', ex: '3:10 · ten past three', ca: 'les tres i deu', shade: 'past' },
+  { h: 3, m: 40, t: 'minutes to', ex: '3:40 · twenty to four', ca: 'falten vint minuts per a les quatre', shade: 'to' },
+];
+document.getElementById('rules').innerHTML = RULES.map((r) =>
+  `<div class="rule">${clockSVG(r.h, r.m, { shade: r.shade, noNumbers: true, label: r.ex })}<div><h3>${r.t}</h3><div class="ex">${r.ex}</div><div class="ca">${r.ca}</div></div></div>`).join('');
+
+/* ---------- Holly's day ---------- */
+const DAY = [
+  { e: '🛏️', h: 7, m: 0, pm: false, v: 'gets up' },
+  { e: '🚿', h: 7, m: 15, pm: false, v: 'has a shower' },
+  { e: '🥣', h: 7, m: 30, pm: false, v: 'has breakfast' },
+  { e: '🚌', h: 8, m: 0, pm: false, v: 'goes to school' },
+  { e: '🍽️', h: 2, m: 0, pm: true, v: 'has lunch' },
+  { e: '📚', h: 4, m: 30, pm: true, v: 'does her homework' },
+  { e: '⚽', h: 6, m: 0, pm: true, v: 'plays football' },
+  { e: '🍝', h: 8, m: 45, pm: true, v: 'has dinner' },
+  { e: '🌙', h: 10, m: 0, pm: true, v: 'goes to bed' },
+];
+document.getElementById('timeline').innerHTML = DAY.map((d) =>
+  `<div class="step">${clockSVG(d.h, d.m, { noNumbers: true, label: `${digital(d.h, d.m)} ${d.pm ? 'p.m.' : 'a.m.'}` })}
+   <div><div class="tm"><span class="e" aria-hidden="true">${d.e}</span>${digital(d.h, d.m)} <small>${d.pm ? 'p.m.' : 'a.m.'}</small></div>
+   <p>She <span class="vb">${d.v}</span> at <span class="tw">${timeWords(d.h, d.m)}</span>.</p></div></div>`).join('');
+
+/* ---------- routines game data ---------- */
+// base form, he/she form, three wrong forms (bad -s spelling, base, -ing); hr = plausible hours (12-hour clock)
+const ROUTINES = [
+  { e: '⏰', base: 'wake up', s: 'wakes up', w: ['wake ups', 'wake up', 'waking up'], hr: [6, 7] },
+  { e: '🛏️', base: 'get up', s: 'gets up', w: ['get ups', 'get up', 'getting up'], hr: [6, 8] },
+  { e: '🚿', base: 'have a shower', s: 'has a shower', w: ['haves a shower', 'have a shower', 'having a shower'], hr: [7, 8] },
+  { e: '🥣', base: 'have breakfast', s: 'has breakfast', w: ['haves breakfast', 'have breakfast', 'having breakfast'], hr: [7, 8] },
+  { e: '🚌', base: 'go to school', s: 'goes to school', w: ['gos to school', 'go to school', 'going to school'], hr: [8, 8] },
+  { e: '🍽️', base: 'have lunch', s: 'has lunch', w: ['haves lunch', 'have lunch', 'having lunch'], hr: [1, 2] },
+  { e: '📚', base: 'do homework', s: 'does homework', w: ['dos homework', 'do homework', 'doing homework'], hr: [4, 6] },
+  { e: '⚽', base: 'play football', s: 'plays football', w: ['plaies football', 'play football', 'playing football'], hr: [5, 7] },
+  { e: '📺', base: 'watch TV', s: 'watches TV', w: ['watchs TV', 'watch TV', 'watching TV'], hr: [7, 9] },
+  { e: '🍝', base: 'have dinner', s: 'has dinner', w: ['haves dinner', 'have dinner', 'having dinner'], hr: [8, 9] },
+  { e: '🌙', base: 'go to bed', s: 'goes to bed', w: ['gos to bed', 'go to bed', 'going to bed'], hr: [9, 11] },
+];
+const PEOPLE = [['Holly', 'she'], ['Jack', 'he'], ['Lucy', 'she'], ['Tom', 'he'], ['Sophie', 'she'], ['Harry', 'he']];
+
+/* ---------- practice ---------- */
+const ROUND = 10;
+let mode = 'read', level = 'easy', round = null;
+
+const rnd = (n) => Math.floor(Math.random() * n);
+function minutePool() {
+  if (level === 'easy') return [0, 15, 30, 45];
+  if (level === 'medium') return [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+  return Array.from({ length: 59 }, (_, i) => i + 1).filter((m) => m % 5 !== 0);   // hard: 1-59, not multiples of 5
+}
+function randomTime() {
+  const h = rnd(12) + 1;
+  const pool = minutePool();
+  return { h, m: pool[rnd(pool.length)] };
+}
+function newRound() {
+  if (mode === 'routine') return newRoutineRound();
+  const qs = []; const seen = new Set();
+  while (qs.length < ROUND) { const t = randomTime(); const k = `${t.h}:${t.m}`; if (!seen.has(k)) { seen.add(k); qs.push(t); } }
+  round = { qs, i: 0, score: 0, answered: false };
+  draw();
+}
+function newRoutineRound() {
+  const pool = minutePool();
+  const rs = ROUTINES.slice().sort(() => Math.random() - 0.5);
+  const qs = [];
+  for (let i = 0; i < ROUND; i++) {
+    const r = rs[i % rs.length];
+    const h = r.hr[0] + rnd(r.hr[1] - r.hr[0] + 1);
+    const [name, pron] = PEOPLE[rnd(PEOPLE.length)];
+    qs.push({ r, h, m: pool[rnd(pool.length)], name, pron, type: i % 2 });
+  }
+  round = { qs, i: 0, score: 0, answered: false };
+  draw();
+}
+
+function drawRoutine(stage, t) {
+  const tw = timeWords(t.h, t.m);
+  const full = `${t.name} ${t.r.s} at ${tw}.`;
+  const left = `<div class="clk">${clockSVG(t.h, t.m, { label: 'Clock' })}<div class="badge" aria-hidden="true">${t.r.e}</div></div>`;
+  let q, opts, right;
+  if (t.type === 0) {
+    q = `What time does ${t.name} <span class="vb">${t.r.base}</span>?`;
+    right = `At ${tw}.`;
+    opts = distractors(t).map((o) => `At ${o}.`);
+  } else {
+    q = `${t.name} <span style="color:var(--ink-soft)">______</span> at <span class="tw">${tw}</span>.`;
+    right = t.r.s;
+    opts = [t.r.s, ...t.r.w].sort(() => Math.random() - 0.5);
+  }
+  stage.innerHTML = `<div class="game">${left}<div><div class="q">${q}</div>
+    <div class="opts">${opts.map((o) => `<button class="opt" type="button" data-o="${o}">${o}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div></div></div>`;
+  stage.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+    if (round.answered) return; round.answered = true;
+    const ok = b.dataset.o === right;
+    stage.querySelectorAll('.opt').forEach((x) => { x.disabled = true; if (x.dataset.o === right) x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    feedback(ok, full);
+  }));
+}
+
+function bestKey() { return `best-${mode}-${level}`; }
+function getBest() { try { return +(localStorage.getItem(bestKey()) || 0); } catch (e) { return 0; } }
+function setBest(v) { try { if (v > getBest()) localStorage.setItem(bestKey(), String(v)); } catch (e) {} }
+
+
+function distractors(t) {
+  const right = timeWords(t.h, t.m);
+  const set = new Set([right]);
+  const cands = [];
+  if (t.m > 30) cands.push(timeWords(t.h - 1 || 12, t.m));                  // wrong hour with "to"
+  if (t.m !== 0 && t.m !== 30) cands.push(t.m < 30 ? `${minPhrase(t.m)} to ${hourWord(t.h)}` : `${minPhrase(60 - t.m)} past ${hourWord(t.h + 1)}`); // past/to swapped
+  if (t.m === 0) cands.push(`half past ${hourWord(t.h)}`);
+  if (level === 'hard') cands.push(timeWords(t.h, (t.m + 5) % 60 || 5), timeWords(t.h, t.m < 30 ? 60 - t.m : 60 - t.m));
+  if (t.m === 30) cands.push(`half past ${hourWord(t.h - 1 || 12)}`, `${hourWord(6)} o’clock`);
+  const hm = Math.round(((t.h % 12) * 5)) % 60;                                 // hands swapped
+  if ((level === 'medium' || [0, 15, 30, 45].includes(hm)) && t.m % 5 === 0) {
+    const swH = t.m === 0 ? 12 : t.m / 5; cands.push(timeWords(swH, hm));
+  }
+  cands.push(timeWords(t.h + 1, t.m));
+  for (const c of cands) if (set.size < 4) set.add(c);
+  while (set.size < 4) { const r = randomTime(); set.add(timeWords(r.h, r.m)); }
+  return [...set].sort(() => Math.random() - 0.5);
+}
+
+function header() {
+  document.getElementById('qnum').textContent = `${Math.min(round.i + 1, ROUND)} / ${ROUND}`;
+  document.getElementById('score').textContent = `⭐ ${round.score}`;
+  document.getElementById('barFill').style.width = `${(round.i / ROUND) * 100}%`;
+}
+
+function draw() {
+  const stage = document.getElementById('stage');
+  header();
+  if (round.i >= ROUND) return drawResult(stage);
+  const t = round.qs[round.i];
+  const right = timeWords(t.h, t.m);
+  if (mode === 'routine') return drawRoutine(stage, t);
+  if (mode === 'read') {
+    stage.innerHTML = `<div class="game"><div class="clk">${clockSVG(t.h, t.m, { label: 'Read this clock' })}</div>
+      <div><div class="q">What time is it?</div><div class="opts">${distractors(t).map((o) => `<button class="opt" type="button" data-o="${o}">It’s ${o}.</button>`).join('')}</div>
+      <div class="fb" id="fb"></div></div></div>`;
+    stage.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+      if (round.answered) return; round.answered = true;
+      const ok = b.dataset.o === right;
+      stage.querySelectorAll('.opt').forEach((x) => { x.disabled = true; if (x.dataset.o === right) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      feedback(ok, `It’s ${right}.`);
+    }));
+  } else if (mode === 'set') {
+    let sh = 12, sm = 0;
+    stage.innerHTML = `<div class="game"><div class="clk" id="setClk"></div>
+      <div><div class="q">Set the clock: <span style="color:var(--orange-ink)">${right}</span></div>
+      <div class="setter">
+        <div><span class="lab">Hour</span><div class="row"><button type="button" class="hh" data-d="h-" aria-label="Hour back">−</button><button type="button" class="hh" data-d="h+" aria-label="Hour forward">+</button></div></div>
+        <div><span class="lab">Minutes</span><div class="row">${level === 'hard'
+          ? '<button type="button" class="mm" data-d="m-5" aria-label="5 minutes back">−5</button><button type="button" class="mm" data-d="m-1" aria-label="1 minute back">−1</button><button type="button" class="mm" data-d="m+1" aria-label="1 minute forward">+1</button><button type="button" class="mm" data-d="m+5" aria-label="5 minutes forward">+5</button>'
+          : `<button type="button" class="mm" data-d="m-${level === 'easy' ? 15 : 5}" aria-label="Minutes back">−</button><button type="button" class="mm" data-d="m+${level === 'easy' ? 15 : 5}" aria-label="Minutes forward">+</button>`}</div></div>
+      </div>
+      <div class="fb" id="fb"><button class="btn alt" type="button" id="checkBtn">Check</button></div></div></div>`;
+    const paint = () => { document.getElementById('setClk').innerHTML = clockSVG(sh, sm, { label: `Clock set to ${digital(sh, sm)}` }); };
+    paint();
+    stage.querySelectorAll('.setter button').forEach((b) => b.addEventListener('click', () => {
+      if (round.answered) return;
+      const d = b.dataset.d;
+      if (d === 'h+') sh = sh % 12 + 1; if (d === 'h-') sh = (sh + 10) % 12 + 1;
+      if (d.startsWith('m')) sm = (sm + parseInt(d.slice(1), 10) + 60) % 60;
+      paint();
+    }));
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      if (round.answered) return; round.answered = true;
+      const ok = sh % 12 === t.h % 12 && sm === t.m;
+      if (!ok) { sh = t.h; sm = t.m; paint(); }
+      feedback(ok, ok ? `It’s ${right}.` : `This is ${right}: ${digital(t.h, t.m)}.`);
+    });
+  } else {
+    stage.innerHTML = `<div class="game"><div class="digital" aria-hidden="true">?:??</div>
+      <div><div class="q">Write in numbers: <span style="color:var(--orange-ink)">${right}</span></div>
+      <form class="writebox" id="wform"><label for="wans" class="lab" style="position:absolute;left:-9999px">Your answer</label><input id="wans" inputmode="numeric" autocomplete="off" placeholder="4:15" maxlength="5"><button class="btn alt" type="submit">Check</button></form>
+      <div class="fb" id="fb"></div></div></div>`;
+    const inp = document.getElementById('wans'); inp.focus({ preventScroll: true });
+    document.getElementById('wform').addEventListener('submit', (e) => {
+      e.preventDefault(); if (round.answered) return;
+      const v = inp.value.trim().replace(/[.,h ]/g, ':');
+      const mt = v.match(/^0?(\d{1,2}):(\d{2})$/);
+      if (!mt) { const f = document.getElementById('fb'); f.className = 'fb bad'; f.textContent = 'Write it like this: 4:15'; return; }
+      round.answered = true; inp.disabled = true;
+      const hh = +mt[1], mm = +mt[2];
+      const ok = hh % 12 === t.h % 12 && mm === t.m;
+      stage.querySelector('.digital').textContent = digital(t.h, t.m);
+      feedback(ok, `${right} = ${digital(t.h, t.m)}`);
+    });
+  }
+}
+
+function feedback(ok, text) {
+  if (ok) round.score += 1;
+  header();
+  const fb = document.getElementById('fb');
+  fb.className = 'fb ' + (ok ? 'good' : 'bad');
+  fb.innerHTML = `<span>${ok ? '✓ Correct!' : '✗ Not quite.'} ${text}</span>`;
+  const n = document.createElement('button'); n.type = 'button'; n.className = 'btn'; n.textContent = round.i + 1 >= ROUND ? 'See my score' : 'Next →';
+  n.addEventListener('click', () => { round.i += 1; round.answered = false; draw(); });
+  fb.appendChild(n); n.focus({ preventScroll: true });
+}
+
+function drawResult(stage) {
+  setBest(round.score);
+  const s = round.score;
+  const msg = s === 10 ? 'Perfect! 🏆' : s >= 8 ? 'Great job! 🎉' : s >= 5 ? 'Good! Keep practising. 💪' : 'Read the Learn section and try again. 📖';
+  stage.innerHTML = `<div class="result"><div class="big">${s} / ${ROUND}</div><p>${msg}</p><span class="best">Your best score in this game: ${getBest()} / ${ROUND}</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn alt" type="button" id="again">Play again</button><a class="btn ghost" href="#learn" style="text-decoration:none">Go to Learn</a></div></div>`;
+  document.getElementById('again').addEventListener('click', newRound);
+}
+
+/* wiring */
+document.querySelectorAll('.tab').forEach((tb) => tb.addEventListener('click', () => {
+  mode = tb.dataset.mode;
+  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x === tb)));
+  newRound();
+}));
+document.querySelectorAll('.levels button').forEach((b) => b.addEventListener('click', () => {
+  level = b.dataset.level;
+  document.querySelectorAll('.levels button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  newRound();
+}));
+newRound();
+</script>
+
+</body></html>

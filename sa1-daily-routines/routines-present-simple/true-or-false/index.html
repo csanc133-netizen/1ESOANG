@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True or False? My Daily Routine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&amp;display=swap">
+<style>*,*::before,*::after{margin:0;box-sizing:border-box}</style>
+<style></style>
+<style>
+html,body{margin:0;height:100%;background:#0E2A23;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute!important;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none!important;overflow:hidden}
+#stage>section.on{display:flex!important}
+#stage aside{display:none}
+x-icon{display:inline-flex;width:1em;height:1em;color:inherit;flex:none}
+x-icon svg{width:100%;height:100%}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,42,35,.82);color:#E9F7F1;
+ font:600 14px 'Atkinson Hyperlegible',Arial,sans-serif;border-radius:999px;padding:6px 10px;opacity:0;transition:opacity .25s;z-index:10}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{background:#E9F7F1;color:#0E2A23;border:0;border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #FFC93C}
+#notes{position:fixed;right:16px;top:16px;width:min(440px,40vw);max-height:70vh;overflow:auto;background:#FBFDFC;color:#0E2A23;border:3px solid #0E2A23;
+ border-radius:14px;padding:16px 18px;font:16px/1.45 'Atkinson Hyperlegible',Arial,sans-serif;display:none;z-index:11;box-shadow:0 6px 0 #0E2A23}
+#notes.on{display:block}
+#notes b{display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="True or False? My Daily Routine">
+<section id="cover" data-transition="fade" style="background:#1D2A47;color:#FFF8EE;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:row;align-items:center;gap:80px">
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#F5A04A">English · 1 ESO</p>
+<h1 style="font-family:'Fredoka', Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.05;color:#FFF8EE">True or false?</h1>
+<p style="font-size:44px;color:#C9D6EA">My daily routine</p>
+<div style="display:flex;flex-direction:row;gap:16px">
+<p style="font-size:32px;font-weight:800;color:#141B2E;background:#F5A04A;padding:14px 32px;border-radius:999px">3 true · 3 false</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:32px">
+<p style="width:480px;font-family:'Fredoka', Verdana, sans-serif;font-size:96px;font-weight:600;color:#1D2A47;background:#FFF8EE;padding:32px 48px;border-radius:32px;text-align:center">TRUE</p>
+<p style="width:480px;font-family:'Fredoka', Verdana, sans-serif;font-size:96px;font-weight:600;color:#141B2E;background:#F5A04A;padding:32px 48px;border-radius:32px;text-align:center">FALSE</p>
+</div>
+<aside>Session: write true and false sentences (60 minutes). Warm-up 10’, writing 15’, pair work 15’, whole class 15’, exit ticket 5’.</aside>
+</section>
+
+<section id="vocab" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Warm-up</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Daily routines</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">⏰</p><p style="font-size:34px;font-weight:700">wake up</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🛏️</p><p style="font-size:34px;font-weight:700">get up</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🚿</p><p style="font-size:34px;font-weight:700">have a shower</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">👕</p><p style="font-size:34px;font-weight:700">get dressed</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🥣</p><p style="font-size:34px;font-weight:700">have breakfast</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🪥</p><p style="font-size:34px;font-weight:700">brush my teeth</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🚌</p><p style="font-size:34px;font-weight:700">go to school</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🍽️</p><p style="font-size:34px;font-weight:700">have lunch</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">📚</p><p style="font-size:34px;font-weight:700">do my homework</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">⚽</p><p style="font-size:34px;font-weight:700">do sport</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🐶</p><p style="font-size:34px;font-weight:700">walk the dog</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🎧</p><p style="font-size:34px;font-weight:700">listen to music</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">📺</p><p style="font-size:34px;font-weight:700">watch TV</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🎮</p><p style="font-size:34px;font-weight:700">play video games</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🍝</p><p style="font-size:34px;font-weight:700">have dinner</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px;background:#FFFFFF;border-radius:20px;padding:16px 24px"><p style="font-size:52px;line-height:1">🌙</p><p style="font-size:34px;font-weight:700">go to bed</p></div>
+</div>
+<aside>Quick review: point at a picture and students say the phrase. Then ask “What time do you get up? Do you walk the dog?” to activate the present simple.</aside>
+</section>
+
+<section id="grammar" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2F5E9E">Warm-up</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Present simple</h2>
+</div>
+<table style="width:100%;font-size:40px;color:#1D2A47;border-collapse:collapse">
+<tr style="background:#1D2A47"><th style="width:10%;color:#FFF8EE;text-align:center;padding:14px 28px"></th><th style="width:45%;color:#FFF8EE;text-align:left">I / you / we / they</th><th style="width:45%;color:#FFF8EE;text-align:left">he / she / it</th></tr>
+<tr style="background:#FFFFFF"><td style="color:#B34E0A;text-align:center">+</td><td>I <span style="color:#2F5E9E">get up</span> at 7.</td><td>She <span style="color:#2F5E9E">gets up</span> at 7.</td></tr>
+<tr style="background:#FFFFFF"><td style="color:#B34E0A;text-align:center">−</td><td>I <span style="color:#B34E0A">don’t</span> get up at 7.</td><td>She <span style="color:#B34E0A">doesn’t</span> get up at 7.</td></tr>
+<tr style="background:#FFFFFF"><td style="color:#B34E0A;text-align:center">?</td><td><span style="color:#B34E0A">Do</span> you get up at 7?</td><td><span style="color:#B34E0A">Does</span> she get up at 7?</td></tr>
+</table>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;background:#FFFFFF;border-left:12px solid #E0670E;border-radius:16px;padding:24px 32px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:28px;font-weight:800;color:#B34E0A">How often?</p>
+<p style="font-size:36px">I <b style="color:#B34E0A">always</b> get up early. · I am <b style="color:#B34E0A">never</b> late.</p>
+</div>
+<div style="flex:1;background:#FFFFFF;border-left:12px solid #2F5E9E;border-radius:16px;padding:24px 32px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:28px;font-weight:800;color:#2F5E9E">When?</p>
+<p style="font-size:36px">at 7 o’clock · in the evening · on Mondays · at the weekend</p>
+</div>
+</div>
+<aside>Remind them: he / she adds -s (gets, watches, goes). The adverb goes before the verb, but after am / is / are. Time expressions usually go at the end.</aside>
+</section>
+
+<section id="aboutme" data-transition="fade" style="background:#EAF2FB;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Your teacher</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">True or false?</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px;background:#FFFFFF;border-radius:20px;padding:16px 32px"><p style="width:56px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">1</p><p style="flex:1;font-size:40px">I always get up at 6 o’clock.</p><p style="font-size:32px;font-weight:800;color:#4A5568;border:3px solid #C9D6EA;border-radius:999px;padding:6px 24px">T / F</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px;background:#FFFFFF;border-radius:20px;padding:16px 32px"><p style="width:56px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">2</p><p style="flex:1;font-size:40px">I never drink coffee.</p><p style="font-size:32px;font-weight:800;color:#4A5568;border:3px solid #C9D6EA;border-radius:999px;padding:6px 24px">T / F</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px;background:#FFFFFF;border-radius:20px;padding:16px 32px"><p style="width:56px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">3</p><p style="flex:1;font-size:40px">I usually walk to school.</p><p style="font-size:32px;font-weight:800;color:#4A5568;border:3px solid #C9D6EA;border-radius:999px;padding:6px 24px">T / F</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px;background:#FFFFFF;border-radius:20px;padding:16px 32px"><p style="width:56px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">4</p><p style="flex:1;font-size:40px">I play video games every day.</p><p style="font-size:32px;font-weight:800;color:#4A5568;border:3px solid #C9D6EA;border-radius:999px;padding:6px 24px">T / F</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px;background:#FFFFFF;border-radius:20px;padding:16px 32px"><p style="width:56px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">5</p><p style="flex:1;font-size:40px">I sometimes go to bed after midnight.</p><p style="font-size:32px;font-weight:800;color:#4A5568;border:3px solid #C9D6EA;border-radius:999px;padding:6px 24px">T / F</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px;background:#FFFFFF;border-radius:20px;padding:16px 32px"><p style="width:56px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">6</p><p style="flex:1;font-size:40px">I don’t have breakfast on Mondays.</p><p style="font-size:32px;font-weight:800;color:#4A5568;border:3px solid #C9D6EA;border-radius:999px;padding:6px 24px">T / F</p></div>
+</div>
+<aside>EDIT THESE before class so that 3 are true and 3 are false for you. Read each one; students vote with their hands (true / false) and say why, using the next slide. Reveal the answers at the end.</aside>
+</section>
+
+<section id="why" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Useful language</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">What do you think?</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:32px">
+<div style="background:#FFFFFF;border-top:12px solid #2F5E9E;border-radius:24px;padding:40px 48px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#2F5E9E">I think it’s true…</p><p style="font-size:36px;color:#4A5568">…because you always have coffee in class!</p></div>
+<div style="background:#FFFFFF;border-top:12px solid #E0670E;border-radius:24px;padding:40px 48px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">I think it’s false…</p><p style="font-size:36px;color:#4A5568">…because you never look tired.</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:40px 48px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#1D2A47">Really?</p><p style="font-size:36px;color:#4A5568">I don’t believe it!</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:40px 48px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#1D2A47">You’re right!</p><p style="font-size:36px;color:#4A5568">Wrong! It’s true / false.</p></div>
+</div>
+<aside>Keep this slide on screen during the guessing so students can use the phrases.</aside>
+</section>
+
+<section id="task" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Writing · 15 minutes</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Your turn: 3 true, 3 false</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;background:#FFFFFF;border-radius:24px;padding:32px 40px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">1</p><p style="font-size:36px">Write <b>6 sentences</b> about your routine.</p></div>
+<div style="flex:1;background:#FFFFFF;border-radius:24px;padding:32px 40px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">2</p><p style="font-size:36px">Make <b>3 true</b> and <b>3 false</b>. Mix them!</p></div>
+<div style="flex:1;background:#FFFFFF;border-radius:24px;padding:32px 40px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">3</p><p style="font-size:36px">Mark T or F in the secret box. <b>Fold</b> the paper.</p></div>
+</div>
+<div style="background:#FFFFFF;border-left:12px solid #2F5E9E;border-radius:16px;padding:28px 40px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:28px;font-weight:800;color:#2F5E9E">Every sentence has…</p>
+<p style="font-size:40px">I <b style="color:#B34E0A">usually</b> <b style="color:#2F5E9E">walk</b> the dog <b style="color:#1D2A47">after school</b>.</p>
+<p style="font-size:28px;color:#4A5568"><span style="color:#B34E0A">an adverb of frequency</span> · <span style="color:#2F5E9E">a present simple verb</span> · a time expression</p>
+</div>
+<aside>Hand out the worksheet: version A to most of the class, B to the accessible group, C to Aleix M. Walk around and check the word order (adverb before the verb). Remind them that false sentences must still be possible, not crazy.</aside>
+</section>
+
+<section id="starters" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Writing</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Sentence starters</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:24px">
+<p style="font-size:38px;background:#FFFFFF;border-left:10px solid #E0670E;border-radius:16px;padding:24px 28px">I <b style="color:#B34E0A">always</b> … in the morning.</p>
+<p style="font-size:38px;background:#FFFFFF;border-left:10px solid #E0670E;border-radius:16px;padding:24px 28px">I <b style="color:#B34E0A">usually</b> get up at …</p>
+<p style="font-size:38px;background:#FFFFFF;border-left:10px solid #E0670E;border-radius:16px;padding:24px 28px">After school, I <b style="color:#B34E0A">often</b> …</p>
+<p style="font-size:38px;background:#FFFFFF;border-left:10px solid #E0670E;border-radius:16px;padding:24px 28px">I <b style="color:#B34E0A">never</b> … before school.</p>
+<p style="font-size:38px;background:#FFFFFF;border-left:10px solid #2F5E9E;border-radius:16px;padding:24px 28px">At the weekend, I …</p>
+<p style="font-size:38px;background:#FFFFFF;border-left:10px solid #2F5E9E;border-radius:16px;padding:24px 28px">I <b style="color:#B34E0A">don’t</b> … on Sundays.</p>
+<p style="font-size:38px;background:#FFFFFF;border-left:10px solid #2F5E9E;border-radius:16px;padding:24px 28px">I … <b style="color:#2F5E9E">every day</b>.</p>
+<p style="font-size:38px;background:#FFFFFF;border-left:10px solid #2F5E9E;border-radius:16px;padding:24px 28px">I <b style="color:#B34E0A">sometimes</b> … in the evening.</p>
+<p style="font-size:38px;background:#FFFFFF;border-left:10px solid #2F5E9E;border-radius:16px;padding:24px 28px">I go to bed at …</p>
+</div>
+<aside>The same starters are on page 1 of the worksheet.</aside>
+</section>
+
+<section id="pairs" data-transition="fade" style="background:#EAF2FB;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Pair work · 15 minutes</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Guess the truth</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<p style="font-size:38px;font-weight:700;color:#FFF8EE;background:#1D2A47;padding:20px 36px;border-radius:24px">A: I always walk the dog after school.</p>
+<p style="font-size:38px;background:#FFFFFF;padding:20px 36px;border-radius:24px">B: Hmm… I think that’s <b style="color:#B34E0A">false</b>!</p>
+<p style="font-size:38px;font-weight:700;color:#FFF8EE;background:#1D2A47;padding:20px 36px;border-radius:24px">A: Wrong! It’s <b style="color:#F5A04A">true</b>.</p>
+<p style="font-size:38px;background:#FFFFFF;padding:20px 36px;border-radius:24px">B: Really? <b style="color:#2F5E9E">What’s your dog’s name?</b> <b style="color:#2F5E9E">Where do you walk him?</b></p>
+</div>
+<p style="font-size:32px;color:#4A5568">Take turns. Write your guesses in exercise 2 and ask one more question each time.</p>
+<aside>Pairs sit face to face with the paper folded. Each student reads all six sentences; the partner guesses and asks at least one follow-up question. They count how many they guessed right.</aside>
+</section>
+
+<section id="followup" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2F5E9E">Pair work</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Ask more!</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:24px">
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 36px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:52px;font-weight:600;color:#B34E0A">What time…?</p><p style="font-size:32px;color:#4A5568">What time do you get up?</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 36px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:52px;font-weight:600;color:#B34E0A">Where…?</p><p style="font-size:32px;color:#4A5568">Where do you play football?</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 36px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:52px;font-weight:600;color:#B34E0A">Who … with?</p><p style="font-size:32px;color:#4A5568">Who do you have lunch with?</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 36px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:52px;font-weight:600;color:#2F5E9E">Why…?</p><p style="font-size:32px;color:#4A5568">Why do you get up so early?</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 36px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:52px;font-weight:600;color:#2F5E9E">How often…?</p><p style="font-size:32px;color:#4A5568">How often do you go shopping?</p></div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 36px;display:flex;flex-direction:column;gap:8px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:52px;font-weight:600;color:#2F5E9E">Do you like…?</p><p style="font-size:32px;color:#4A5568">Do you like your routine?</p></div>
+</div>
+<p style="font-size:32px;color:#4A5568">Question: <b style="color:#1D2A47">question word + do / does + subject + verb?</b></p>
+<aside>Model one follow-up question with a strong student before the pairs start.</aside>
+</section>
+
+<section id="class" data-transition="fade" style="background:#1D2A47;color:#FFF8EE;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#F5A04A">Whole class · 15 minutes</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#FFF8EE">True or false?</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:28px">
+<div style="background:#2A3A5E;border-radius:24px;padding:36px 36px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#F5A04A">1</p><p style="font-size:36px">A student reads a sentence.</p></div>
+<div style="background:#2A3A5E;border-radius:24px;padding:36px 36px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#F5A04A">2</p><p style="font-size:36px">The class votes: hands up for <b>true</b> or <b>false</b>.</p></div>
+<div style="background:#2A3A5E;border-radius:24px;padding:36px 36px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#F5A04A">3</p><p style="font-size:36px">Say why: “I think it’s true because…”</p></div>
+<div style="background:#2A3A5E;border-radius:24px;padding:36px 36px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#F5A04A">4</p><p style="font-size:36px">The student tells the truth. Right guess = 1 point!</p></div>
+</div>
+<p style="font-size:32px;color:#C9D6EA">Listen carefully: is the grammar correct too?</p>
+<aside>Choose 6–8 students. Give feedback after each sentence on grammar (word order, -s, don’t / doesn’t) and pronunciation (final -s: gets /s/, watches /ɪz/, goes /z/).</aside>
+</section>
+
+<section id="mistakes" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Feedback</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Watch out!</h2>
+</div>
+<table style="width:100%;font-size:38px;color:#1D2A47;border-collapse:collapse">
+<tr style="background:#1D2A47"><th style="width:50%;color:#FFF8EE;text-align:left;padding:14px 28px">Not this…</th><th style="width:50%;color:#FFF8EE;text-align:left">…but this</th></tr>
+<tr style="background:#FFFFFF"><td style="color:#4A5568">I get up always at 7.</td><td>I <span style="color:#B34E0A">always get up</span> at 7.</td></tr>
+<tr style="background:#FFFFFF"><td style="color:#4A5568">I am late never.</td><td>I <span style="color:#B34E0A">am never</span> late.</td></tr>
+<tr style="background:#FFFFFF"><td style="color:#4A5568">She get up at 8.</td><td>She <span style="color:#B34E0A">gets</span> up at 8.</td></tr>
+<tr style="background:#FFFFFF"><td style="color:#4A5568">I no have breakfast.</td><td>I <span style="color:#B34E0A">don’t have</span> breakfast.</td></tr>
+<tr style="background:#FFFFFF"><td style="color:#4A5568">Do you gets up early?</td><td>Do you <span style="color:#B34E0A">get</span> up early?</td></tr>
+</table>
+<aside>Use this slide for feedback after the whole-class game, or add mistakes you heard during the activity.</aside>
+</section>
+
+<section id="exit" data-transition="fade" style="background:#EAF2FB;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Exit ticket · 5 minutes</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Three sentences about you</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px;background:#FFFFFF;border-radius:24px;padding:28px 40px"><p style="width:88px;font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#B34E0A;text-align:center">+</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:800;color:#4A5568">Affirmative</p><p style="font-size:40px">I usually have dinner at 9 o’clock.</p></div></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px;background:#FFFFFF;border-radius:24px;padding:28px 40px"><p style="width:88px;font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#B34E0A;text-align:center">−</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:800;color:#4A5568">Negative</p><p style="font-size:40px">I don’t watch TV in the morning.</p></div></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px;background:#FFFFFF;border-radius:24px;padding:28px 40px"><p style="width:88px;font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#B34E0A;text-align:center">?</p><div style="flex:1;display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:800;color:#4A5568">Question</p><p style="font-size:40px">Do you often go to bed late?</p></div></div>
+</div>
+<aside>Hand out the exit-ticket slips (page 1 for most students, page 2 with starters for groups B and C). Collect them at the door.</aside>
+</section>
+
+</main>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<nav id="bar" aria-label="Slide controls"><button id="bp" aria-label="Previous">◀</button><span id="cnt">1</span><button id="bn" aria-label="Next">▶</button><button id="bnotes">Notes (N)</button><button id="bfs">Full screen (F)</button></nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),S=[...stage.children],cnt=document.getElementById('cnt'),notes=document.getElementById('notes');
+let i=0;
+function frags(s){return [...s.querySelectorAll('.fragment')].map((f,k)=>({f,k,ix:f.dataset.fragmentIndex!==undefined?+f.dataset.fragmentIndex:null}))
+  .sort((a,b)=>((a.ix??a.k)-(b.ix??b.k))||a.k-b.k).map(o=>o.f)}
+function groups(s){const g=[];let last=null;frags(s).forEach(f=>{const ix=f.dataset.fragmentIndex;if(ix!==undefined&&ix===last&&g.length)g[g.length-1].push(f);else g.push([f]);last=ix});return g}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n,all){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  groups(s).forEach(g=>g.forEach(f=>{f.classList.toggle('visible',!!all);f.classList.remove('current-fragment')}));
+  s.classList.add('on');cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
+  const a=s.querySelector('aside');notes.innerHTML='<b>Notes · slide '+(i+1)+'</b>'+(a?a.innerHTML:'—')}
+function next(){const g=groups(S[i]),h=g.find(x=>!x[0].classList.contains('visible'));
+  if(h){S[i].querySelectorAll('.current-fragment').forEach(f=>f.classList.remove('current-fragment'));h.forEach(f=>f.classList.add('visible','current-fragment'))}
+  else if(i<S.length-1)show(i+1,false)}
+function prev(){const g=groups(S[i]).filter(x=>x[0].classList.contains('visible'));
+  if(g.length){g[g.length-1].forEach(f=>f.classList.remove('visible','current-fragment'))}else if(i>0)show(i-1,true)}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))if(e.key===' '||e.key==='Enter')return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1,true);
+  else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+stage.addEventListener('click',e=>{if(e.clientX<innerWidth/3)prev();else next()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null});
+document.getElementById('bp').onclick=prev;document.getElementById('bn').onclick=next;
+document.getElementById('bnotes').onclick=()=>notes.classList.toggle('on');
+document.getElementById('bfs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('resize',fit);fit();const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>How Often Do You…?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: lesson app — six steps in tabs (scale, order game, position, how many times, speaking cards, report back) + results */
+:root {
+  --bg: #FFF8EE; --sheet: #FFFFFF; --ink: #1D2A47; --muted: #5A6785; --line: #D6DEEA;
+  --accent: #E0670E; --accent-ink: #B34E0A; --blue: #2F5E9E; --chip: #FFFFFF; --chip-line: #CBD5E4;
+  --ok: #2E7D4F; --ok-bg: #E3F3E8; --bad: #C2372B; --bad-bg: #FBE4E1; --soft: #FDEBDD; --soft-b: #EAF2FB;
+  --display: "Fredoka", "Nunito", system-ui, sans-serif; --body: "Nunito", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121A2C; --sheet: #1B253B; --ink: #EEF2F9; --muted: #A9B4CB; --line: #33415E;
+  --accent: #F5893A; --accent-ink: #F5A04A; --blue: #8FB3E8; --chip: #22304B; --chip-line: #3A4A6B;
+  --ok: #6FD196; --ok-bg: #173A28; --bad: #FF8A7E; --bad-bg: #44201D; --soft: #3A2A1C; --soft-b: #1E2E4A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121A2C; --sheet: #1B253B; --ink: #EEF2F9; --muted: #A9B4CB; --line: #33415E;
+  --accent: #F5893A; --accent-ink: #F5A04A; --blue: #8FB3E8; --chip: #22304B; --chip-line: #3A4A6B;
+  --ok: #6FD196; --ok-bg: #173A28; --bad: #FF8A7E; --bad-bg: #44201D; --soft: #3A2A1C; --soft-b: #1E2E4A; color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 20px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { display: flex; justify-content: space-between; gap: 12px; font: 800 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+h1 { font: 700 clamp(30px, 6vw, 46px)/1.1 var(--display); margin: 18px 0 6px; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 14px; max-width: 62ch; }
+button { font-family: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.who { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 16px; font-weight: 800; }
+.who label { display: flex; align-items: center; gap: 8px; }
+.who input { font: 700 16px var(--body); color: var(--ink); background: var(--sheet); border: 0; border-bottom: 2px solid var(--line); padding: 6px 4px; width: 220px; max-width: 58vw; }
+.who input#cls { width: 110px; }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tab { background: var(--sheet); border: 2px solid var(--line); border-radius: 14px; padding: 9px 10px; text-align: left; cursor: pointer; color: var(--ink); display: flex; gap: 8px; align-items: center; min-width: 0; }
+.tab .e { font-size: 24px; flex: none; }
+.tab b { font: 600 15px/1.15 var(--display); display: block; }
+.tab small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.tab[aria-selected="true"] { border-color: var(--accent); background: var(--soft); }
+.box { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-top: 16px; }
+.box h2 { font: 600 26px/1.15 var(--display); margin: 0 0 4px; }
+.how { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+.ca { color: var(--muted); font-style: italic; font-weight: 600; }
+.o { color: var(--accent-ink); font-weight: 800; } .bl { color: var(--blue); font-weight: 800; }
+.btn { font: 600 16px var(--display); border-radius: 12px; padding: 9px 18px; cursor: pointer; border: 2px solid var(--ink); background: var(--sheet); color: var(--ink); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.fb { font-weight: 800; margin: 10px 0 0; min-height: 1.3em; }
+.fb.ok { color: var(--ok); } .fb.bad { color: var(--bad); }
+/* scale */
+.scale { display: grid; gap: 8px; }
+.srow { display: grid; grid-template-columns: 120px 1fr 52px; gap: 10px; align-items: center; background: none; border: 2px solid transparent; border-radius: 12px; padding: 4px 6px; cursor: pointer; color: var(--ink); text-align: left; }
+.srow b { font: 600 19px var(--display); }
+.srow .track { height: 22px; border-radius: 99px; background: var(--soft-b); border: 1.5px solid var(--line); overflow: hidden; }
+.srow .fill { height: 100%; border-radius: 99px; transition: width .4s; }
+.srow .pc { font-weight: 800; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.srow.on { border-color: var(--accent); background: var(--soft); }
+.slider { margin: 18px 0 6px; }
+.slider input { width: 100%; accent-color: var(--accent); }
+.big { display: flex; gap: 16px; align-items: center; background: var(--soft-b); border-radius: 16px; padding: 14px 18px; margin-top: 10px; }
+.big .em { font-size: 52px; line-height: 1; }
+.big p { margin: 0; font-size: 22px; font-weight: 700; }
+.big small { display: block; font-size: 15px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+/* order game */
+.ladder { display: grid; gap: 6px; margin: 10px 0; }
+.rung { min-height: 44px; border: 2px dashed var(--line); border-radius: 12px; display: flex; align-items: center; gap: 10px; padding: 6px 12px; font: 600 18px var(--display); }
+.rung span.p { font: 800 13px var(--body); color: var(--muted); width: 44px; }
+.rung.f { border-style: solid; border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.pool { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 700 17px var(--body); color: var(--ink); background: var(--chip); border: 2px solid var(--chip-line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip.no { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-reduced-motion: no-preference) { .chip.no { animation: shake .35s; } @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } } }
+/* rules */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.rule { border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.rule h3 { font: 600 18px var(--display); margin: 0 0 6px; }
+.rule p { margin: 4px 0; font-size: 17px; }
+.rule .f { font: 800 13px var(--body); letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.warn { background: var(--bad-bg); color: var(--ink); border-radius: 12px; padding: 10px 14px; font-weight: 700; margin: 0 0 16px; }
+/* position quiz */
+.pq { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.pq .lab { font-weight: 800; margin: 0 0 8px; }
+.pq .lab .n { color: var(--accent-ink); margin-right: 6px; }
+.sent { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 19px; font-weight: 700; }
+.gap { width: 30px; height: 34px; border: 2px dashed var(--chip-line); border-radius: 8px; background: var(--chip); cursor: pointer; color: var(--accent-ink); font: 800 14px var(--body); padding: 0; }
+.gap:hover { border-color: var(--accent); }
+.gap.ok { width: auto; padding: 0 8px; border-style: solid; border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-size: 19px; }
+.gap.no { border-color: var(--bad); background: var(--bad-bg); }
+.wd { padding: 0 4px; }
+.wd.vb { color: var(--blue); }
+/* times */
+.builder { display: grid; gap: 10px; }
+.builder .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.builder .row > span { font-weight: 800; color: var(--muted); width: 74px; }
+select { font: 700 16px var(--body); color: var(--ink); background: var(--chip); border: 2px solid var(--chip-line); border-radius: 10px; padding: 8px 10px; max-width: 100%; }
+.cal { display: grid; gap: 4px; margin-top: 10px; }
+.cal .c { aspect-ratio: 1; border: 1.5px solid var(--line); border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--muted); background: var(--sheet); min-width: 0; }
+.cal .c.x { background: var(--soft); border-color: var(--accent); font-size: 18px; }
+.cal .c { overflow: hidden; line-height: 1; }
+.tq .cal .c { font-size: 10px; border-radius: 4px; }
+.tq .cal .c.x { font-size: 13px; }
+.calcap { font-weight: 800; color: var(--muted); font-size: 14px; margin-top: 6px; }
+.tq { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.tqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.opt { font: 700 15px var(--body); color: var(--ink); background: var(--chip); border: 1.5px solid var(--chip-line); border-radius: 999px; padding: 7px 14px; cursor: pointer; text-align: left; }
+.opt.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.opt.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+/* cards */
+.card { border: 3px solid var(--accent); border-radius: 22px; padding: 20px; text-align: center; background: var(--sheet); }
+.card .em { font-size: 72px; line-height: 1.1; }
+.card .q { font: 600 clamp(24px, 4.5vw, 34px)/1.2 var(--display); margin: 8px 0 4px; }
+.card .cnt { font-weight: 800; color: var(--muted); font-size: 13px; }
+.ans { margin-top: 14px; display: grid; gap: 8px; text-align: left; }
+.ans p { margin: 0; font-size: 20px; font-weight: 700; background: var(--soft-b); border-radius: 12px; padding: 10px 14px; }
+.ans .blank { color: var(--muted); }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pick .chip { font-size: 15px; padding: 6px 12px; }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.roles div { border-radius: 12px; padding: 10px 12px; background: var(--soft); font-weight: 700; }
+.roles b { font-family: var(--display); }
+/* results */
+.rtab { width: 100%; border-collapse: collapse; font-size: 16px; margin: 6px 0 14px; }
+.rtab th, .rtab td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.rtab td.n { font-weight: 800; font-variant-numeric: tabular-nums; }
+.restext { width: 100%; min-height: 200px; font: 600 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; resize: vertical; }
+.copymsg { font-weight: 800; color: var(--ok); }
+.nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+@media (max-width: 640px) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabs .tab:last-child { grid-column: 1 / -1; }
+  .box { padding: 14px; }
+  .srow { grid-template-columns: 96px 1fr 44px; }
+  .srow b { font-size: 16px; }
+  .roles { grid-template-columns: 1fr; }
+  .big .em { font-size: 40px; } .big p { font-size: 18px; }
+}
+</style>
+
+<div class="wrap">
+  <div class="top"><span>English · 1 ESO</span><span>Adverbs of frequency</span></div>
+  <h1>How often do you…?</h1>
+  <p class="lead">Learn to say how often you do things: <b>always, usually, often, sometimes, rarely, hardly ever, never</b>. Do the steps in order and then copy your results for your teacher.</p>
+  <div class="who"><label for="nm">Name <input id="nm" type="text" autocomplete="off" placeholder="Write your name"></label><label for="cls">Class <input id="cls" type="text" autocomplete="off" placeholder="e.g. 1r A"></label></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="main"></div>
+</div>
+
+<script>
+const ADV = [
+  ["always", 100, "🪥", "I always brush my teeth.", "sempre"],
+  ["usually", 90, "🥣", "I usually have breakfast.", "normalment"],
+  ["often", 70, "⚽", "I often play football.", "sovint"],
+  ["sometimes", 50, "🎬", "I sometimes go to the cinema.", "de vegades"],
+  ["rarely", 20, "🍔", "I rarely eat fast food.", "rarament"],
+  ["hardly ever", 10, "☕", "I hardly ever drink coffee.", "gairebé mai"],
+  ["never", 0, "🌙", "I never go to bed at midnight.", "mai"],
+];
+const POS = [
+  [["I", "do", "sport."], "always", 1, "v"],
+  [["She", "is", "late."], "never", 2, "b"],
+  [["They", "play", "video games."], "often", 1, "v"],
+  [["He", "is", "happy."], "usually", 2, "b"],
+  [["We", "go", "to the cinema."], "sometimes", 1, "v"],
+  [["My dad", "cooks", "dinner."], "rarely", 1, "v"],
+  [["I", "am", "tired."], "hardly ever", 2, "b"],
+  [["Laia", "drinks", "coffee."], "never", 1, "v"],
+];
+const TIMES = [
+  ["week", 1, "🏊", "once a week", ["twice a week", "once a month"]],
+  ["day", 2, "🪥", "twice a day", ["twice a week", "once a day"]],
+  ["week", 3, "⚽", "three times a week", ["three times a month", "twice a week"]],
+  ["month", 1, "✂️", "once a month", ["once a year", "once a week"]],
+  ["year", 2, "🩺", "twice a year", ["twice a month", "once a year"]],
+  ["week", 7, "📚", "every day", ["once a week", "seven times a year"]],
+];
+const CARDS = [
+  ["🩰", "dance ballet"], ["🪥", "brush your teeth", "brush my teeth"], ["🎮", "play video games"], ["👫", "meet your friends", "meet my friends"],
+  ["📚", "read books"], ["🌙", "wake up in the middle of the night"], ["🛍️", "go shopping"], ["🍔", "eat fast food"], ["🩺", "go to the doctor"],
+  ["❤️", "say “I love you”"], ["⚽", "do sport"], ["🎬", "go to the cinema"], ["📱", "use social media"], ["🎲", "play board games"],
+  ["🍿", "watch romantic films"], ["🚲", "ride your bike", "ride my bike"], ["📸", "post pictures on Instagram"], ["🥦", "eat vegetables"],
+  ["💬", "send text messages"], ["☕", "drink coffee"], ["😤", "argue with your parents", "argue with my parents"], ["📖", "study English"],
+  ["🛏️", "go to bed at midnight"], ["😊", "feel happy", null, true], ["😢", "cry"], ["👚", "wear pink clothes"], ["🔑", "lose things"],
+  ["🙋", "ask the teacher questions"], ["😱", "have nightmares"], ["✈️", "travel"],
+];
+const REPORT = [
+  ["I often play video games.", "Marc", "Marc often plays video games.", ["Marc often play video games.", "Marc plays often video games."]],
+  ["I never drink coffee.", "Laia", "Laia never drinks coffee.", ["Laia never drink coffee.", "Laia drinks never coffee."]],
+  ["I brush my teeth twice a day.", "She", "She brushes her teeth twice a day.", ["She brush her teeth twice a day.", "She brushes twice a day her teeth."]],
+  ["I am usually happy.", "He", "He is usually happy.", ["He usually is happy.", "He are usually happy."]],
+  ["I sometimes watch romantic films.", "Pol", "Pol sometimes watches romantic films.", ["Pol sometimes watchs romantic films.", "Pol watches sometimes romantic films."]],
+  ["I hardly ever do sport.", "She", "She hardly ever does sport.", ["She hardly ever do sport.", "She does hardly ever sport."]],
+];
+const STEPS = [
+  ["scale", "🌡️", "1 · How often?", "The 7 adverbs"],
+  ["order", "🪜", "2 · Order game", "From 100% to 0%"],
+  ["pos", "📍", "3 · Where does it go?", "Grammar"],
+  ["times", "📅", "4 · How many times?", "once, twice…"],
+  ["cards", "🗣️", "5 · Speaking cards", "Pairs"],
+  ["report", "📣", "6 · Report back", "he / she + -s"],
+  ["res", "⭐", "My results", "Send to your teacher"],
+];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const pct = p => p >= 70 ? "var(--accent)" : "var(--blue)";
+
+const S = { step: "scale", adv: 3, order: { placed: 0, mistakes: 0, pool: shuffle(ADV.map(a => a[0])), done: false },
+  pos: { first: {}, done: {} }, times: { first: {}, done: {}, n: 2, per: "week", act: "play video games" },
+  card: { i: 0, adv: null, n: null, per: null }, rep: { first: {}, done: {} } };
+
+const tabsEl = document.getElementById("tabs"), mainEl = document.getElementById("main");
+function tabStatus(id) {
+  if (id === "order") return S.order.done ? "Done ✓" : "From 100% to 0%";
+  if (id === "pos") return `${Object.keys(S.pos.done).length} / ${POS.length} done`;
+  if (id === "times") return `${Object.keys(S.times.done).length} / ${TIMES.length} done`;
+  if (id === "report") return `${Object.keys(S.rep.done).length} / ${REPORT.length} done`;
+  return STEPS.find(s => s[0] === id)[3];
+}
+function renderTabs() {
+  tabsEl.innerHTML = STEPS.map(([id, e, t]) => `<button type="button" class="tab" role="tab" id="tab-${id}" data-go="${id}" aria-selected="${S.step === id}"><span class="e" aria-hidden="true">${e}</span><span><b>${t}</b><small>${tabStatus(id)}</small></span></button>`).join("");
+  tabsEl.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+}
+function go(id) { S.step = id; render(); }
+function navHtml() {
+  const i = STEPS.findIndex(s => s[0] === S.step);
+  const prev = i > 0 ? `<button class="btn" type="button" data-nav="${STEPS[i - 1][0]}">← Back</button>` : "<span></span>";
+  const next = i < STEPS.length - 1 ? `<button class="btn main" type="button" data-nav="${STEPS[i + 1][0]}">Next: ${STEPS[i + 1][2].replace(/^\d · /, "")} →</button>` : "";
+  return `<div class="nav">${prev}${next}</div>`;
+}
+function render() {
+  renderTabs();
+  ({ scale: rScale, order: rOrder, pos: rPos, times: rTimes, cards: rCards, report: rReport, res: rRes })[S.step]();
+  mainEl.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => { go(b.dataset.nav); window.scrollTo({ top: tabsEl.offsetTop - 10 }); }));
+}
+
+/* 1 · scale with slider */
+function rScale() {
+  const a = ADV[S.adv];
+  mainEl.innerHTML = `<div class="box"><h2>How often?</h2><p class="how">Tap an adverb or move the slider. Orange = <span class="o">a lot</span>, blue = <span class="bl">not much</span>.</p>
+    <div class="scale">${ADV.map(([w, p], i) => `<button type="button" class="srow ${i === S.adv ? "on" : ""}" data-i="${i}"><b>${w}</b><span class="track"><span class="fill" style="display:block;width:${p}%;background:${pct(p)}"></span></span><span class="pc">${p}%</span></button>`).join("")}</div>
+    <div class="slider"><label for="sl" class="how">Move me: <b id="slv">${a[1]}%</b></label><input id="sl" type="range" min="0" max="100" step="1" value="${a[1]}"></div>
+    <div class="big"><span class="em" aria-hidden="true">${a[2]}</span><div><p>${a[3].replace(a[0], `<span class="${a[1] >= 70 ? "o" : "bl"}">${a[0]}</span>`)}</p><small>${a[0]} = <span class="ca">${a[4]}</span> · about ${a[1]}%</small></div></div>
+    ${navHtml()}</div>`;
+  mainEl.querySelectorAll(".srow").forEach(b => b.addEventListener("click", () => { S.adv = +b.dataset.i; rScale(); }));
+  const sl = document.getElementById("sl");
+  sl.addEventListener("input", () => {
+    const v = +sl.value; let best = 0; ADV.forEach((x, i) => { if (Math.abs(x[1] - v) < Math.abs(ADV[best][1] - v)) best = i; });
+    document.getElementById("slv").textContent = v + "%";
+    if (best !== S.adv) { S.adv = best; const keep = v; rScale(); const s2 = document.getElementById("sl"); s2.value = keep; document.getElementById("slv").textContent = keep + "%"; s2.focus(); }
+  });
+  mainEl.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => { go(b.dataset.nav); window.scrollTo({ top: tabsEl.offsetTop - 10 }); }));
+}
+
+/* 2 · order game */
+function rOrder() {
+  const o = S.order;
+  mainEl.innerHTML = `<div class="box"><h2>Order game</h2><p class="how">Tap the adverbs in order: from <b>100%</b> (always) to <b>0%</b> (never).</p>
+    <div class="ladder">${ADV.map(([w, p], i) => `<div class="rung ${i < o.placed ? "f" : ""}"><span class="p">${p}%</span>${i < o.placed ? w : ""}</div>`).join("")}</div>
+    <div class="pool">${o.pool.filter(w => ADV.findIndex(a => a[0] === w) >= o.placed).map(w => `<button type="button" class="chip" data-w="${w}">${w}</button>`).join("")}</div>
+    <p class="fb ${o.done ? "ok" : ""}" id="ofb" aria-live="polite">${o.done ? `Perfect! Mistakes: ${o.mistakes}` : ""}</p>
+    <div class="bar"><button class="btn" type="button" id="oagain">Play again</button></div>${navHtml()}</div>`;
+  mainEl.querySelectorAll(".pool .chip").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.w === ADV[o.placed][0]) { o.placed++; if (o.placed === ADV.length) o.done = true; render(); }
+    else { o.mistakes++; b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); const f = document.getElementById("ofb"); f.className = "fb bad"; f.textContent = `Not yet! Which adverb is about ${ADV[o.placed][1]}%?`; }
+  }));
+  document.getElementById("oagain").addEventListener("click", () => { S.order = { placed: 0, mistakes: 0, pool: shuffle(ADV.map(a => a[0])), done: false }; render(); });
+}
+
+/* 3 · position */
+function rPos() {
+  mainEl.innerHTML = `<div class="box"><h2>Where does the adverb go?</h2>
+    <div class="rules">
+      <div class="rule"><h3>Before the main verb <span class="ca">· abans del verb principal</span></h3><p>I <span class="o">always</span> <span class="bl">do</span> sport.</p><p>She <span class="o">often</span> <span class="bl">reads</span> books.</p><p class="f">subject + adverb + verb</p></div>
+      <div class="rule"><h3>After the verb to be <span class="ca">· després del verb to be</span></h3><p>I <span class="bl">am</span> <span class="o">never</span> late.</p><p>He <span class="bl">is</span> <span class="o">usually</span> happy.</p><p class="f">subject + be + adverb</p></div>
+    </div>
+    <p class="warn">Careful! Not “I do always sport” → I <span class="o">always</span> do sport.</p>
+    <p class="how"><b>Your turn:</b> tap the gap where the adverb goes. Only your first try counts.</p>
+    <div id="pqs"></div><p class="fb" id="pfb" aria-live="polite"></p>${navHtml()}</div>`;
+  const box = document.getElementById("pqs");
+  POS.forEach(([words, adv, ans, kind], i) => {
+    const d = document.createElement("div"); d.className = "pq";
+    const done = S.pos.done[i];
+    let html = "";
+    for (let g = 0; g <= words.length; g++) {
+      if (g > 0 && g < words.length) {
+        html += done ? (g === ans ? `<span class="gap ok">${adv}</span>` : "") : `<button type="button" class="gap" data-g="${g}" aria-label="Put ${adv} here">+</button>`;
+      }
+      if (g < words.length) html += `<span class="wd ${(kind === "b" && g === 1) || (kind === "v" && g === 1) ? "vb" : ""}">${esc(words[g])}</span>`;
+    }
+    d.innerHTML = `<p class="lab"><span class="n">${i + 1}</span>Where does <span class="o">${adv}</span> go?</p><div class="sent">${html}</div>`;
+    d.querySelectorAll(".gap[data-g]").forEach(b => b.addEventListener("click", () => {
+      const g = +b.dataset.g, ok = g === ans;
+      if (!(i in S.pos.first)) S.pos.first[i] = ok;
+      const f = document.getElementById("pfb");
+      if (ok) { S.pos.done[i] = true; f.className = "fb ok"; f.textContent = kind === "b" ? `Correct! After the verb to be: ${words[0]} ${words[1]} ${adv}…` : `Correct! Before the main verb: ${words[0]} ${adv} ${words[1]}…`; rPosKeep(); }
+      else { b.classList.add("no"); f.className = "fb bad"; f.textContent = kind === "b" ? "Not here. Look: is the verb “be” (am / is / are)?" : "Not here. The adverb goes before the main verb."; }
+    }));
+    box.appendChild(d);
+  });
+}
+function rPosKeep() { const y = window.scrollY; const msg = document.getElementById("pfb").outerHTML; renderTabs(); rPos(); document.getElementById("pfb").outerHTML = msg; window.scrollTo(0, y); mainEl.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => { go(b.dataset.nav); window.scrollTo({ top: tabsEl.offsetTop - 10 }); })); }
+
+/* 4 · times */
+const PER = { day: ["a day", 1], week: ["a week", 7], month: ["a month", 30], year: ["a year", 12] };
+const NUM = { 1: "once", 2: "twice", 3: "three times", 4: "four times" };
+function calHtml(per, n, emoji) {
+  const cells = per === "day" ? 1 : PER[per][1];
+  const labels = per === "week" ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : per === "year" ? ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] : null;
+  if (per === "day") return `<div class="cal" style="grid-template-columns:repeat(${Math.max(n, 1)}, 56px)">${Array.from({ length: n }, () => `<div class="c x">${emoji}</div>`).join("")}</div><p class="calcap">Today: ${n} time${n > 1 ? "s" : ""}</p>`;
+  const marks = new Set(); const step = cells / n; for (let k = 0; k < n; k++) marks.add(Math.min(cells - 1, Math.floor(k * step + step / 2 - .01)));
+  const cols = per === "month" ? 10 : per === "year" ? 12 : 7;
+  return `<div class="cal" style="grid-template-columns:repeat(${cols}, minmax(0, 1fr))">${Array.from({ length: cells }, (_, k) => `<div class="c ${marks.has(k) ? "x" : ""}">${marks.has(k) ? emoji : labels ? labels[k] : k + 1}</div>`).join("")}</div><p class="calcap">One ${per}</p>`;
+}
+function rTimes() {
+  const t = S.times;
+  const phrase = t.n === 7 && t.per === "week" ? "every day" : `${NUM[t.n]} ${PER[t.per][0]}`;
+  const acts = [["play video games", "🎮"], ["brush my teeth", "🪥"], ["do sport", "⚽"], ["read books", "📚"], ["go to the cinema", "🎬"], ["go shopping", "🛍️"]];
+  const em = acts.find(a => a[0] === t.act)[1];
+  mainEl.innerHTML = `<div class="box"><h2>How many times?</h2>
+    <p class="how"><b>once</b> (1) · <b>twice</b> (2) · <b>three times</b> (3) · <b>four times</b>… + <b>a day / a week / a month / a year</b>. These expressions go <b>at the end</b> of the sentence. Also: <b>every day · every week · at the weekend</b>.</p>
+    <div class="builder">
+      <div class="row"><span>Activity</span><select id="act">${acts.map(([a]) => `<option ${a === t.act ? "selected" : ""}>${a}</option>`).join("")}</select></div>
+      <div class="row"><span>How many</span>${[1, 2, 3, 4].map(n => `<button type="button" class="chip ${t.n === n ? "sel" : ""}" data-n="${n}">${NUM[n]}</button>`).join("")}</div>
+      <div class="row"><span>When</span>${Object.keys(PER).map(p => `<button type="button" class="chip ${t.per === p ? "sel" : ""}" data-p="${p}">${PER[p][0]}</button>`).join("")}</div>
+    </div>
+    <div class="big"><span class="em" aria-hidden="true">${em}</span><div><p>I ${t.act} <span class="o">${phrase}</span>.</p></div></div>
+    ${calHtml(t.per, Math.min(t.n, PER[t.per][1] === 1 ? 4 : t.n), em)}
+    <h2 style="font-size:21px;margin-top:22px">Your turn: look and choose</h2><p class="how">Only your first try counts.</p>
+    <div class="tqs" id="tqs"></div>${navHtml()}</div>`;
+  document.getElementById("act").addEventListener("change", e => { t.act = e.target.value; rTimesKeep(); });
+  mainEl.querySelectorAll("[data-n]").forEach(b => b.addEventListener("click", () => { t.n = +b.dataset.n; rTimesKeep(); }));
+  mainEl.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { t.per = b.dataset.p; rTimesKeep(); }));
+  const box = document.getElementById("tqs");
+  TIMES.forEach(([per, n, emo, ans, wrong], i) => {
+    const d = document.createElement("div"); d.className = "tq";
+    d.innerHTML = `<p style="margin:0;font-weight:800"><span class="o">${i + 1}</span> How often?</p>${calHtml(per, n, emo)}<div class="opts"></div>`;
+    const opts = d.querySelector(".opts");
+    shuffle([ans, ...wrong]).forEach(o => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = o;
+      if (t.done[i]) { b.disabled = true; if (o === ans) b.classList.add("ok"); }
+      b.addEventListener("click", () => {
+        if (t.done[i]) return; const ok = o === ans;
+        if (!(i in t.first)) t.first[i] = ok;
+        if (ok) { t.done[i] = true; b.classList.add("ok"); opts.querySelectorAll(".opt").forEach(x => x.disabled = true); renderTabs(); }
+        else { b.classList.add("bad"); b.disabled = true; }
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+}
+function rTimesKeep() { const y = window.scrollY; render(); window.scrollTo(0, y); }
+
+/* 5 · speaking cards */
+function rCards() {
+  const c = S.card, [em, q, myQ, isBe] = CARDS[c.i];
+  const mine = myQ || q;
+  const advTxt = c.adv ? `<span class="o">${c.adv}</span>` : `<span class="blank">______</span>`;
+  const timeTxt = c.n && c.per ? `<span class="o">${c.n === "every" ? "every " + c.per.replace("a ", "") : NUM[c.n] + " " + c.per}</span>` : `<span class="blank">______________</span>`;
+  const l1 = isBe ? `I am ${advTxt} happy.` : `I ${advTxt} ${esc(mine)}.`;
+  const l2 = isBe ? `<span class="ca">Remember: the adverb goes after am / is / are.</span>` : `I ${esc(mine)} ${timeTxt}.`;
+  mainEl.innerHTML = `<div class="box"><h2>Speaking cards</h2>
+    <div class="roles"><div><b>A</b> asks the question on the card.</div><div><b>B</b> answers with a full sentence. Then swap roles!</div></div>
+    <div class="card"><div class="cnt">Card ${c.i + 1} / ${CARDS.length}</div><div class="em" aria-hidden="true">${em}</div><p class="q">How often do you ${esc(q)}?</p>
+      <div class="ans"><p>${l1}</p><p>${l2}</p></div>
+      <div class="pick" aria-label="Adverbs">${ADV.map(a => `<button type="button" class="chip ${c.adv === a[0] ? "sel" : ""}" data-a="${a[0]}">${a[0]}</button>`).join("")}</div>
+      ${isBe ? "" : `<div class="pick" aria-label="How many times">${[1, 2, 3].map(n => `<button type="button" class="chip ${c.n === n ? "sel" : ""}" data-n="${n}">${NUM[n]}</button>`).join("")}<button type="button" class="chip ${c.n === "every" ? "sel" : ""}" data-n="every">every</button></div>
+      <div class="pick" aria-label="Period">${["a day", "a week", "a month", "a year"].map(p => `<button type="button" class="chip ${c.per === p ? "sel" : ""}" data-p="${p}">${c.n === "every" ? p.replace("a ", "") : p}</button>`).join("")}</div>`}
+    </div>
+    <div class="bar" style="justify-content:center"><button class="btn" type="button" id="cprev">← Previous</button><button class="btn main" type="button" id="crand">🎲 Random card</button><button class="btn" type="button" id="cnext">Next →</button></div>
+    <p class="how" style="text-align:center;margin-top:10px">Remember: <b>your → my</b> (brush <i>your</i> teeth → brush <i>my</i> teeth).</p>${navHtml()}</div>`;
+  const setCard = i => { S.card = { i: (i + CARDS.length) % CARDS.length, adv: null, n: null, per: null }; rTimesKeep(); };
+  mainEl.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => { c.adv = b.dataset.a; rTimesKeep(); }));
+  mainEl.querySelectorAll(".card [data-n]").forEach(b => b.addEventListener("click", () => { c.n = b.dataset.n === "every" ? "every" : +b.dataset.n; rTimesKeep(); }));
+  mainEl.querySelectorAll(".card [data-p]").forEach(b => b.addEventListener("click", () => { c.per = b.dataset.p; rTimesKeep(); }));
+  document.getElementById("cprev").addEventListener("click", () => setCard(c.i - 1));
+  document.getElementById("cnext").addEventListener("click", () => setCard(c.i + 1));
+  document.getElementById("crand").addEventListener("click", () => { let j; do { j = Math.floor(Math.random() * CARDS.length); } while (j === c.i); setCard(j); });
+}
+
+/* 6 · report back */
+function rReport() {
+  mainEl.innerHTML = `<div class="box"><h2>Report back</h2>
+    <p class="how">Tell the class about your partner. With <b>he / she</b> the verb takes <b>-s</b>: play → play<b>s</b>, watch → watch<b>es</b>, do → do<b>es</b>, have → <b>has</b>, am → <b>is</b>.</p>
+    <div class="big"><span class="em" aria-hidden="true">📣</span><div><p>Marc <span class="o">often</span> play<b>s</b> video games.</p><small>Laia <span class="o">never</span> drink<b>s</b> coffee. She brush<b>es</b> her teeth twice a day.</small></div></div>
+    <p class="how" style="margin-top:16px"><b>Your turn:</b> your partner said these sentences. Choose the right report. Only your first try counts.</p>
+    <div class="tqs" id="rqs"></div>${navHtml()}</div>`;
+  const box = document.getElementById("rqs");
+  REPORT.forEach(([said, who, ans, wrong], i) => {
+    const d = document.createElement("div"); d.className = "tq";
+    d.innerHTML = `<p style="margin:0;font-weight:800"><span class="o">${i + 1}</span> ${who === "She" || who === "He" ? "Your partner" : who} says: “${esc(said)}”</p><div class="opts"></div>`;
+    const opts = d.querySelector(".opts");
+    shuffle([ans, ...wrong]).forEach(o => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = o;
+      if (S.rep.done[i]) { b.disabled = true; if (o === ans) b.classList.add("ok"); }
+      b.addEventListener("click", () => {
+        if (S.rep.done[i]) return; const ok = o === ans;
+        if (!(i in S.rep.first)) S.rep.first[i] = ok;
+        if (ok) { S.rep.done[i] = true; b.classList.add("ok"); opts.querySelectorAll(".opt").forEach(x => x.disabled = true); renderTabs(); }
+        else { b.classList.add("bad"); b.disabled = true; }
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+}
+
+/* results */
+function summary() {
+  const name = document.getElementById("nm").value.trim() || "No name";
+  const cls = document.getElementById("cls").value.trim() || "-";
+  const right = o => Object.values(o).filter(Boolean).length;
+  const rows = [
+    ["Order game", S.order.done ? `done (${S.order.mistakes} mistake${S.order.mistakes === 1 ? "" : "s"})` : "not finished"],
+    ["Where does it go?", `${right(S.pos.first)}/${POS.length}`, Object.keys(S.pos.done).length < POS.length],
+    ["How many times?", `${right(S.times.first)}/${TIMES.length}`, Object.keys(S.times.done).length < TIMES.length],
+    ["Report back", `${right(S.rep.first)}/${REPORT.length}`, Object.keys(S.rep.done).length < REPORT.length],
+  ];
+  const tot = right(S.pos.first) + right(S.times.first) + right(S.rep.first), max = POS.length + TIMES.length + REPORT.length;
+  const pend = rows.filter(r => r[2] || r[1] === "not finished").map(r => r[0]);
+  const text = ["How often do you…? – Results", "Name: " + name, "Class: " + cls,
+    "Date: " + new Date().toLocaleDateString("en-GB") + " " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), "",
+    ...rows.map(r => `${r[0]}: ${r[1]}`), "", `TOTAL: ${tot}/${max}`, pend.length ? "Not finished: " + pend.join(", ") : "All activities finished"].join("\n");
+  return { rows, tot, max, pend, text };
+}
+function rRes() {
+  const r = summary();
+  mainEl.innerHTML = `<div class="box"><h2>My results</h2>
+    <p class="how">Write your <b>name</b> and <b>class</b> at the top of the page. Press <b>Copy my results</b> and paste them in your Google Classroom assignment (or in an email to your teacher). Only first tries count.</p>
+    <table class="rtab">${r.rows.map(x => `<tr><td><b>${x[0]}</b></td><td class="n">${x[1]}</td></tr>`).join("")}<tr><td><b>TOTAL</b></td><td class="n">${r.tot}/${r.max}</td></tr></table>
+    <textarea class="restext" id="restext" readonly aria-label="Your results"></textarea>
+    <div class="bar"><button class="btn main" type="button" id="copyres">Copy my results</button><span class="copymsg" id="copymsg" aria-live="polite"></span></div>${navHtml()}</div>`;
+  const ta = document.getElementById("restext"); ta.value = r.text;
+  document.getElementById("copyres").addEventListener("click", () => {
+    const t = summary().text; ta.value = t; const m = document.getElementById("copymsg");
+    const fallback = () => { ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} m.textContent = ok ? "Copied! Now paste it in Classroom." : "Select the text and copy it (Ctrl+C)."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => { m.textContent = "Copied! Now paste it in Classroom."; }, fallback); else fallback();
+  });
+}
+["nm", "cls"].forEach(id => document.getElementById(id).addEventListener("input", () => { const ta = document.getElementById("restext"); if (ta) ta.value = summary().text; }));
+
+render();
+</script>
+
+</body></html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Often Do You…?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&amp;display=swap">
+<style>*,*::before,*::after{margin:0;box-sizing:border-box}</style>
+<style></style>
+<style>
+html,body{margin:0;height:100%;background:#0E2A23;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute!important;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none!important;overflow:hidden}
+#stage>section.on{display:flex!important}
+#stage aside{display:none}
+x-icon{display:inline-flex;width:1em;height:1em;color:inherit;flex:none}
+x-icon svg{width:100%;height:100%}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,42,35,.82);color:#E9F7F1;
+ font:600 14px 'Atkinson Hyperlegible',Arial,sans-serif;border-radius:999px;padding:6px 10px;opacity:0;transition:opacity .25s;z-index:10}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{background:#E9F7F1;color:#0E2A23;border:0;border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #FFC93C}
+#notes{position:fixed;right:16px;top:16px;width:min(440px,40vw);max-height:70vh;overflow:auto;background:#FBFDFC;color:#0E2A23;border:3px solid #0E2A23;
+ border-radius:14px;padding:16px 18px;font:16px/1.45 'Atkinson Hyperlegible',Arial,sans-serif;display:none;z-index:11;box-shadow:0 6px 0 #0E2A23}
+#notes.on{display:block}
+#notes b{display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="How Often Do You…?">
+<section id="cover" data-transition="fade" style="background:#1D2A47;color:#FFF8EE;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:row;align-items:center;gap:80px">
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#F5A04A">English · 1 ESO</p>
+<h1 style="font-family:'Fredoka', Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.05;color:#FFF8EE">How often do you…?</h1>
+<p style="font-size:44px;color:#C9D6EA">Adverbs of frequency · Speaking</p>
+<div style="display:flex;flex-direction:row;gap:16px">
+<p style="font-size:32px;font-weight:800;color:#141B2E;background:#F5A04A;padding:14px 32px;border-radius:999px">I usually… · I never…</p>
+</div>
+</div>
+<div style="width:560px;background:#FFF8EE;border-radius:32px;padding:48px 56px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">always</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">usually</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">often</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#1D2A47">sometimes</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#2F5E9E">rarely</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#2F5E9E">hardly ever</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#2F5E9E">never</p>
+</div>
+<aside>Adverbs of frequency. Start with the scale, then where the adverb goes, then the speaking cards in pairs. Based on the Teaching Teacup “How often do you…?” cards.</aside>
+</section>
+
+<section id="scale" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Adverbs of frequency</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">How often?</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:320px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">always</p><div style="width:1080px;height:56px;background:#FFFFFF;border:2px solid #C9D6EA;border-radius:28px;display:flex;flex-direction:row;overflow:hidden"><div style="width:1076px;height:52px;background:#E0670E"></div></div><p style="width:160px;font-size:36px;font-weight:800;color:#4A5568;text-align:right">100%</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:320px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">usually</p><div style="width:1080px;height:56px;background:#FFFFFF;border:2px solid #C9D6EA;border-radius:28px;display:flex;flex-direction:row;overflow:hidden"><div style="width:968px;height:52px;background:#E0670E"></div></div><p style="width:160px;font-size:36px;font-weight:800;color:#4A5568;text-align:right">90%</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:320px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">often</p><div style="width:1080px;height:56px;background:#FFFFFF;border:2px solid #C9D6EA;border-radius:28px;display:flex;flex-direction:row;overflow:hidden"><div style="width:753px;height:52px;background:#E0670E"></div></div><p style="width:160px;font-size:36px;font-weight:800;color:#4A5568;text-align:right">70%</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:320px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">sometimes</p><div style="width:1080px;height:56px;background:#FFFFFF;border:2px solid #C9D6EA;border-radius:28px;display:flex;flex-direction:row;overflow:hidden"><div style="width:538px;height:52px;background:#2F5E9E"></div></div><p style="width:160px;font-size:36px;font-weight:800;color:#4A5568;text-align:right">50%</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:320px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">rarely</p><div style="width:1080px;height:56px;background:#FFFFFF;border:2px solid #C9D6EA;border-radius:28px;display:flex;flex-direction:row;overflow:hidden"><div style="width:215px;height:52px;background:#2F5E9E"></div></div><p style="width:160px;font-size:36px;font-weight:800;color:#4A5568;text-align:right">20%</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:320px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">hardly ever</p><div style="width:1080px;height:56px;background:#FFFFFF;border:2px solid #C9D6EA;border-radius:28px;display:flex;flex-direction:row;overflow:hidden"><div style="width:108px;height:52px;background:#2F5E9E"></div></div><p style="width:160px;font-size:36px;font-weight:800;color:#4A5568;text-align:right">10%</p></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:320px;font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">never</p><div style="width:1080px;height:56px;background:#FFFFFF;border:2px solid #C9D6EA;border-radius:28px"></div><p style="width:160px;font-size:36px;font-weight:800;color:#4A5568;text-align:right">0%</p></div>
+</div>
+<aside>The percentages are approximate: they help students order the words. Rarely and hardly ever mean almost the same. Ask: “Who always has breakfast? Who never drinks coffee?”</aside>
+</section>
+
+<section id="position" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2F5E9E">Grammar</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Where does the adverb go?</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:48px;align-items:stretch">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px;background:#FFFFFF;border-radius:24px;border-top:12px solid #E0670E;padding:40px 48px">
+<h3 style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#1D2A47">Before the main verb</h3>
+<p style="font-size:28px;color:#4A5568">abans del verb principal</p>
+<p style="font-size:44px">I <b style="color:#B34E0A">always</b> <b style="color:#2F5E9E">do</b> sport.</p>
+<p style="font-size:44px">She <b style="color:#B34E0A">often</b> <b style="color:#2F5E9E">reads</b> books.</p>
+<p style="font-size:32px;font-weight:800;background:#FFF8EE;padding:12px 24px;border-radius:999px">subject + <span style="color:#B34E0A">adverb</span> + <span style="color:#2F5E9E">verb</span></p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px;background:#FFFFFF;border-radius:24px;border-top:12px solid #2F5E9E;padding:40px 48px">
+<h3 style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#1D2A47">After the verb to be</h3>
+<p style="font-size:28px;color:#4A5568">després del verb to be</p>
+<p style="font-size:44px">I <b style="color:#2F5E9E">am</b> <b style="color:#B34E0A">never</b> late.</p>
+<p style="font-size:44px">He <b style="color:#2F5E9E">is</b> <b style="color:#B34E0A">usually</b> happy.</p>
+<p style="font-size:32px;font-weight:800;background:#FFF8EE;padding:12px 24px;border-radius:999px">subject + <span style="color:#2F5E9E">be</span> + <span style="color:#B34E0A">adverb</span></p>
+</div>
+</div>
+<p style="font-size:32px;color:#4A5568">Careful! Not “I do always sport” → <b style="color:#1D2A47">I always do sport.</b></p>
+<aside>Point out the two patterns. With most verbs the adverb goes before the verb; with am / is / are it goes after. Quick check: ask students to put “often” into “I play football” and “I am tired”.</aside>
+</section>
+
+<section id="times" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2F5E9E">Expressions</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">How many times?</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:40px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border-radius:24px;padding:40px 48px">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">once</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">twice</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">three times</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">four times…</p>
+</div>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:120px;font-weight:600;color:#1D2A47">+</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border-radius:24px;padding:40px 48px">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#2F5E9E">a day</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#2F5E9E">a week</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#2F5E9E">a month</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#2F5E9E">a year</p>
+</div>
+</div>
+<div style="background:#FFFFFF;border-left:12px solid #E0670E;border-radius:16px;padding:24px 32px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:40px">I brush my teeth <b style="color:#B34E0A">twice</b> <b style="color:#2F5E9E">a day</b>.</p>
+<p style="font-size:28px;color:#4A5568">These expressions go at the <b style="color:#1D2A47">end</b> of the sentence. Also: every day · every week · at the weekend</p>
+</div>
+<aside>Once = una vegada, twice = dues vegades. From three on: three times, four times… Practise orally: “How often do you brush your teeth?” “Twice a day.”</aside>
+</section>
+
+<section id="howto" data-transition="fade" style="background:#EAF2FB;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Speaking</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Ask and answer in pairs</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:48px;align-items:center">
+<div style="flex:1.2;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:40px;font-weight:700;color:#FFF8EE;background:#1D2A47;padding:24px 36px;border-radius:24px">A: How often do you play video games?</p>
+<p style="font-size:40px;background:#FFFFFF;padding:24px 36px;border-radius:24px">B: I <b style="color:#B34E0A">sometimes</b> play video games.</p>
+<p style="font-size:40px;background:#FFFFFF;padding:24px 36px;border-radius:24px">B: I play video games <b style="color:#2F5E9E">twice a week</b>.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#FFFFFF;border-radius:24px;padding:40px 48px">
+<p style="font-size:36px"><b style="color:#B34E0A">1</b> Read the question on the card.</p>
+<p style="font-size:36px"><b style="color:#B34E0A">2</b> Answer with a full sentence.</p>
+<p style="font-size:36px"><b style="color:#B34E0A">3</b> Change <b>your</b> → <b>my</b>: brush <b>my</b> teeth.</p>
+<p style="font-size:36px"><b style="color:#B34E0A">4</b> Swap roles.</p>
+</div>
+</div>
+<aside>Show one card at a time. Students ask each other in pairs, then a few pairs share. Model the first card with a strong student. Skip any card you don’t want to use: each card stands alone.</aside>
+</section>
+
+<section id="c01" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">dance ballet?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🩰</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> dance ballet.</p>
+<p style="font-size:40px">I dance ballet <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">1 / 30</p>
+</section>
+
+<section id="c02" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">brush your teeth?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🪥</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> brush my teeth.</p>
+<p style="font-size:40px">I brush my teeth <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">2 / 30</p>
+</section>
+
+<section id="c03" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">play video games?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🎮</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> play video games.</p>
+<p style="font-size:40px">I play video games <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">3 / 30</p>
+</section>
+
+<section id="c04" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">meet your friends?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">👫</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> meet my friends.</p>
+<p style="font-size:40px">I meet my friends <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">4 / 30</p>
+</section>
+
+<section id="c05" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">read books?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">📚</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> read books.</p>
+<p style="font-size:40px">I read books <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">5 / 30</p>
+</section>
+
+<section id="c06" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">wake up in the middle of the night?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🌙</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> wake up in the middle of the night.</p>
+<p style="font-size:40px">I wake up in the middle of the night <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">6 / 30</p>
+</section>
+
+<section id="c07" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">go shopping?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🛍️</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> go shopping.</p>
+<p style="font-size:40px">I go shopping <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">7 / 30</p>
+</section>
+
+<section id="c08" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">eat fast food?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🍔</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> eat fast food.</p>
+<p style="font-size:40px">I eat fast food <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">8 / 30</p>
+</section>
+
+<section id="c09" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">go to the doctor?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🩺</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> go to the doctor.</p>
+<p style="font-size:40px">I go to the doctor <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">9 / 30</p>
+</section>
+
+<section id="c10" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">say “I love you”?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">❤️</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> say “I love you”.</p>
+<p style="font-size:40px">I say “I love you” <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">10 / 30</p>
+</section>
+
+<section id="c11" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">do sport?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">⚽</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> do sport.</p>
+<p style="font-size:40px">I do sport <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">11 / 30</p>
+</section>
+
+<section id="c12" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">go to the cinema?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🎬</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> go to the cinema.</p>
+<p style="font-size:40px">I go to the cinema <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">12 / 30</p>
+</section>
+
+<section id="c13" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">use social media?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">📱</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> use social media.</p>
+<p style="font-size:40px">I use social media <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">13 / 30</p>
+</section>
+
+<section id="c14" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">play board games?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🎲</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> play board games.</p>
+<p style="font-size:40px">I play board games <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">14 / 30</p>
+</section>
+
+<section id="c15" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">watch romantic films?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🍿</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> watch romantic films.</p>
+<p style="font-size:40px">I watch romantic films <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">15 / 30</p>
+</section>
+
+<section id="c16" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">ride your bike?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🚲</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> ride my bike.</p>
+<p style="font-size:40px">I ride my bike <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">16 / 30</p>
+</section>
+
+<section id="c17" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">post pictures on Instagram?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">📸</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> post pictures on Instagram.</p>
+<p style="font-size:40px">I post pictures on Instagram <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">17 / 30</p>
+</section>
+
+<section id="c18" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">eat vegetables?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🥦</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> eat vegetables.</p>
+<p style="font-size:40px">I eat vegetables <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">18 / 30</p>
+</section>
+
+<section id="c19" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">send text messages?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">💬</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> send text messages.</p>
+<p style="font-size:40px">I send text messages <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">19 / 30</p>
+</section>
+
+<section id="c20" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">drink coffee?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">☕</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> drink coffee.</p>
+<p style="font-size:40px">I drink coffee <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">20 / 30</p>
+</section>
+
+<section id="c21" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">argue with your parents?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">😤</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> argue with my parents.</p>
+<p style="font-size:40px">I argue with my parents <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">21 / 30</p>
+</section>
+
+<section id="c22" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">study English?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">📖</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> study English.</p>
+<p style="font-size:40px">I study English <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">22 / 30</p>
+</section>
+
+<section id="c23" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">go to bed at midnight?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🛏️</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> go to bed at midnight.</p>
+<p style="font-size:40px">I go to bed at midnight <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">23 / 30</p>
+</section>
+
+<section id="c24" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">feel happy?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">😊</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> feel happy.</p>
+<p style="font-size:40px">I <span style="color:#2F5E9E">am</span> <span style="color:#B34E0A">__________</span> happy.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br>Remember: the adverb goes <b style="color:#2F5E9E">after am / is / are</b>.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">24 / 30</p>
+</section>
+
+<section id="c25" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">cry?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">😢</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> cry.</p>
+<p style="font-size:40px">I cry <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">25 / 30</p>
+</section>
+
+<section id="c26" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">wear pink clothes?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">👚</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> wear pink clothes.</p>
+<p style="font-size:40px">I wear pink clothes <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">26 / 30</p>
+</section>
+
+<section id="c27" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">lose things?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🔑</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> lose things.</p>
+<p style="font-size:40px">I lose things <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">27 / 30</p>
+</section>
+
+<section id="c28" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">ask the teacher questions?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">🙋</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> ask the teacher questions.</p>
+<p style="font-size:40px">I ask the teacher questions <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">28 / 30</p>
+</section>
+
+<section id="c29" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">have nightmares?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">😱</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> have nightmares.</p>
+<p style="font-size:40px">I have nightmares <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">29 / 30</p>
+</section>
+
+<section id="c30" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="flex:1;display:flex;flex-direction:row;align-items:center;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#B34E0A">How often do you…</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:104px;font-weight:600;line-height:1.05;color:#1D2A47">travel?</h2>
+</div>
+<div style="width:320px;height:320px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center"><p style="font-size:170px;line-height:1">✈️</p></div>
+</div>
+<div style="background:#FFFFFF;border-radius:24px;padding:32px 48px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:40px">I <span style="color:#B34E0A">__________</span> travel.</p>
+<p style="font-size:40px">I travel <span style="color:#2F5E9E">______________</span>.</p>
+</div>
+<p style="font-size:28px;color:#4A5568"><b style="color:#B34E0A">always · usually · often · sometimes · rarely · hardly ever · never</b><br><b style="color:#2F5E9E">once · twice · three times…</b> + a day · a week · a month · a year</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1200px;font-size:24px;color:#4A5568">Adverbs of frequency · Speaking cards</p>
+<p style="position:absolute;right:128px;bottom:64px;width:300px;font-size:24px;color:#4A5568;text-align:right">30 / 30</p>
+</section>
+
+<section id="report" data-transition="fade" style="background:#1D2A47;color:#FFF8EE;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#F5A04A">Report back</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#FFF8EE">Tell the class about your partner</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:28px">
+<p style="font-size:56px;font-weight:700;color:#FFF8EE;background:#2A3A5E;padding:28px 44px;border-radius:24px">Marc <span style="color:#F5A04A">often</span> play<span style="color:#F5A04A">s</span> video games.</p>
+<p style="font-size:56px;font-weight:700;color:#FFF8EE;background:#2A3A5E;padding:28px 44px;border-radius:24px">Laia <span style="color:#F5A04A">never</span> drink<span style="color:#F5A04A">s</span> coffee.</p>
+<p style="font-size:56px;font-weight:700;color:#FFF8EE;background:#2A3A5E;padding:28px 44px;border-radius:24px">She brush<span style="color:#F5A04A">es</span> her teeth <span style="color:#F5A04A">twice a day</span>.</p>
+</div>
+<div style="display:flex;flex-direction:row;gap:16px">
+<p style="font-size:32px;font-weight:800;color:#141B2E;background:#F5A04A;padding:14px 32px;border-radius:999px">he / she + verb + -s</p>
+</div>
+<aside>Each student tells the class one or two things about their partner. Watch for the third person -s (plays, drinks, brushes) and for “my / your” changing to “his / her”.</aside>
+</section>
+
+</main>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<nav id="bar" aria-label="Slide controls"><button id="bp" aria-label="Previous">◀</button><span id="cnt">1</span><button id="bn" aria-label="Next">▶</button><button id="bnotes">Notes (N)</button><button id="bfs">Full screen (F)</button></nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),S=[...stage.children],cnt=document.getElementById('cnt'),notes=document.getElementById('notes');
+let i=0;
+function frags(s){return [...s.querySelectorAll('.fragment')].map((f,k)=>({f,k,ix:f.dataset.fragmentIndex!==undefined?+f.dataset.fragmentIndex:null}))
+  .sort((a,b)=>((a.ix??a.k)-(b.ix??b.k))||a.k-b.k).map(o=>o.f)}
+function groups(s){const g=[];let last=null;frags(s).forEach(f=>{const ix=f.dataset.fragmentIndex;if(ix!==undefined&&ix===last&&g.length)g[g.length-1].push(f);else g.push([f]);last=ix});return g}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n,all){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  groups(s).forEach(g=>g.forEach(f=>{f.classList.toggle('visible',!!all);f.classList.remove('current-fragment')}));
+  s.classList.add('on');cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
+  const a=s.querySelector('aside');notes.innerHTML='<b>Notes · slide '+(i+1)+'</b>'+(a?a.innerHTML:'—')}
+function next(){const g=groups(S[i]),h=g.find(x=>!x[0].classList.contains('visible'));
+  if(h){S[i].querySelectorAll('.current-fragment').forEach(f=>f.classList.remove('current-fragment'));h.forEach(f=>f.classList.add('visible','current-fragment'))}
+  else if(i<S.length-1)show(i+1,false)}
+function prev(){const g=groups(S[i]).filter(x=>x[0].classList.contains('visible'));
+  if(g.length){g[g.length-1].forEach(f=>f.classList.remove('visible','current-fragment'))}else if(i>0)show(i-1,true)}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))if(e.key===' '||e.key==='Enter')return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1,true);
+  else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+stage.addEventListener('click',e=>{if(e.clientX<innerWidth/3)prev();else next()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null});
+document.getElementById('bp').onclick=prev;document.getElementById('bn').onclick=next;
+document.getElementById('bnotes').onclick=()=>notes.classList.toggle('on');
+document.getElementById('bfs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('resize',fit);fit();const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>

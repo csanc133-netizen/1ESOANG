@@ -1,0 +1,417 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Present Simple Galaxy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one centred game console on a night-sky ground; setup → play → results as three screens. Single dark look by choice. */
+:root{
+  --sky:#0d1230; --panel:#171e47; --panel-2:#212a5e; --line:#33407f;
+  --ink:#f2f4ff; --muted:#a9b1dd; --crystal:#7fe0ff; --gold:#ffd166;
+  --ok:#3ddc97; --bad:#ff6b7a;
+  --t1:#ff8a5c; --t2:#7fe0ff; --t3:#c9a7ff; --t4:#ffd166;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--sky);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 72% 9%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 88% 42%,#fff7 50%,transparent),radial-gradient(1px 1px at 33% 64%,#fff5 50%,transparent),radial-gradient(1px 1px at 55% 88%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 5% 80%,#fff5 50%,transparent);}
+.app{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800;letter-spacing:.5px}
+h1 span{color:var(--crystal)}
+h2{font-size:1.5rem;font-weight:800}
+.lead{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700;margin-bottom:8px;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700}
+.btn:hover{border-color:var(--crystal)}
+.btn.primary{background:var(--crystal);color:var(--sky);border-color:var(--crystal);font-family:var(--display);font-size:1.25rem;padding:10px 26px}
+.btn.primary:hover{background:#a8ecff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:var(--panel-2);border:2px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700}
+.seg button[aria-pressed="true"]{border-color:var(--crystal);background:#7fe0ff22;color:var(--crystal)}
+.mode{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mode button{text-align:left;background:var(--panel-2);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.mode button[aria-pressed="true"]{border-color:var(--crystal);box-shadow:0 0 0 3px #7fe0ff33}
+.mode b{font-family:var(--display);font-size:1.3rem;display:block}
+.mode small{color:var(--muted);font-size:.9rem}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.names label{display:flex;align-items:center;gap:8px;background:var(--panel-2);border-radius:10px;padding:6px 10px}
+.names input,.solo-name{background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:inherit;width:100%;min-width:0;padding:4px 2px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.checks{display:flex;flex-direction:column;gap:6px}
+.checks label,.switch{display:flex;align-items:center;gap:10px;cursor:pointer}
+.checks input,.switch input{width:20px;height:20px;accent-color:var(--crystal)}
+.switch small{display:block;color:var(--muted);font-size:.88rem}
+
+/* play */
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.scores{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-weight:700;transition:transform .2s}
+.chip.turn{border-color:var(--tc);transform:scale(1.06);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 30%,transparent)}
+.chip .pts{font-family:var(--display);font-size:1.2rem;color:var(--crystal);font-variant-numeric:tabular-nums}
+.progress{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.turnline{font-family:var(--display);font-size:1.4rem;font-weight:800}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--gold);border:1px solid #ffd16655;border-radius:999px;padding:3px 10px}
+.hint{background:#ffd16614;border-left:4px solid var(--gold);border-radius:8px;padding:8px 12px;color:#ffe7ad;font-size:.95rem}
+.prompt{font-family:var(--display);font-size:clamp(1.6rem,4.6vw,2.5rem);font-weight:600;line-height:1.25}
+.blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--crystal);margin:0 .12em;text-align:center;color:var(--crystal)}
+.timer{height:8px;background:var(--panel-2);border-radius:999px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--crystal);transform-origin:left;transition:background .3s}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel-2);border:3px solid var(--line);border-radius:16px;padding:14px 16px;font-size:1.25rem;font-weight:700;min-height:70px}
+.opt .k{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--sky);color:var(--muted);font-size:.95rem}
+.opt:hover:not(:disabled){border-color:var(--crystal)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:#3ddc9722}
+.opt.wrong{border-color:var(--bad);background:#ff6b7a22}
+.opt.dim{opacity:.45}
+.feedback{border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.feedback.ok{background:#3ddc9718;border:2px solid var(--ok)}
+.feedback.no{background:#ff6b7a18;border:2px solid var(--bad)}
+.feedback h3{font-size:1.5rem}
+.feedback.ok h3{color:var(--ok)} .feedback.no h3{color:var(--bad)}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{aspect-ratio:1/1;max-width:100%;border-radius:16px;border:3px solid var(--gold);background:linear-gradient(160deg,#2a3270,#171e47);display:grid;place-items:center;font-family:var(--display);font-size:clamp(1.4rem,5vw,2.4rem);font-weight:800;color:var(--gold);transition:transform .15s}
+.box:hover:not(:disabled){transform:translateY(-4px) rotate(-2deg)}
+.box svg{width:48%;height:auto}
+.box.open{background:var(--panel-2);font-size:clamp(1rem,3.6vw,1.6rem);text-align:center;padding:6px;line-height:1.1}
+.box.open.good{border-color:var(--ok);color:var(--ok)}
+.box.open.badr{border-color:var(--bad);color:var(--bad)}
+.box.open.other{opacity:.5;border-style:dashed}
+.reward{font-weight:700;font-size:1.1rem}
+
+/* end */
+.podium{display:flex;flex-direction:column;gap:10px}
+.rank{display:flex;align-items:center;gap:12px;background:var(--panel-2);border-radius:14px;padding:12px 16px}
+.rank .pos{font-family:var(--display);font-size:1.6rem;width:2ch;color:var(--muted)}
+.rank .nm{flex:1;font-weight:700;font-size:1.15rem;min-width:0}
+.rank .pts{font-family:var(--display);font-size:1.5rem;color:var(--crystal);font-variant-numeric:tabular-nums}
+.rank.first{border:2px solid var(--gold)} .rank.first .pos{color:var(--gold)}
+.review{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.review li{background:var(--panel-2);border-radius:10px;padding:10px 14px}
+.review b{color:var(--ok)}
+.review small{color:var(--muted);display:block}
+@media (max-width:480px){.opt{font-size:1.1rem;min-height:60px}.qcard{padding:18px 16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+
+<!-- SETUP -->
+<section id="setup" class="app">
+  <header>
+    <h1>Present Simple <span>Galaxy</span></h1>
+    <p class="lead">Respon bé, obre una caixa misteriosa i acumula cristalls. Alguna caixa dobla, alguna roba… i alguna fa perdre!</p>
+  </header>
+
+  <div class="panel">
+    <span class="label">Com jugareu?</span>
+    <div class="mode">
+      <button type="button" id="m-teams" aria-pressed="true"><b>Equips al projector</b><small>2–4 equips per torns. Cada equip respon la seva pregunta.</small></button>
+      <button type="button" id="m-solo" aria-pressed="false"><b>Pràctica individual</b><small>Un jugador. Al final veu els errors amb l'explicació.</small></button>
+    </div>
+    <div id="teams-cfg" style="margin-top:16px">
+      <span class="label">Nombre d'equips</span>
+      <div class="seg" id="team-count"></div>
+      <div class="names" id="team-names"></div>
+    </div>
+    <div id="solo-cfg" hidden style="margin-top:16px">
+      <label class="label" for="solo-name">Nom del jugador</label>
+      <input class="solo-name" id="solo-name" value="Jugador" maxlength="20">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <span class="label">Què practiquem?</span>
+      <div class="checks" id="cats"></div>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <span class="label" id="len-label">Preguntes per equip</span>
+        <div class="seg" id="len"></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="opt-timer" checked><span>Temporitzador de 20 segons<small>Si s'acaba el temps, compta com a error.</small></span></label>
+      <label class="switch"><input type="checkbox" id="opt-support"><span>Mode suport<small>3 opcions en lloc de 4, pista visible i el doble de temps.</small></span></label>
+    </div>
+  </div>
+
+  <div class="row"><button class="btn primary" id="start" type="button">Comença!</button><span id="start-msg" class="progress"></span></div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="app" hidden>
+  <div class="top">
+    <div class="scores" id="scores"></div>
+    <div class="row"><span class="progress" id="progress"></span><button class="btn" id="quit" type="button">Sortir</button></div>
+  </div>
+  <div class="turnline" id="turnline"></div>
+  <div class="qcard">
+    <span class="tag" id="qtag"></span>
+    <div class="hint" id="qhint" hidden></div>
+    <div class="prompt" id="qtext"></div>
+    <div class="timer" id="timerwrap"><i id="timerbar"></i></div>
+  </div>
+  <div class="opts" id="opts"></div>
+  <div id="fb" class="feedback" hidden>
+    <h3 id="fb-title"></h3>
+    <div id="fb-exp"></div>
+    <div id="fb-boxes" hidden>
+      <span class="label">Tria una caixa</span>
+      <div class="boxes" id="boxes"></div>
+    </div>
+    <div class="reward" id="fb-reward"></div>
+    <div class="row"><button class="btn primary" id="next" type="button" hidden>Següent →</button></div>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end" class="app" hidden>
+  <h1 id="end-title"></h1>
+  <div class="panel podium" id="podium"></div>
+  <div class="panel" id="review-wrap" hidden>
+    <span class="label">Per repassar</span>
+    <ul class="review" id="review"></ul>
+  </div>
+  <div class="row">
+    <button class="btn primary" id="again" type="button">Tornar a jugar</button>
+    <button class="btn" id="settings" type="button">Canviar la configuració</button>
+  </div>
+</section>
+</div>
+
+<script>
+const CATS={
+  afirm:{n:'Frases afirmatives',h:'He / she / it → verb + -s. Acabat en -sh, -ch, -s, -x, -o → -es. Consonant + y → -ies.'},
+  neg:{n:'Frases negatives',h:"I / you / we / they → don't. He / she / it → doesn't. Després: verb sense -s."},
+  preg:{n:'Preguntes',h:'Do / Does + subjecte + verb sense -s? (Does per a he / she / it)'},
+  curt:{n:'Respostes curtes',h:"Yes, I do. / No, I don't. — Yes, she does. / No, she doesn't."},
+  freq:{n:'Adverbis de freqüència',h:"always, usually, often, sometimes, never: davant del verb principal, però darrere de 'be' (is, are, am)."}
+};
+// a[0] is always the correct answer
+const BANK=[
+{c:'afirm',q:'My sister ___ to school by bus.',a:['goes','go','gos','going'],e:'My sister = she. Go acaba en -o, per això fa goes.'},
+{c:'afirm',q:'Tom ___ football on Saturdays.',a:['plays','play','plaies','playes'],e:'Vocal + y només afegeix -s: plays.'},
+{c:'afirm',q:'The baby ___ a lot at night.',a:['cries','crys','cry','cryes'],e:'Consonant + y canvia a -ies: cry → cries.'},
+{c:'afirm',q:'My dad ___ the dishes after dinner.',a:['washes','washs','wash','washies'],e:'Acaba en -sh, per això fa -es: washes.'},
+{c:'afirm',q:'We ___ English on Mondays.',a:['study','studies','studys','studyes'],e:'Amb we el verb no canvia: study.'},
+{c:'afirm',q:'The shop ___ at nine o’clock.',a:['opens','open','opennes','opening'],e:'The shop = it. Verb + -s: opens.'},
+{c:'afirm',q:'Lucy ___ TV every evening.',a:['watches','watchs','watch','watchies'],e:'Acaba en -ch, per això fa -es: watches.'},
+{c:'afirm',q:'I ___ breakfast at half past seven.',a:['have','has','haves','having'],e:'Amb I el verb no canvia: have. Has és per a he / she / it.'},
+{c:'afirm',q:'He ___ his homework in the afternoon.',a:['does','dos','do','doies'],e:'Do acaba en -o: he does.'},
+{c:'afirm',q:'They ___ in Barcelona.',a:['live','lives','livies','living'],e:'Amb they el verb no canvia: live.'},
+{c:'afirm',q:'My mum ___ a red car.',a:['has','haves','have','hass'],e:'Have és irregular: he / she / it has.'},
+{c:'afirm',q:'Anna ___ her teeth twice a day.',a:['brushes','brushs','brush','brushies'],e:'Acaba en -sh, per això fa -es: brushes.'},
+{c:'afirm',q:'Mr López ___ Maths at my school.',a:['teaches','teachs','teach','teachies'],e:'Acaba en -ch, per això fa -es: teaches.'},
+{c:'afirm',q:'My cat ___ fish.',a:['loves','love','lovies','loving'],e:'My cat = it. Verb + -s: loves.'},
+{c:'afirm',q:'The film ___ at six.',a:['finishes','finishs','finish','finishies'],e:'Acaba en -sh, per això fa -es: finishes.'},
+{c:'neg',q:'She ___ like spiders.',a:["doesn't","don't","isn't","not"],e:"Amb she fem servir doesn't + verb."},
+{c:'neg',q:'We ___ have classes on Sunday.',a:["don't","doesn't","aren't","not"],e:"Amb we fem servir don't."},
+{c:'neg',q:"My brother doesn't ___ coffee.",a:['drink','drinks','drinking','drinkes'],e:"Després de doesn't el verb va sense -s: drink."},
+{c:'neg',q:'I ___ play video games in the morning.',a:["don't","doesn't","am not","not"],e:"Amb I fem servir don't."},
+{c:'neg',q:'The dog ___ sleep in my bedroom.',a:["doesn't","don't","isn't","not"],e:"The dog = it, per això doesn't."},
+{c:'neg',q:'Quina frase és correcta?',a:["He doesn't speak French.","He don't speak French.","He doesn't speaks French.","He not speak French."],e:"He + doesn't + verb sense -s."},
+{c:'neg',q:'My friends ___ live near here.',a:["don't","doesn't","aren't","no"],e:"My friends = they, per això don't."},
+{c:'neg',q:'It ___ rain much here in summer.',a:["doesn't","don't","isn't","not"],e:"Amb it fem servir doesn't."},
+{c:'preg',q:'___ you like pizza?',a:['Do','Does','Are','Is'],e:'Amb you la pregunta comença amb Do.'},
+{c:'preg',q:'___ your sister play tennis?',a:['Does','Do','Is','Are'],e:'Your sister = she, per això Does.'},
+{c:'preg',q:'Where ___ they live?',a:['do','does','are','is'],e:'Paraula interrogativa + do + they + verb.'},
+{c:'preg',q:'What time ___ the film start?',a:['does','do','is','are'],e:'The film = it, per això does.'},
+{c:'preg',q:'Does Paul ___ in a band?',a:['play','plays','playing','played'],e:'Després de Does el verb va sense -s: play.'},
+{c:'preg',q:'Quina pregunta és correcta?',a:['Do they go to school by bike?','Does they go to school by bike?','Do they goes to school by bike?','They go to school by bike?'],e:'Do + they + verb sense -s.'},
+{c:'preg',q:'How often ___ you visit your grandparents?',a:['do','does','are','is'],e:'Amb you fem servir do.'},
+{c:'preg',q:'What ___ your dad do?',a:['does','do','is','are'],e:'Your dad = he, per això does. El segon do és el verb "fer".'},
+{c:'curt',q:'Do you have a pet? — Yes, I ___.',a:['do','does','have','am'],e:'Resposta curta amb el mateix auxiliar: Yes, I do.'},
+{c:'curt',q:'Does she like music? — No, she ___.',a:["doesn't","don't","isn't","not"],e:"No, she doesn't."},
+{c:'curt',q:'Do your parents work here? — Yes, they ___.',a:['do','does','are','work'],e:'Yes, they do.'},
+{c:'curt',q:'Does it snow in your town? — No, it ___.',a:["doesn't","don't","isn't","not"],e:"No, it doesn't."},
+{c:'curt',q:'Does Marc speak English? — Yes, he ___.',a:['does','do','speaks','is'],e:'Yes, he does.'},
+{c:'curt',q:"Do you and Sara live here? — No, we ___.",a:["don't","doesn't","aren't","not"],e:"You and Sara = we. No, we don't."},
+{c:'freq',q:'Quina frase és correcta?',a:['I always get up at seven.','I get always up at seven.','Always I get up at seven.','I get up always at seven.'],e:"L'adverbi va davant del verb principal: always get up."},
+{c:'freq',q:'Quina frase és correcta?',a:['She is never late for school.','She never is late for school.','Never she is late for school.','She is late never for school.'],e:"Amb el verb be, l'adverbi va darrere: is never."},
+{c:'freq',q:'Quina frase és correcta?',a:['He usually plays football after school.','He plays usually football after school.','Usually he play football after school.','He usually play football after school.'],e:'usually + plays (he → -s).'},
+{c:'freq',q:'Quina frase és correcta?',a:['They are always happy on Fridays.','Always they are happy on Fridays.','They are happy always on Fridays.','They always is happy on Fridays.'],e:"Amb be: are always."},
+{c:'freq',q:'Quina frase és correcta?',a:['My grandparents never go online.','My grandparents go never online.','My grandparents never goes online.','Never my grandparents go online.'],e:'never + go (they → sense -s).'}
+];
+const TEAM_COLORS=['var(--t1)','var(--t2)','var(--t3)','var(--t4)'];
+const TEAM_NAMES=['Mart','Neptú','Júpiter','Saturn'];
+const $=id=>document.getElementById(id);
+const S={mode:'teams',teamCount:2,names:[...TEAM_NAMES],len:{teams:5,solo:10},cats:new Set(Object.keys(CATS))};
+let G=null, timerInt=null;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function crystal(){return '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2 36 16 20 46 4 16Z" fill="currentColor" opacity=".9"/><path d="M4 16h32M20 2 14 16l6 30 6-30Z" fill="none" stroke="#171e47" stroke-width="2"/></svg>'}
+
+/* ---------- setup ---------- */
+function renderSetup(){
+  $('m-teams').setAttribute('aria-pressed',S.mode==='teams');
+  $('m-solo').setAttribute('aria-pressed',S.mode==='solo');
+  $('teams-cfg').hidden=S.mode!=='teams'; $('solo-cfg').hidden=S.mode!=='solo';
+  $('team-count').innerHTML=[2,3,4].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===S.teamCount}">${n} equips</button>`).join('');
+  $('team-names').innerHTML=Array.from({length:S.teamCount},(_,i)=>`<label><span class="dot" style="background:${TEAM_COLORS[i]}"></span><input id="tn${i}" value="${esc(S.names[i])}" maxlength="18" aria-label="Nom de l'equip ${i+1}"></label>`).join('');
+  $('team-names').querySelectorAll('input').forEach((inp,i)=>inp.addEventListener('input',()=>S.names[i]=inp.value));
+  const opts=S.mode==='teams'?[3,5,8]:[10,15,20];
+  $('len-label').textContent=S.mode==='teams'?'Preguntes per equip':'Nombre de preguntes';
+  $('len').innerHTML=opts.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===S.len[S.mode]}">${n}</button>`).join('');
+  $('cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<label><input type="checkbox" id="cat-${k}" data-k="${k}" ${S.cats.has(k)?'checked':''}> ${v.n} <small style="color:var(--muted)">(${BANK.filter(b=>b.c===k).length})</small></label>`).join('');
+}
+$('m-teams').onclick=()=>{S.mode='teams';renderSetup()};
+$('m-solo').onclick=()=>{S.mode='solo';renderSetup()};
+$('team-count').onclick=e=>{const b=e.target.closest('button');if(b){S.teamCount=+b.dataset.n;renderSetup()}};
+$('len').onclick=e=>{const b=e.target.closest('button');if(b){S.len[S.mode]=+b.dataset.n;renderSetup()}};
+$('cats').onchange=e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?S.cats.add(k):S.cats.delete(k)};
+$('start').onclick=startGame;
+
+/* ---------- game ---------- */
+function startGame(){
+  if(!S.cats.size){$('start-msg').textContent='Tria almenys un tema.';return}
+  $('start-msg').textContent='';
+  const teams=S.mode==='teams'
+    ? Array.from({length:S.teamCount},(_,i)=>({name:(S.names[i]||'').trim()||TEAM_NAMES[i],color:TEAM_COLORS[i],score:0}))
+    : [{name:($('solo-name').value||'').trim()||'Jugador',color:'var(--t2)',score:0}];
+  const pool=BANK.filter(b=>S.cats.has(b.c));
+  G={teams,pool,deck:shuffle(pool),turn:0,n:0,total:S.len[S.mode]*teams.length,
+     timer:$('opt-timer').checked,support:$('opt-support').checked,streak:0,correct:0,mistakes:[],locked:false};
+  show('play'); nextQuestion();
+}
+function show(id){['setup','play','end'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function draw(){if(!G.deck.length)G.deck=shuffle(G.pool);return G.deck.pop()}
+
+function renderScores(){
+  $('scores').innerHTML=G.teams.map((t,i)=>`<div class="chip ${G.teams.length>1&&i===G.turn?'turn':''}" style="--tc:${t.color}"><span class="dot" style="background:${t.color}"></span>${esc(t.name)} <span class="pts">${t.score}</span></div>`).join('')
+    + (S.mode==='solo'?`<div class="chip">Ratxa <span class="pts" style="color:var(--gold)">${G.streak}</span></div>`:'');
+}
+function nextQuestion(){
+  if(G.n>=G.total){return endGame()}
+  G.locked=false;
+  const q=draw(); G.q=q;
+  let opts=[q.a[0],...shuffle(q.a.slice(1)).slice(0,G.support?2:3)];
+  G.opts=shuffle(opts);
+  renderScores();
+  $('progress').textContent=`Pregunta ${G.n+1} / ${G.total}`;
+  const t=G.teams[G.turn];
+  $('turnline').innerHTML=G.teams.length>1?`Torn de l'equip <span style="color:${t.color}">${esc(t.name)}</span>`:'';
+  $('turnline').hidden=G.teams.length===1;
+  $('qtag').textContent=CATS[q.c].n;
+  $('qhint').hidden=!G.support; $('qhint').textContent='Pista: '+CATS[q.c].h;
+  $('qtext').innerHTML=esc(q.q).replace('___','<span class="blank">?</span>');
+  $('opts').innerHTML=G.opts.map((o,i)=>`<button class="opt" type="button" data-i="${i}"><span class="k">${i+1}</span><span>${esc(o)}</span></button>`).join('');
+  $('fb').hidden=true; $('next').hidden=true; $('fb-boxes').hidden=true; $('fb-reward').textContent='';
+  startTimer();
+}
+function startTimer(){
+  clearInterval(timerInt);
+  $('timerwrap').hidden=!G.timer;
+  if(!G.timer)return;
+  const total=(G.support?40:20)*1000, t0=Date.now(), bar=$('timerbar');
+  bar.style.transform='scaleX(1)';bar.style.background='var(--crystal)';
+  timerInt=setInterval(()=>{
+    const left=Math.max(0,1-(Date.now()-t0)/total);
+    bar.style.transform=`scaleX(${left})`;
+    if(left<.25)bar.style.background='var(--bad)';
+    if(left<=0){clearInterval(timerInt);answer(-1)}
+  },100);
+}
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i)};
+
+function answer(i){
+  if(G.locked)return; G.locked=true; clearInterval(timerInt);
+  const ok=i>=0&&G.opts[i]===G.q.a[0];
+  [...$('opts').children].forEach((b,j)=>{b.disabled=true;
+    if(G.opts[j]===G.q.a[0])b.classList.add('right');else if(j===i)b.classList.add('wrong');else b.classList.add('dim')});
+  const fb=$('fb'); fb.hidden=false; fb.className='feedback '+(ok?'ok':'no');
+  $('qtext').innerHTML=esc(G.q.q).replace('___',`<span class="blank">${esc(G.q.a[0])}</span>`);
+  if(ok){
+    G.correct++;G.streak++;
+    $('fb-title').textContent=['Molt bé!','Correcte!','Perfecte!','Genial!'][Math.floor(Math.random()*4)];
+    $('fb-exp').textContent=G.q.e;
+    showBoxes();
+  }else{
+    G.streak=0; G.mistakes.push(G.q);
+    $('fb-title').textContent=i<0?"S'ha acabat el temps":'No és correcte';
+    $('fb-exp').innerHTML=`La resposta és <b>${esc(G.q.a[0])}</b>. ${esc(G.q.e)}`;
+    $('next').hidden=false; $('next').focus();
+  }
+  renderScores();
+}
+
+function rollReward(){
+  const solo=G.teams.length===1, r=Math.random()*100;
+  if(r<40)return{t:'add',v:10};
+  if(r<62)return{t:'add',v:20};
+  if(r<72)return{t:'add',v:30};
+  if(r<80)return{t:'x2'};
+  if(r<92)return solo?{t:'add',v:15}:{t:'steal',v:15};
+  return{t:'lose',v:10};
+}
+function rewardLabel(w){return w.t==='add'?`+${w.v}`:w.t==='x2'?'×2':w.t==='steal'?`Roba ${w.v}`:`−${w.v}`}
+function showBoxes(){
+  $('fb-boxes').hidden=false;
+  const rewards=[rollReward(),rollReward(),rollReward()];
+  $('boxes').innerHTML=rewards.map((_,i)=>`<button class="box" type="button" data-i="${i}" aria-label="Caixa ${i+1}">${crystal()}</button>`).join('');
+  $('boxes').onclick=e=>{
+    const b=e.target.closest('.box');if(!b||b.disabled)return;
+    const pick=+b.dataset.i;
+    [...$('boxes').children].forEach((x,j)=>{x.disabled=true;x.classList.add('open');x.innerHTML=rewardLabel(rewards[j]);
+      if(j!==pick)x.classList.add('other');else x.classList.add(rewards[j].t==='lose'?'badr':'good')});
+    applyReward(rewards[pick]);
+    $('next').hidden=false;$('next').focus();
+  };
+}
+function applyReward(w){
+  const me=G.teams[G.turn]; let msg='';
+  if(w.t==='add'){me.score+=w.v;msg=`+${w.v} cristalls per a ${me.name}.`}
+  else if(w.t==='x2'){const g=Math.max(me.score,10);me.score+=g;msg=`Doble! ${me.name} guanya ${g} cristalls.`}
+  else if(w.t==='lose'){const l=Math.min(w.v,me.score);me.score-=l;msg=`Ai! ${me.name} perd ${l} cristalls.`}
+  else{
+    const others=G.teams.filter(t=>t!==me).sort((a,b)=>b.score-a.score);const v=others[0];
+    const s=Math.min(w.v,v.score);v.score-=s;me.score+=s;
+    msg=s?`${me.name} roba ${s} cristalls a ${v.name}!`:`${me.name} intenta robar, però ${v.name} no té cristalls.`;
+  }
+  $('fb-reward').textContent=msg; renderScores();
+}
+$('next').onclick=()=>{G.n++;G.turn=(G.turn+1)%G.teams.length;nextQuestion()};
+$('quit').onclick=()=>{clearInterval(timerInt);show('setup');renderSetup()};
+
+document.addEventListener('keydown',e=>{
+  if($('play').hidden||e.target.tagName==='INPUT')return;
+  const k=+e.key;
+  if(!G.locked&&k>=1&&k<=G.opts.length){answer(k-1);return}
+  if(G.locked&&!$('fb-boxes').hidden&&!$('boxes').querySelector(':disabled')&&k>=1&&k<=3){$('boxes').children[k-1].click();return}
+  if(e.key==='Enter'&&!$('next').hidden){e.preventDefault();$('next').click()}
+});
+
+function endGame(){
+  clearInterval(timerInt);
+  const ranked=G.teams.slice().sort((a,b)=>b.score-a.score);
+  if(G.teams.length>1){
+    const tie=ranked[0].score===ranked[1].score;
+    $('end-title').innerHTML=tie?'Empat!':`Guanya l'equip <span style="color:${ranked[0].color}">${esc(ranked[0].name)}</span>`;
+    $('podium').innerHTML=ranked.map((t,i)=>`<div class="rank ${i===0?'first':''}"><span class="pos">${i+1}</span><span class="dot" style="background:${t.color}"></span><span class="nm">${esc(t.name)}</span><span class="pts">${t.score}</span></div>`).join('');
+  }else{
+    const t=G.teams[0];
+    $('end-title').textContent=`Bona feina, ${t.name}!`;
+    $('podium').innerHTML=`<div class="rank first"><span class="nm">Cristalls</span><span class="pts">${t.score}</span></div><div class="rank"><span class="nm">Respostes correctes</span><span class="pts">${G.correct} / ${G.total}</span></div>`;
+  }
+  const seen=new Set(), list=G.mistakes.filter(m=>!seen.has(m)&&seen.add(m));
+  $('review-wrap').hidden=!list.length;
+  $('review').innerHTML=list.map(m=>`<li>${esc(m.q).replace('___',`<b>${esc(m.a[0])}</b>`)}${m.q.includes('___')?'':` → <b>${esc(m.a[0])}</b>`}<small>${esc(m.e)}</small></li>`).join('');
+  show('end');
+}
+$('again').onclick=startGame;
+$('settings').onclick=()=>{show('setup');renderSetup()};
+
+renderSetup();
+</script>
+
+</body></html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing: My Daily Routine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&amp;display=swap">
+<style>*,*::before,*::after{margin:0;box-sizing:border-box}</style>
+<style>:root {
+  --navy: #1D2A47;
+  --navy-deep: #141B2E;
+  --cream: #FFF8EE;
+  --paper: #FFFDF9;
+  --soft: #4A5568;
+  --orange: #E0670E;
+  --orange-txt: #B34E0A;
+  --peach: #F5A04A;
+  --verb: #2F5E9E;
+  --adv: #B34E0A;
+  --time: #2E7D4F;
+  --con: #6B4FA0;
+}
+
+body { font-family: 'Nunito', Verdana, sans-serif; color: var(--navy); }
+
+section {
+  background: var(--cream);
+  color: var(--navy);
+  padding: 112px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.dark { background: var(--navy); color: var(--cream); }
+
+.head { display: flex; flex-direction: column; gap: 10px; }
+.headrow { display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.eyebrow { font-size: 28px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: var(--orange-txt); }
+.dark .eyebrow { color: var(--peach); }
+h1 { font-family: 'Fredoka', Verdana, sans-serif; font-size: 120px; font-weight: 600; line-height: 1.04; }
+h2 { font-family: 'Fredoka', Verdana, sans-serif; font-size: 72px; font-weight: 600; line-height: 1.1; }
+h3 { font-family: 'Fredoka', Verdana, sans-serif; font-size: 44px; font-weight: 600; line-height: 1.15; }
+.lead { font-size: 40px; color: var(--soft); }
+.dark .lead { color: #C9D6EA; }
+.task { font-family: 'Fredoka', Verdana, sans-serif; font-size: 44px; font-weight: 600; color: var(--paper); background: var(--orange-txt); border-radius: 999px; padding: 10px 36px; white-space: nowrap; }
+
+.card { background: var(--paper); border: 4px solid var(--navy); border-radius: 28px; padding: 32px 36px; display: flex; flex-direction: column; gap: 14px; }
+.card .body { font-size: 32px; line-height: 1.35; }
+.card .small { font-size: 28px; line-height: 1.35; color: var(--soft); }
+.num { font-family: 'Fredoka', Verdana, sans-serif; font-size: 56px; font-weight: 600; color: var(--orange-txt); line-height: 1; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.grow { flex: 1; }
+
+/* colour code: the same as in the worksheet */
+.v { color: var(--verb); font-weight: 800; }
+.a { color: var(--adv); font-weight: 800; }
+.t { color: var(--time); font-weight: 800; }
+.c { color: var(--con); font-weight: 800; }
+
+/* Ben's text */
+.para { display: flex; flex-direction: row; gap: 28px; align-items: flex-start; }
+.pnum { font-family: 'Fredoka', Verdana, sans-serif; font-size: 32px; font-weight: 600; color: var(--paper); background: var(--navy); border-radius: 999px; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; flex: none; }
+.ptext { font-size: 31px; line-height: 1.45; }
+
+.key { display: flex; flex-direction: row; gap: 36px; }
+.key p { font-size: 28px; font-weight: 800; }
+
+.pill { font-size: 30px; font-weight: 700; border: 3px solid var(--navy); border-radius: 999px; padding: 6px 22px; background: var(--paper); }
+.pills { display: flex; flex-direction: row; flex-wrap: wrap; gap: 14px; }
+
+.tip { font-size: 32px; background: var(--paper); border: 3px dashed var(--orange-txt); border-radius: 24px; padding: 22px 32px; }
+
+.answer { font-family: 'Fredoka', Verdana, sans-serif; font-size: 48px; font-weight: 600; color: var(--orange-txt); }
+
+/* speaker-paced reveal */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 300ms ease; }
+
+/* gentle arrival */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.in { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+</style>
+<style>
+html,body{margin:0;height:100%;background:#0E2A23;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute!important;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none!important;overflow:hidden}
+#stage>section.on{display:flex!important}
+#stage aside{display:none}
+x-icon{display:inline-flex;width:1em;height:1em;color:inherit;flex:none}
+x-icon svg{width:100%;height:100%}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,42,35,.82);color:#E9F7F1;
+ font:600 14px 'Atkinson Hyperlegible',Arial,sans-serif;border-radius:999px;padding:6px 10px;opacity:0;transition:opacity .25s;z-index:10}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{background:#E9F7F1;color:#0E2A23;border:0;border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #FFC93C}
+#notes{position:fixed;right:16px;top:16px;width:min(440px,40vw);max-height:70vh;overflow:auto;background:#FBFDFC;color:#0E2A23;border:3px solid #0E2A23;
+ border-radius:14px;padding:16px 18px;font:16px/1.45 'Atkinson Hyperlegible',Arial,sans-serif;display:none;z-index:11;box-shadow:0 6px 0 #0E2A23}
+#notes.on{display:block}
+#notes b{display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Writing: My Daily Routine">
+<section id="cover" class="dark" data-transition="fade" style="justify-content:center;gap:48px">
+<div class="head">
+<p class="eyebrow">English · 1 ESO · Writing</p>
+<h1>My daily routine</h1>
+<p class="lead">Read a model, plan your day and write your own text.</p>
+</div>
+<div class="pills">
+<p class="pill" style="color:var(--verb)">present simple</p>
+<p class="pill" style="color:var(--adv)">always · usually · never</p>
+<p class="pill" style="color:var(--time)">at 7 o’clock · in the evening</p>
+<p class="pill" style="color:var(--con)">First, · Then · Finally,</p>
+</div>
+<aside>Writing session: My daily routine. Students analyse a model text (Ben’s routine), plan their own day and write an 80–100 word text in four paragraphs, then do a peer review and a self-assessment. The four colours on this slide are the colour code used in the worksheet: blue = present simple verbs, orange = adverbs of frequency, green = time expressions, purple = connectors.</aside>
+</section>
+
+<section id="plan">
+<div class="head">
+<p class="eyebrow">Today</p>
+<h2>Our plan</h2>
+</div>
+<div class="grid4 grow">
+<div class="card in" style="--i:0"><p class="num">1</p><h3>Read</h3><p class="small">Ben’s model text</p></div>
+<div class="card in" style="--i:1"><p class="num">2</p><h3>Organise</h3><p class="small">One paragraph for each part of the day</p></div>
+<div class="card in" style="--i:2"><p class="num">3</p><h3>Find</h3><p class="small">Verbs, adverbs, time words, connectors</p></div>
+<div class="card in" style="--i:3"><p class="num">4</p><h3>Plan</h3><p class="small">Notes about your day</p></div>
+<div class="card in" style="--i:4"><p class="num">5</p><h3>Write</h3><p class="small">80–100 words, 4 paragraphs</p></div>
+<div class="card in" style="--i:5"><p class="num">6</p><h3>Review</h3><p class="small">Read your partner’s text</p></div>
+<div class="card in" style="--i:6"><p class="num">7</p><h3>Reflect</h3><p class="small">How did I do?</p></div>
+</div>
+<aside>The seven steps match the seven exercises in the worksheet “Writing · My daily routine”: exercises 1–3 on page 1, the plan on page 2, the text on page 3, and peer review and self-assessment on page 4.</aside>
+</section>
+
+<section id="model" style="gap:32px">
+<div class="headrow">
+<div class="head">
+<p class="eyebrow">Exercise 1 · The model</p>
+<h2>My daily routine <span style="font-size:40px;color:var(--soft)">by Ben, 12</span></h2>
+</div>
+</div>
+<div class="card" style="gap:22px;padding:36px 44px">
+<div class="para"><p class="pnum">1</p><p class="ptext">On weekdays, I always wake up at seven o’clock. First, I have a shower and I get dressed. Then I have breakfast with my sister. I usually have cereal and milk. At eight o’clock, I go to school by bus.</p></div>
+<div class="para"><p class="pnum">2</p><p class="ptext">In the afternoon, I have lunch at school at half past one. After school, I often play football with my friends. Then I go home and I do my homework.</p></div>
+<div class="para"><p class="pnum">3</p><p class="ptext">In the evening, I sometimes help my dad in the kitchen. We have dinner at nine o’clock. After that, I watch TV or I read a comic.</p></div>
+<div class="para"><p class="pnum">4</p><p class="ptext">At night, I brush my teeth. Finally, I go to bed at half past ten. I never go to bed late on weekdays!</p></div>
+</div>
+<aside>Read Ben’s text aloud, or ask two volunteers to read it. Students follow on page 1 of the worksheet (exercise 1: read it with your partner). Quick comprehension: What time does Ben wake up? How does he go to school? What does he do after school?</aside>
+</section>
+
+<section id="parts">
+<div class="head">
+<p class="eyebrow">Exercise 2 · Organisation</p>
+<h2>What part of the day is each paragraph about?</h2>
+</div>
+<div class="grid4 grow">
+<div class="card" style="align-items:center;justify-content:center;gap:20px"><p class="pnum">1</p><p style="font-size:72px">🌅</p><p class="answer fragment">Morning</p></div>
+<div class="card" style="align-items:center;justify-content:center;gap:20px"><p class="pnum">2</p><p style="font-size:72px">☀️</p><p class="answer fragment">Afternoon</p></div>
+<div class="card" style="align-items:center;justify-content:center;gap:20px"><p class="pnum">3</p><p style="font-size:72px">🌆</p><p class="answer fragment">Evening</p></div>
+<div class="card" style="align-items:center;justify-content:center;gap:20px"><p class="pnum">4</p><p style="font-size:72px">🌙</p><p class="answer fragment">Night</p></div>
+</div>
+<p class="tip">💡 Look at the first words of each paragraph: <span class="t">In the afternoon,</span> <span class="t">In the evening,</span> <span class="t">At night,</span></p>
+<aside>Students answer first, then click to reveal each answer one by one. Point out that each paragraph starts with a time expression that tells the reader which part of the day it is about. Their own text will follow the same four-paragraph structure.</aside>
+</section>
+
+<section id="tools">
+<div class="head">
+<p class="eyebrow">Exercise 3 · The language</p>
+<h2>Four tools for a good text</h2>
+</div>
+<div class="grid2 grow">
+<div class="card in" style="--i:0;border-color:var(--verb)"><h3 class="v">Present simple</h3><p class="body">Things you do every day.</p><p class="body">I <span class="v">wake up</span> · he <span class="v">wakes up</span></p></div>
+<div class="card in" style="--i:1;border-color:var(--adv)"><h3 class="a">Adverbs of frequency</h3><p class="body">How often?</p><p class="body"><span class="a">always · usually · often · sometimes · never</span></p></div>
+<div class="card in" style="--i:2;border-color:var(--time)"><h3 class="t">Time expressions</h3><p class="body">When? What time?</p><p class="body"><span class="t">at seven o’clock · in the evening · on weekdays</span></p></div>
+<div class="card in" style="--i:3;border-color:var(--con)"><h3 class="c">Connectors</h3><p class="body">Put ideas in order and join them.</p><p class="body"><span class="c">First, · Then · After that, · Finally, · and · or</span></p></div>
+</div>
+<aside>Exercise 3: students find three examples of each tool in Ben’s text and write them in the table. The four colours are the colour code of the worksheet and of all the writing materials: blue = verbs in the present simple, orange = adverbs of frequency, green = time expressions, purple = connectors. Give students about five minutes before showing the next slide.</aside>
+</section>
+
+<section id="coded" style="gap:28px">
+<div class="headrow">
+<div class="head">
+<p class="eyebrow">Exercise 3 · Check your answers</p>
+<h2>Ben’s text in colour</h2>
+</div>
+</div>
+<div class="key">
+<p class="v">present simple</p><p class="a">adverbs</p><p class="t">time expressions</p><p class="c">connectors</p>
+</div>
+<div class="card" style="gap:18px;padding:30px 40px">
+<div class="para"><p class="pnum">1</p><p class="ptext"><span class="t">On weekdays,</span> I <span class="a">always</span> <span class="v">wake up</span> <span class="t">at seven o’clock</span>. <span class="c">First,</span> I <span class="v">have</span> a shower <span class="c">and</span> I <span class="v">get</span> dressed. <span class="c">Then</span> I <span class="v">have</span> breakfast with my sister. I <span class="a">usually</span> <span class="v">have</span> cereal and milk. <span class="t">At eight o’clock,</span> I <span class="v">go</span> to school by bus.</p></div>
+<div class="para"><p class="pnum">2</p><p class="ptext"><span class="t">In the afternoon,</span> I <span class="v">have</span> lunch at school <span class="t">at half past one</span>. <span class="t">After school,</span> I <span class="a">often</span> <span class="v">play</span> football with my friends. <span class="c">Then</span> I <span class="v">go</span> home <span class="c">and</span> I <span class="v">do</span> my homework.</p></div>
+<div class="para"><p class="pnum">3</p><p class="ptext"><span class="t">In the evening,</span> I <span class="a">sometimes</span> <span class="v">help</span> my dad in the kitchen. We <span class="v">have</span> dinner <span class="t">at nine o’clock</span>. <span class="c">After that,</span> I <span class="v">watch</span> TV <span class="c">or</span> I <span class="v">read</span> a comic.</p></div>
+<div class="para"><p class="pnum">4</p><p class="ptext"><span class="t">At night,</span> I <span class="v">brush</span> my teeth. <span class="c">Finally,</span> I <span class="v">go</span> to bed <span class="t">at half past ten</span>. I <span class="a">never</span> <span class="v">go</span> to bed late <span class="t">on weekdays</span>!</p></div>
+</div>
+<aside>Correction of exercise 3. Students check their table and add any examples they missed. Note: “after school” is a time expression here (it is in the time expressions box on page 2), while “After that,” is a connector.</aside>
+</section>
+
+<section id="adverbs">
+<div class="head">
+<p class="eyebrow">Grammar spot</p>
+<h2>Where do adverbs go?</h2>
+</div>
+<div class="grid2 grow">
+<div class="card in" style="--i:0;justify-content:center;gap:24px">
+<h3>Before the main verb</h3>
+<p class="body" style="font-size:40px">I <span class="a">always</span> <span class="v">wake up</span> at seven.</p>
+<p class="body" style="font-size:40px">He <span class="a">often</span> <span class="v">plays</span> football.</p>
+</div>
+<div class="card in" style="--i:1;justify-content:center;gap:24px">
+<h3>After <span class="v">be</span></h3>
+<p class="body" style="font-size:40px">I <span class="v">am</span> <span class="a">never</span> late.</p>
+<p class="body" style="font-size:40px">She <span class="v">is</span> <span class="a">usually</span> tired at night.</p>
+</div>
+</div>
+<p class="tip">✗ I wake up always at seven. &nbsp;→&nbsp; ✓ I <span class="a">always</span> wake up at seven.</p>
+<aside>The peer review checklist asks: “The adverbs go in the right place”. Elicit more examples from students’ own routines and correct word order on the board. Common mistake for Catalan and Spanish speakers: putting the adverb after the verb.</aside>
+</section>
+
+<section id="planit" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Exercise 4 · Plan</p>
+<h2>Write notes for each part of your day</h2>
+</div>
+<div style="display:grid;grid-template-columns:300px 1fr 1fr 1fr;gap:12px">
+<p style="font-size:26px;font-weight:800;color:var(--soft);padding:8px 16px"></p>
+<p style="font-size:28px;font-weight:800;padding:8px 16px">What do I do?</p>
+<p style="font-size:28px;font-weight:800;padding:8px 16px">What time? / When?</p>
+<p style="font-size:28px;font-weight:800;padding:8px 16px">How often?</p>
+<p style="font-size:32px;font-weight:800;background:var(--paper);border:3px solid var(--navy);border-radius:18px;padding:16px 20px">🌅 Morning</p>
+<p style="font-size:30px;background:var(--paper);border:3px solid var(--navy);border-radius:18px;padding:16px 20px"><span class="v">wake up</span>, <span class="v">have</span> a shower</p>
+<p style="font-size:30px;background:var(--paper);border:3px solid var(--navy);border-radius:18px;padding:16px 20px"><span class="t">at 7 o’clock</span></p>
+<p style="font-size:30px;background:var(--paper);border:3px solid var(--navy);border-radius:18px;padding:16px 20px"><span class="a">always</span></p>
+<p style="font-size:32px;font-weight:800;background:var(--paper);border:3px solid var(--navy);border-radius:18px;padding:16px 20px">☀️ Afternoon</p>
+<p style="font-size:30px;color:var(--soft);background:var(--paper);border:3px dashed #9AA6BC;border-radius:18px;padding:16px 20px">…</p>
+<p style="font-size:30px;color:var(--soft);background:var(--paper);border:3px dashed #9AA6BC;border-radius:18px;padding:16px 20px">…</p>
+<p style="font-size:30px;color:var(--soft);background:var(--paper);border:3px dashed #9AA6BC;border-radius:18px;padding:16px 20px">…</p>
+<p style="font-size:32px;font-weight:800;background:var(--paper);border:3px solid var(--navy);border-radius:18px;padding:16px 20px">🌆 Evening</p>
+<p style="font-size:30px;color:var(--soft);background:var(--paper);border:3px dashed #9AA6BC;border-radius:18px;padding:16px 20px">…</p>
+<p style="font-size:30px;color:var(--soft);background:var(--paper);border:3px dashed #9AA6BC;border-radius:18px;padding:16px 20px">…</p>
+<p style="font-size:30px;color:var(--soft);background:var(--paper);border:3px dashed #9AA6BC;border-radius:18px;padding:16px 20px">…</p>
+<p style="font-size:32px;font-weight:800;background:var(--paper);border:3px solid var(--navy);border-radius:18px;padding:16px 20px">🌙 Night</p>
+<p style="font-size:30px;color:var(--soft);background:var(--paper);border:3px dashed #9AA6BC;border-radius:18px;padding:16px 20px">…</p>
+<p style="font-size:30px;color:var(--soft);background:var(--paper);border:3px dashed #9AA6BC;border-radius:18px;padding:16px 20px">…</p>
+<p style="font-size:30px;color:var(--soft);background:var(--paper);border:3px dashed #9AA6BC;border-radius:18px;padding:16px 20px">…</p>
+</div>
+<p class="tip">💡 Choose 2 or 3 activities for each part of the day. Add one detail: who with, where or why.</p>
+<aside>Exercise 4 on page 2 of the worksheet. Model the first row (morning) with the class, then students complete the other rows on their own. They write notes, not full sentences. Remind them to use the word bank on the same page.</aside>
+</section>
+
+<section id="bank" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Word bank</p>
+<h2>Words to help you</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1.3fr 1.6fr;gap:24px" class="grow">
+<div class="card" style="border-color:var(--con);gap:10px"><h3 class="c" style="font-size:36px">Connectors</h3><p class="body">First,<br>Then<br>After that,<br>Later,<br>Finally,</p></div>
+<div class="card" style="border-color:var(--adv);gap:10px"><h3 class="a" style="font-size:36px">Adverbs</h3><p class="body">always<br>usually<br>often<br>sometimes<br>never</p></div>
+<div class="card" style="border-color:var(--time);gap:10px"><h3 class="t" style="font-size:36px">Time</h3><p class="body">at 7 o’clock<br>at half past eight<br>in the morning<br>after school<br>in the evening<br>at night<br>on weekdays<br>at the weekend</p></div>
+<div class="card" style="border-color:var(--verb);gap:10px"><h3 class="v" style="font-size:36px">Activities</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 20px">
+<p style="font-size:28px">wake up</p><p style="font-size:28px">get up</p>
+<p style="font-size:28px">have a shower</p><p style="font-size:28px">get dressed</p>
+<p style="font-size:28px">have breakfast</p><p style="font-size:28px">go to school</p>
+<p style="font-size:28px">have lunch</p><p style="font-size:28px">do my homework</p>
+<p style="font-size:28px">play football</p><p style="font-size:28px">walk the dog</p>
+<p style="font-size:28px">watch TV</p><p style="font-size:28px">have dinner</p>
+<p style="font-size:28px">brush my teeth</p><p style="font-size:28px">go to bed</p>
+</div></div>
+</div>
+<aside>The same word bank appears on page 2 of the worksheet, in the same colours. Ask students to choose at least three words from each of the first three boxes for their text.</aside>
+</section>
+
+<section id="write" class="dark">
+<div class="headrow">
+<div class="head">
+<p class="eyebrow">Exercise 5 · Write</p>
+<h2>Write your text</h2>
+</div>
+<p class="task" style="color:var(--navy-deep);background:var(--peach)">80–100 words</p>
+</div>
+<p class="lead">Use your plan and Ben’s text as a model.</p>
+<div class="grid4 grow">
+<div class="card in" style="--i:0;color:var(--navy);align-items:center;justify-content:center"><p style="font-size:72px">🌅</p><h3>Paragraph 1</h3><p class="small">Morning</p></div>
+<div class="card in" style="--i:1;color:var(--navy);align-items:center;justify-content:center"><p style="font-size:72px">☀️</p><h3>Paragraph 2</h3><p class="small">Afternoon</p></div>
+<div class="card in" style="--i:2;color:var(--navy);align-items:center;justify-content:center"><p style="font-size:72px">🌆</p><h3>Paragraph 3</h3><p class="small">Evening</p></div>
+<div class="card in" style="--i:3;color:var(--navy);align-items:center;justify-content:center"><p style="font-size:72px">🌙</p><h3>Paragraph 4</h3><p class="small">Night</p></div>
+</div>
+<p style="font-size:32px;color:#C9D6EA">Don’t forget a title: <b style="color:var(--cream)">My daily routine</b></p>
+<aside>Exercise 5 on page 3 of the worksheet. Students write one paragraph for each part of the day. They count their words at the end and write the number in the box. Walk around and help with word order and the colour-code tools.</aside>
+</section>
+
+<section id="check">
+<div class="head">
+<p class="eyebrow">Exercise 5 · Before you finish</p>
+<h2>Check your text</h2>
+</div>
+<div class="grid2 grow">
+<div class="card in" style="--i:0;flex-direction:row;align-items:center;gap:24px"><x-icon name="CheckCircle" style="color:var(--navy);width:56px;height:56px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p class="body">4 paragraphs</p></div>
+<div class="card in" style="--i:1;flex-direction:row;align-items:center;gap:24px"><x-icon name="CheckCircle" style="color:var(--verb);width:56px;height:56px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p class="body"><span class="v">present simple</span> (he / she → -s)</p></div>
+<div class="card in" style="--i:2;flex-direction:row;align-items:center;gap:24px"><x-icon name="CheckCircle" style="color:var(--adv);width:56px;height:56px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p class="body">3 <span class="a">adverbs of frequency</span></p></div>
+<div class="card in" style="--i:3;flex-direction:row;align-items:center;gap:24px"><x-icon name="CheckCircle" style="color:var(--time);width:56px;height:56px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p class="body">3 <span class="t">time expressions</span></p></div>
+<div class="card in" style="--i:4;flex-direction:row;align-items:center;gap:24px"><x-icon name="CheckCircle" style="color:var(--con);width:56px;height:56px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p class="body">3 <span class="c">connectors</span></p></div>
+<div class="card in" style="--i:5;flex-direction:row;align-items:center;gap:24px"><x-icon name="CheckCircle" style="color:var(--navy);width:56px;height:56px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p class="body">Capital letters and full stops</p></div>
+</div>
+<p class="tip">Count your words and write the number in the box: 80–100 words.</p>
+<aside>The checklist at the bottom of page 3. Students tick each box before they hand the text to their partner. Suggest they underline or circle their adverbs, time expressions and connectors to count them.</aside>
+</section>
+
+<section id="peer">
+<div class="head">
+<p class="eyebrow">Exercise 6 · Peer review</p>
+<h2>Read your partner’s text</h2>
+</div>
+<div style="display:grid;grid-template-columns:1.35fr 1fr;gap:32px" class="grow">
+<div class="card" style="gap:16px">
+<h3>Tick Yes or Not yet</h3>
+<p class="body"><b>Organisation:</b> 4 paragraphs and <span class="c">connectors</span></p>
+<p class="body"><b>Grammar:</b> <span class="v">present simple</span> and <span class="a">adverbs</span> in the right place</p>
+<p class="body"><b>Vocabulary:</b> routine words and <span class="t">time expressions</span></p>
+<p class="body"><b>Clarity:</b> easy to understand, capital letters, full stops, spelling</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="card" style="gap:10px"><h3>⭐ ⭐ Two stars</h3><p class="small">Two things your partner does well.</p></div>
+<div class="card" style="gap:10px"><h3>💭 One wish</h3><p class="small">One thing to improve.</p></div>
+</div>
+</div>
+<p class="tip">Then read your partner’s comments and correct your text.</p>
+<aside>Exercise 6 on page 4. Students swap texts, write their names in “Text by” and “Reviewed by”, tick the six criteria and write two stars and a wish. Model kind feedback: “I like your connectors.” / “Next time, add one more adverb.” Give the texts back so each writer can correct their own.</aside>
+</section>
+
+<section id="self" class="dark">
+<div class="head">
+<p class="eyebrow">Exercise 7 · Self-assessment</p>
+<h2>How did I do?</h2>
+</div>
+<div class="grid2 grow">
+<div class="card" style="color:var(--navy);gap:20px">
+<h3>😀 &nbsp;🙂 &nbsp;😐</h3>
+<p class="body">I organised my text in 4 paragraphs.</p>
+<p class="body">I used the <span class="v">present simple</span> correctly.</p>
+<p class="body">I used <span class="a">adverbs</span>, <span class="t">time expressions</span> and <span class="c">connectors</span>.</p>
+<p class="body">I corrected my mistakes after the peer review.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="card grow" style="color:var(--navy);gap:12px"><h3>⭐ My strength</h3><p class="small">I’m good at…</p></div>
+<div class="card grow" style="color:var(--navy);gap:12px"><h3>🎯 Next time</h3><p class="small">I want to improve…</p></div>
+</div>
+</div>
+<aside>Exercise 7 on page 4. Students tick one face for each sentence and write one strength and one goal. Finish with two or three volunteers sharing their goal.</aside>
+</section>
+
+</main>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<nav id="bar" aria-label="Slide controls"><button id="bp" aria-label="Previous">◀</button><span id="cnt">1</span><button id="bn" aria-label="Next">▶</button><button id="bnotes">Notes (N)</button><button id="bfs">Full screen (F)</button></nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),S=[...stage.children],cnt=document.getElementById('cnt'),notes=document.getElementById('notes');
+let i=0;
+function frags(s){return [...s.querySelectorAll('.fragment')].map((f,k)=>({f,k,ix:f.dataset.fragmentIndex!==undefined?+f.dataset.fragmentIndex:null}))
+  .sort((a,b)=>((a.ix??a.k)-(b.ix??b.k))||a.k-b.k).map(o=>o.f)}
+function groups(s){const g=[];let last=null;frags(s).forEach(f=>{const ix=f.dataset.fragmentIndex;if(ix!==undefined&&ix===last&&g.length)g[g.length-1].push(f);else g.push([f]);last=ix});return g}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n,all){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  groups(s).forEach(g=>g.forEach(f=>{f.classList.toggle('visible',!!all);f.classList.remove('current-fragment')}));
+  s.classList.add('on');cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
+  const a=s.querySelector('aside');notes.innerHTML='<b>Notes · slide '+(i+1)+'</b>'+(a?a.innerHTML:'—')}
+function next(){const g=groups(S[i]),h=g.find(x=>!x[0].classList.contains('visible'));
+  if(h){S[i].querySelectorAll('.current-fragment').forEach(f=>f.classList.remove('current-fragment'));h.forEach(f=>f.classList.add('visible','current-fragment'))}
+  else if(i<S.length-1)show(i+1,false)}
+function prev(){const g=groups(S[i]).filter(x=>x[0].classList.contains('visible'));
+  if(g.length){g[g.length-1].forEach(f=>f.classList.remove('visible','current-fragment'))}else if(i>0)show(i-1,true)}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))if(e.key===' '||e.key==='Enter')return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1,true);
+  else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+stage.addEventListener('click',e=>{if(e.clientX<innerWidth/3)prev();else next()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null});
+document.getElementById('bp').onclick=prev;document.getElementById('bn').onclick=next;
+document.getElementById('bnotes').onclick=()=>notes.classList.toggle('on');
+document.getElementById('bfs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('resize',fit);fit();const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>

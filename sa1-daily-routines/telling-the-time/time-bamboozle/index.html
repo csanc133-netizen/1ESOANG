@@ -1,0 +1,367 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Time Bamboozle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Layout: classroom projector board — scoreboard band on top, 6×4 tile grid, question card as an overlay. One deliberate light look (cream paper, navy ink) to match the printed time worksheets. */
+:root {
+  color-scheme: light;
+  --paper: #FFF8EE;
+  --card: #FFFFFF;
+  --ink: #1D2A47;
+  --ink-soft: #4A5568;
+  --line: #EADFCD;
+  --orange: #E0670E;
+  --orange-ink: #B34E0A;
+  --blue: #2F5E9E;
+  --tint-blue: #EAF2FB;
+  --team-0: #E0670E;
+  --team-1: #2F5E9E;
+  --team-2: #2E7D5B;
+  --team-3: #6A55B5;
+  --display: 'Fredoka', 'Trebuchet MS', sans-serif;
+  --body: 'Nunito', 'Segoe UI', Verdana, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 18px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.app { max-width: 1280px; margin: 0 auto; padding-block: 20px 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; min-height: 100%; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.brand h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4vw, 46px); line-height: 1; margin: 0; text-wrap: balance; }
+.brand span { font-weight: 800; color: var(--orange-ink); font-size: 18px; }
+.tools { display: flex; gap: 8px; }
+.ghost { background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 15px; }
+.ghost:hover { border-color: var(--ink); }
+
+.scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.team { background: var(--card); border: 2px solid var(--line); border-top: 8px solid var(--c); border-radius: 14px; padding: 10px 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; min-width: 0; }
+.team .nm { font-weight: 800; font-size: 18px; overflow-wrap: anywhere; }
+.team .pts { font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; grid-row: span 2; }
+.team .turn { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); visibility: hidden; }
+.team.active { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+.team.active .turn { visibility: visible; color: var(--c); }
+.adj { grid-column: 1 / -1; display: flex; gap: 6px; margin-top: 4px; }
+.adj button { border: 1.5px solid var(--line); background: var(--paper); border-radius: 8px; padding: 2px 10px; font-weight: 800; font-size: 13px; }
+
+/* board */
+.board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.tile { aspect-ratio: 16 / 10; max-width: 100%; background: var(--card); border: 2px solid var(--line); border-radius: 16px; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 4.2vw, 54px); color: var(--ink); display: flex; align-items: center; justify-content: center; transition: transform .12s ease, border-color .12s ease, background .12s ease; }
+.tile:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--orange); }
+.tile:disabled { cursor: default; background: transparent; border-style: dashed; color: transparent; }
+.tile:disabled::after { content: attr(data-done); color: var(--ink-soft); font-family: var(--body); font-size: 15px; font-weight: 700; }
+
+/* setup */
+.setup { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 18px; max-width: 760px; }
+.setup h2 { font-family: var(--display); font-weight: 600; font-size: 30px; margin: 0; }
+.setup p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+.count { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.count button { min-width: 52px; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper); font-weight: 800; font-size: 20px; }
+.count button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.names { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.names label { display: flex; flex-direction: column; gap: 4px; font-weight: 800; font-size: 14px; }
+.names input { font: inherit; font-size: 18px; padding: 8px 12px; border: 2px solid var(--line); border-left: 8px solid var(--c); border-radius: 10px; background: var(--card); color: var(--ink); min-width: 0; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.rules div { background: var(--paper); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+.rules b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; }
+.go { align-self: flex-start; background: var(--orange); color: #1A1206; border: 0; border-radius: 999px; padding: 12px 28px; font-weight: 800; font-size: 20px; }
+.go:hover { background: #F07A22; }
+
+/* overlay */
+.overlay { position: fixed; inset: 0; background: rgba(29, 42, 71, .55); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
+.qcard { background: var(--card); border-radius: 22px; border-top: 12px solid var(--c, var(--orange)); width: min(900px, 100%); max-height: 100%; overflow: auto; padding: 22px 28px 26px; display: flex; flex-direction: column; gap: 16px; position: relative; }
+.qmeta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-right: 40px; font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
+.qmeta .who { color: var(--c, var(--orange-ink)); }
+.qbody { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; justify-content: center; }
+.qbody svg { width: min(300px, 70vw); height: auto; flex: none; }
+.qtext { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 4vw, 46px); line-height: 1.15; text-align: center; text-wrap: balance; max-width: 22ch; }
+.qtext em { font-style: normal; color: var(--orange-ink); }
+.answer { background: var(--tint-blue); border-radius: 14px; padding: 14px 18px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.answer .a { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.4vw, 40px); color: var(--blue); }
+.answer .p { font-weight: 800; color: var(--ink-soft); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.btn { border: 0; border-radius: 999px; padding: 12px 24px; font-weight: 800; font-size: 19px; }
+.btn.show { background: var(--ink); color: var(--paper); }
+.btn.ok { background: #2E7D5B; color: #FFFFFF; }
+.btn.no { background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+.btn.team { background: var(--c); color: #FFFFFF; }
+.close { position: absolute; top: 10px; right: 12px; background: none; border: 0; font-size: 28px; line-height: 1; color: var(--ink-soft); padding: 6px; }
+.power { text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.power .big { font-size: 84px; line-height: 1; }
+.power h2 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 5vw, 56px); margin: 0; }
+.power p { margin: 0; font-size: 22px; font-weight: 700; color: var(--ink-soft); }
+
+.end { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 28px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.end h2 { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 6vw, 64px); margin: 0; text-wrap: balance; }
+.end p { margin: 0; font-size: 20px; color: var(--ink-soft); }
+
+@media (max-width: 760px) {
+  .board { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .team .pts { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover:not(:disabled) { transform: none; } }
+</style>
+
+<div class="app">
+  <header>
+    <div class="brand"><h1>Time Bamboozle</h1><span>Telling the time · 1 ESO</span></div>
+    <div class="tools"><button class="ghost" id="newBtn" type="button">New game</button></div>
+  </header>
+
+  <div class="scores" id="scores" aria-live="polite"></div>
+
+  <section class="setup" id="setup">
+    <h2>Make the teams</h2>
+    <p>Teams take turns. Pick a number, answer the question and win the points. Four tiles hide a surprise.</p>
+    <div class="count" role="group" aria-label="Number of teams"><span><b>Teams:</b></span></div>
+    <div class="names" id="names"></div>
+    <div class="rules">
+      <div><b>🕒 20 questions</b>Clocks, times in words and numbers, a.m. and p.m.</div>
+      <div><b>🎁 4 surprises</b>Lucky points, a bomb, double, or swap scores.</div>
+      <div><b>👩‍🏫 You decide</b>Show the answer, then press Correct or Wrong.</div>
+    </div>
+    <button class="go" id="startBtn" type="button">Start the game</button>
+  </section>
+
+  <section class="board" id="board" hidden aria-label="Game board"></section>
+
+  <section class="end" id="end" hidden></section>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="qcard" id="qcard" role="dialog" aria-modal="true" aria-labelledby="qtitle"></div>
+</div>
+
+<script>
+const TEAM_DEFAULTS = ['Team A', 'Team B', 'Team C', 'Team D'];
+
+// clock: [hour, minute, answer in words, points]; text: [question html, answer, points]
+const QUESTIONS = [
+  { k: 'clock', h: 3, m: 0, a: 'It’s three o’clock.', pts: 5 },
+  { k: 'clock', h: 7, m: 30, a: 'It’s half past seven.', pts: 5 },
+  { k: 'clock', h: 4, m: 15, a: 'It’s quarter past four.', pts: 10 },
+  { k: 'clock', h: 8, m: 45, a: 'It’s quarter to nine.', pts: 10 },
+  { k: 'clock', h: 10, m: 5, a: 'It’s five past ten.', pts: 15 },
+  { k: 'clock', h: 9, m: 10, a: 'It’s ten past nine.', pts: 15 },
+  { k: 'clock', h: 11, m: 20, a: 'It’s twenty past eleven.', pts: 15 },
+  { k: 'clock', h: 2, m: 40, a: 'It’s twenty to three.', pts: 20 },
+  { k: 'clock', h: 6, m: 55, a: 'It’s five to seven.', pts: 20 },
+  { k: 'clock', h: 1, m: 35, a: 'It’s twenty-five to two.', pts: 25 },
+  { k: 'text', q: 'Write it in numbers:<br><em>quarter to six</em>', a: '5:45', pts: 10 },
+  { k: 'text', q: 'Write it in numbers:<br><em>twenty-five past four</em>', a: '4:25', pts: 15 },
+  { k: 'text', q: 'Say it in words:<br><em>12:50</em>', a: 'It’s ten to one.', pts: 20 },
+  { k: 'text', q: 'It’s <em>2 p.m.</em><br>Morning, afternoon, evening or night?', a: 'Afternoon', pts: 5 },
+  { k: 'text', q: 'It’s <em>8 p.m.</em><br>Morning, afternoon, evening or night?', a: 'Evening', pts: 5 },
+  { k: 'text', q: 'It’s <em>11 p.m.</em><br>Morning, afternoon, evening or night?', a: 'Night', pts: 5 },
+  { k: 'text', q: 'Write it in numbers:<br><em>half past eleven</em>', a: '11:30', pts: 10 },
+  { k: 'text', q: 'Say it in words:<br><em>3:15</em>', a: 'It’s quarter past three.', pts: 10 },
+  { k: 'clock', h: 5, m: 50, a: 'It’s ten to six.', pts: 20 },
+  { k: 'clock', h: 12, m: 25, a: 'It’s twenty-five past twelve.', pts: 25 },
+];
+const POWERS = [
+  { id: 'lucky', icon: '🍀', title: 'Lucky!', text: '+15 points for your team.' },
+  { id: 'bomb', icon: '💣', title: 'Bomb!', text: 'Your team loses 10 points.' },
+  { id: 'double', icon: '✖️2', title: 'Double!', text: 'Your team’s points are doubled.' },
+  { id: 'swap', icon: '🔄', title: 'Swap!', text: 'Swap your points with another team. Choose one:' },
+];
+
+let state = null;
+let teamCount = 2;
+let draftNames = TEAM_DEFAULTS.slice();
+
+const $ = (id) => document.getElementById(id);
+const teamColor = (i) => `var(--team-${i})`;
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function clockSVG(h, m) {
+  const C = 200, pt = (deg, r) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)];
+  let s = `<svg viewBox="0 0 400 400" role="img" aria-label="A clock"><circle cx="200" cy="200" r="188" fill="#FFFFFF" stroke="#1D2A47" stroke-width="9"/><g stroke="#1D2A47" stroke-linecap="round">`;
+  for (let i = 0; i < 60; i++) {
+    const [r1, w] = i % 5 === 0 ? [156, 6] : [168, 3];
+    const [x1, y1] = pt(i * 6, r1), [x2, y2] = pt(i * 6, 178);
+    s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${w}"/>`;
+  }
+  s += `</g><g fill="#1D2A47" font-family="Nunito, Verdana, sans-serif" font-size="34" font-weight="800" text-anchor="middle">`;
+  for (let k = 1; k <= 12; k++) { const [x, y] = pt(k * 30, 122); s += `<text x="${x.toFixed(0)}" y="${(y + 12).toFixed(0)}">${k}</text>`; }
+  s += `</g>`;
+  const [hx, hy] = pt((h % 12) * 30 + m * 0.5, 92), [mx, my] = pt(m * 6, 140);
+  s += `<line x1="200" y1="200" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#1D2A47" stroke-width="18" stroke-linecap="round"/>`;
+  s += `<line x1="200" y1="200" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#E0670E" stroke-width="9" stroke-linecap="round"/>`;
+  s += `<circle cx="200" cy="200" r="11" fill="#1D2A47"/></svg>`;
+  return s;
+}
+
+/* ---------- setup ---------- */
+function renderSetup() {
+  const count = document.querySelector('.count');
+  count.querySelectorAll('button').forEach((b) => b.remove());
+  [2, 3, 4].forEach((n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', String(n === teamCount));
+    b.addEventListener('click', () => { saveDraft(); teamCount = n; renderSetup(); });
+    count.appendChild(b);
+  });
+  const names = $('names');
+  names.innerHTML = '';
+  for (let i = 0; i < teamCount; i++) {
+    const l = document.createElement('label');
+    l.style.setProperty('--c', teamColor(i));
+    l.innerHTML = `Team ${i + 1} name<input id="team-name-${i}" maxlength="18" value="">`;
+    l.querySelector('input').value = draftNames[i];
+    names.appendChild(l);
+  }
+}
+function saveDraft() {
+  for (let i = 0; i < teamCount; i++) { const el = $(`team-name-${i}`); if (el) draftNames[i] = el.value.trim() || TEAM_DEFAULTS[i]; }
+}
+
+function startGame() {
+  saveDraft();
+  const tiles = shuffle([
+    ...QUESTIONS.map((q, i) => ({ t: 'q', i })),
+    ...POWERS.map((p, i) => ({ t: 'p', i })),
+  ]).map((x) => ({ ...x, done: '' }));
+  state = { teams: draftNames.slice(0, teamCount).map((n) => ({ name: n, score: 0 })), turn: 0, tiles, open: null, revealed: false };
+  render();
+}
+
+/* ---------- board ---------- */
+function render() {
+  const playing = !!state;
+  $('setup').hidden = playing;
+  const finished = playing && state.tiles.every((t) => t.done);
+  $('board').hidden = !playing || finished;
+  $('end').hidden = !finished;
+  renderScores();
+  if (!playing) { renderSetup(); return; }
+  renderBoard();
+  if (finished) renderEnd();
+  renderModal();
+}
+
+function renderScores() {
+  const box = $('scores');
+  box.innerHTML = '';
+  if (!state) return;
+  state.teams.forEach((t, i) => {
+    const d = document.createElement('div');
+    d.className = 'team' + (i === state.turn ? ' active' : '');
+    d.style.setProperty('--c', teamColor(i));
+    d.innerHTML = `<span class="nm"></span><span class="pts">${t.score}</span><span class="turn">Your turn</span>
+      <div class="adj"><button type="button" aria-label="Add 5 points to ${t.name}">+5</button><button type="button" aria-label="Take 5 points from ${t.name}">−5</button></div>`;
+    d.querySelector('.nm').textContent = t.name;
+    const [plus, minus] = d.querySelectorAll('.adj button');
+    plus.addEventListener('click', () => { t.score += 5; render(); });
+    minus.addEventListener('click', () => { t.score = Math.max(0, t.score - 5); render(); });
+    box.appendChild(d);
+  });
+}
+
+function renderBoard() {
+  const b = $('board');
+  b.innerHTML = '';
+  state.tiles.forEach((tile, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'tile'; btn.textContent = idx + 1;
+    btn.setAttribute('aria-label', tile.done ? `Tile ${idx + 1}, used` : `Tile ${idx + 1}`);
+    if (tile.done) { btn.disabled = true; btn.dataset.done = tile.done; }
+    btn.addEventListener('click', () => { state.open = idx; state.revealed = false; render(); });
+    b.appendChild(btn);
+  });
+}
+
+/* ---------- question / power card ---------- */
+function nextTurn() { state.turn = (state.turn + 1) % state.teams.length; }
+
+function finishTile(label) {
+  state.tiles[state.open].done = label;
+  state.open = null; state.revealed = false;
+  nextTurn(); render();
+}
+
+function renderModal() {
+  const ov = $('overlay'), card = $('qcard');
+  if (!state || state.open === null) { ov.hidden = true; return; }
+  const tile = state.tiles[state.open];
+  const team = state.teams[state.turn];
+  card.style.setProperty('--c', teamColor(state.turn));
+  const meta = `<div class="qmeta"><span id="qtitle">Tile ${state.open + 1}</span><span class="who"></span></div>
+    <button class="close" type="button" aria-label="Close without playing">×</button>`;
+
+  if (tile.t === 'q') {
+    const q = QUESTIONS[tile.i];
+    const body = q.k === 'clock'
+      ? `<div class="qbody">${clockSVG(q.h, q.m)}<div class="qtext">What time is it?</div></div>`
+      : `<div class="qbody"><div class="qtext">${q.q}</div></div>`;
+    const ans = state.revealed
+      ? `<div class="answer"><span class="a">${q.a}</span><span class="p">${q.pts} points</span></div>
+         <div class="actions"><button class="btn ok" type="button" data-act="ok">✓ Correct +${q.pts}</button><button class="btn no" type="button" data-act="no">✗ Wrong</button></div>`
+      : `<div class="actions"><button class="btn show" type="button" data-act="show">Show the answer</button></div>`;
+    card.innerHTML = meta + body + ans;
+    const act = (a) => card.querySelector(`[data-act="${a}"]`);
+    if (act('show')) act('show').addEventListener('click', () => { state.revealed = true; render(); });
+    if (act('ok')) act('ok').addEventListener('click', () => { team.score += q.pts; finishTile(`+${q.pts} ${team.name}`); });
+    if (act('no')) act('no').addEventListener('click', () => finishTile('✗'));
+  } else {
+    const p = POWERS[tile.i];
+    let actions = '';
+    if (p.id === 'swap') {
+      actions = state.teams.map((t, i) => i === state.turn ? '' :
+        `<button class="btn team" type="button" data-swap="${i}" style="--c:${teamColor(i)}"></button>`).join('');
+    } else {
+      actions = `<button class="btn ok" type="button" data-act="apply">OK</button>`;
+    }
+    card.innerHTML = meta + `<div class="power"><span class="big" aria-hidden="true">${p.icon}</span><h2>${p.title}</h2><p>${p.text}</p></div><div class="actions">${actions}</div>`;
+    card.querySelectorAll('[data-swap]').forEach((b) => {
+      const other = state.teams[+b.dataset.swap];
+      b.textContent = other.name;
+      b.addEventListener('click', () => { [team.score, other.score] = [other.score, team.score]; finishTile('🔄 swap'); });
+    });
+    const ap = card.querySelector('[data-act="apply"]');
+    if (ap) ap.addEventListener('click', () => {
+      if (p.id === 'lucky') team.score += 15;
+      if (p.id === 'bomb') team.score = Math.max(0, team.score - 10);
+      if (p.id === 'double') team.score *= 2;
+      finishTile(p.icon);
+    });
+  }
+  card.querySelector('.who').textContent = `${team.name}’s turn`;
+  card.querySelector('.close').addEventListener('click', () => { state.open = null; state.revealed = false; render(); });
+  ov.hidden = false;
+  const first = card.querySelector('.actions button');
+  if (first) first.focus();
+}
+
+function renderEnd() {
+  const top = Math.max(...state.teams.map((t) => t.score));
+  const winners = state.teams.filter((t) => t.score === top).map((t) => t.name);
+  const end = $('end');
+  end.innerHTML = `<span style="font-size:64px" aria-hidden="true">🏆</span><h2></h2><p></p>
+    <button class="go" type="button" id="againBtn">Play again</button>`;
+  end.querySelector('h2').textContent = winners.length > 1 ? `It’s a draw: ${winners.join(' and ')}!` : `${winners[0]} wins!`;
+  end.querySelector('p').textContent = state.teams.map((t) => `${t.name}: ${t.score}`).join(' · ');
+  $('againBtn').addEventListener('click', () => { state = null; render(); });
+}
+
+/* ---------- wiring ---------- */
+$('startBtn').addEventListener('click', startGame);
+$('newBtn').addEventListener('click', () => { state = null; render(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && state && state.open !== null) { state.open = null; state.revealed = false; render(); }
+});
+
+function start(data) {
+  if (data && data.state) { state = data.state; teamCount = data.teamCount || 2; draftNames = data.draftNames || draftNames; }
+  render();
+}
+window.claude?.hot?.snapshot?.(() => ({ state, teamCount, draftNames }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+
+</body></html>

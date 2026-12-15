@@ -1,0 +1,441 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Routine Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Layout: game — a day map with 4 worlds (morning → night); each world is 5–6 one-at-a-time challenges; stars and a results screen */
+:root {
+  --bg: #FFF8EE; --sheet: #FFFFFF; --ink: #1D2A47; --muted: #5A6785; --line: #D6DEEA;
+  --accent: #E0670E; --accent-ink: #B34E0A; --blue: #2F5E9E; --soft: #FDEBDD; --soft-b: #EAF2FB;
+  --ok: #2E7D4F; --ok-bg: #E3F3E8; --bad: #B4472B; --bad-bg: #FBE6DE; --gold: #E9A21A;
+  --display: "Fredoka", "Nunito", system-ui, sans-serif; --body: "Nunito", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121A2C; --sheet: #1B253B; --ink: #EEF2F9; --muted: #A9B4CB; --line: #33415E;
+  --accent: #F5893A; --accent-ink: #F5A04A; --blue: #8FB3E8; --soft: #3A2A1C; --soft-b: #1E2E4A;
+  --ok: #6FD196; --ok-bg: #173A28; --bad: #FF9A84; --bad-bg: #43231A; --gold: #F5C04A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121A2C; --sheet: #1B253B; --ink: #EEF2F9; --muted: #A9B4CB; --line: #33415E;
+  --accent: #F5893A; --accent-ink: #F5A04A; --blue: #8FB3E8; --soft: #3A2A1C; --soft-b: #1E2E4A;
+  --ok: #6FD196; --ok-bg: #173A28; --bad: #FF9A84; --bad-bg: #43231A; --gold: #F5C04A; color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 18px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button { font-family: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; gap: 12px; font: 800 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+.hud { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+.hud h1 { font: 700 clamp(28px, 6vw, 42px)/1 var(--display); margin: 0; }
+.stats { display: flex; gap: 10px; }
+.stat { background: var(--sheet); border: 2px solid var(--line); border-radius: 999px; padding: 6px 14px; font: 600 18px var(--display); font-variant-numeric: tabular-nums; }
+.stat.st { color: var(--accent-ink); }
+.btn { font: 600 18px var(--display); border-radius: 14px; padding: 11px 22px; cursor: pointer; border: 2px solid var(--ink); background: var(--sheet); color: var(--ink); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: default; }
+.panel { background: var(--sheet); border: 2px solid var(--line); border-radius: 22px; padding: 20px; }
+/* map */
+.intro { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+.intro .av { font-size: 64px; line-height: 1; }
+.intro p { margin: 0; font-weight: 700; }
+.map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.map::before { content: ""; position: absolute; left: 12%; right: 12%; top: 58px; border-top: 4px dashed var(--line); }
+.node { position: relative; background: var(--sheet); border: 3px solid var(--line); border-radius: 20px; padding: 12px 8px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.node .e { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-size: 42px; background: var(--soft-b); }
+.node b { font: 600 19px var(--display); }
+.node small { font-weight: 800; color: var(--muted); font-size: 13px; }
+.node .stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; min-height: 1.2em; }
+.node.next { border-color: var(--accent); background: var(--soft); }
+.node.done { border-color: var(--ok); }
+.node:disabled { cursor: not-allowed; color: var(--muted); }
+.node:disabled .e { filter: grayscale(1); opacity: .55; }
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lvl { background: var(--sheet); border: 3px solid var(--line); border-radius: 20px; padding: 16px 14px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.lvl .e { font-size: 44px; line-height: 1; }
+.lvl b { font: 600 24px var(--display); }
+.lvl .d { font-size: 15px; font-weight: 700; color: var(--muted); }
+.lvl .got { font: 600 16px var(--display); color: var(--accent-ink); }
+.lvl-easy { border-color: #4E9A68; } .lvl-medium { border-color: #D8A21E; } .lvl-hard { border-color: #C2493B; }
+.lvbadge { margin-left: auto; flex: none; font: 600 16px var(--display); border: 2px solid; border-radius: 999px; padding: 5px 12px; background: var(--sheet); }
+.typer { display: flex; gap: 10px; flex-wrap: wrap; }
+.typer input { flex: 1 1 240px; min-width: 0; font: 700 22px var(--body); color: var(--ink); background: var(--sheet); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.node .lock { font-size: 13px; font-weight: 800; color: var(--muted); }
+/* challenge */
+.qhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.qhead .w { font: 600 20px var(--display); display: flex; gap: 8px; align-items: center; }
+.prog { flex: 1; min-width: 140px; max-width: 320px; height: 12px; border-radius: 99px; background: var(--soft-b); overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.kind { font: 800 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin: 0 0 6px; }
+.q { font: 600 clamp(22px, 4.2vw, 30px)/1.25 var(--display); margin: 0 0 14px; }
+.q .gap { display: inline-block; min-width: 86px; border-bottom: 3px solid var(--muted); text-align: center; color: var(--blue); }
+.scene { display: flex; justify-content: center; margin: 4px 0 16px; }
+.emo { font-size: 92px; line-height: 1; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.opt { font: 700 20px var(--body); color: var(--ink); background: var(--sheet); border: 2px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; min-height: 58px; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.opt.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.opt:disabled { cursor: default; }
+.fb { min-height: 1.4em; font-weight: 800; font-size: 19px; margin: 14px 0 0; }
+.fb.ok { color: var(--ok); } .fb.bad { color: var(--bad); }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.earned { color: var(--gold); font-size: 26px; letter-spacing: 3px; min-height: 1.2em; }
+/* order */
+.slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.slot { border: 2px dashed var(--line); border-radius: 14px; min-height: 108px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px; font-weight: 800; text-align: center; }
+.slot .n { font: 600 14px var(--display); color: var(--muted); }
+.slot.f { border-style: solid; border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.slot .e { font-size: 36px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.pc { background: var(--sheet); border: 2px solid var(--line); border-radius: 14px; padding: 8px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; font-size: 16px; }
+.pc .e { font-size: 40px; }
+.pc .tm { font: 600 15px var(--display); color: var(--blue); background: var(--soft-b); border-radius: 999px; padding: 1px 10px; margin-top: 2px; }
+.say { display: flex; gap: 12px; align-items: flex-start; background: var(--soft-b); border-radius: 16px; padding: 12px 16px; margin: 0 0 14px; }
+.say .av { font-size: 40px; line-height: 1; }
+.say p { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.45; }
+.say .who { color: var(--blue); }
+.say mark { background: var(--soft); color: var(--accent-ink); border-radius: 4px; padding: 0 3px; }
+.pc.no { border-color: var(--bad); background: var(--bad-bg); }
+@media (prefers-reduced-motion: no-preference) { .pc.no { animation: shake .35s; } @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } } .pop { animation: pop .35s; } @keyframes pop { 50% { transform: scale(1.15); } } }
+/* clock */
+.clock { width: 170px; height: 170px; }
+/* end */
+.big { text-align: center; }
+.big .e { font-size: 70px; }
+.big h2 { font: 700 32px var(--display); margin: 6px 0; }
+.rt { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 17px; }
+.rt td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.rt td.s { color: var(--gold); letter-spacing: 2px; } .rt td.n { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.namef { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 10px 0; font-weight: 800; }
+.namef label { display: flex; align-items: center; gap: 8px; }
+.namef input { font: 700 17px var(--body); color: var(--ink); background: var(--sheet); border: 2px solid var(--line); border-radius: 10px; padding: 7px 10px; width: 210px; max-width: 60vw; }
+.namef input#cls { width: 100px; }
+.restext { width: 100%; min-height: 190px; font: 600 14px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.copymsg { font-weight: 800; color: var(--ok); }
+@media (max-width: 640px) {
+  .map { grid-template-columns: repeat(2, minmax(0, 1fr)); } .map::before { display: none; }
+  .levels { grid-template-columns: 1fr; } .lvl { flex-direction: row; flex-wrap: wrap; text-align: left; } .lvl .d { flex-basis: 100%; }
+  .intro { flex-wrap: wrap; } .lvbadge { margin-left: 0; }
+  .panel { padding: 14px; } .emo { font-size: 72px; } .opts { grid-template-columns: 1fr; }
+  .slots, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+
+<div class="wrap">
+  <div class="top"><span>English · 1 ESO</span><span>Daily routines · Game</span></div>
+  <div class="hud"><h1>Routine Quest</h1><div class="stats"><span class="stat st" id="sStars">⭐ 0</span><span class="stat" id="sStreak">🔥 0</span></div></div>
+  <div id="main"></div>
+</div>
+
+<script>
+const LEVELS = {
+  easy: { name: "Easy", e: "🟢", desc: "Pictures and short sentences. 3 answers to choose from.", worlds: [
+    { id: "morning", name: "Morning", e: "🌅", qs: [
+      { t: "order", q: "Put Max’s morning in order.", items: [["⏰", "wake up"], ["🚿", "have a shower"], ["🥣", "have breakfast"]] },
+      { t: "pic", e: "⏰", q: "What does Max do?", a: "He wakes up.", o: ["He goes to bed.", "He has lunch."] },
+      { t: "pic", e: "🥣", q: "What does Max do?", a: "He has breakfast.", o: ["He has dinner.", "He has a bath."] },
+      { t: "clock", h: 7, m: 0, q: "Max wakes up at…", a: "seven o’clock", o: ["eight o’clock", "half past seven"] },
+      { t: "gap", q: "Max ___ his teeth.", a: "brushes", o: ["brush", "brushs"], kind: "He / she + -s" },
+    ] },
+    { id: "school", name: "School", e: "🏫", qs: [
+      { t: "pic", e: "🚌", q: "How does Max go to school?", a: "He goes by bus.", o: ["He goes by car.", "He walks."] },
+      { t: "gap", q: "Max ___ to school at 8.", a: "goes", o: ["go", "gos"], kind: "He / she + -s" },
+      { t: "clock", h: 8, m: 30, q: "School starts at…", a: "half past eight", o: ["eight o’clock", "nine o’clock"] },
+      { t: "pic", e: "🍽️", q: "What does Max do at 1 o’clock?", a: "He has lunch.", o: ["He has breakfast.", "He goes to bed."] },
+      { t: "pic", e: "👫", q: "What does Max do at break time?", a: "He talks to his friends.", o: ["He has a shower.", "He sleeps."] },
+    ] },
+    { id: "afternoon", name: "Afternoon", e: "⚽", qs: [
+      { t: "pic", e: "📝", q: "What does Max do?", a: "He does his homework.", o: ["He reads a comic.", "He plays football."] },
+      { t: "pic", e: "⚽", q: "What does Max do?", a: "He plays football.", o: ["He plays tennis.", "He watches TV."] },
+      { t: "gap", q: "Max ___ TV.", a: "watches", o: ["watchs", "watch"], kind: "Spelling" },
+      { t: "clock", h: 17, m: 0, q: "Max plays football at…", a: "five o’clock", o: ["six o’clock", "half past five"] },
+      { t: "order", q: "Put Max’s afternoon in order.", items: [["🍽️", "have lunch"], ["📝", "do homework"], ["⚽", "play football"]] },
+    ] },
+    { id: "evening", name: "Evening", e: "🌙", qs: [
+      { t: "pic", e: "🍝", q: "What does Max do?", a: "He has dinner.", o: ["He has breakfast.", "He plays football."] },
+      { t: "pic", e: "🛁", q: "What does Max do?", a: "He has a bath.", o: ["He has a shower.", "He goes to school."] },
+      { t: "gap", q: "___ to bed", a: "go", o: ["have", "do"], kind: "Which verb?" },
+      { t: "clock", h: 21, m: 30, q: "Max goes to bed at…", a: "half past nine", o: ["nine o’clock", "ten o’clock"] },
+      { t: "order", q: "Put Max’s evening in order.", items: [["🍝", "have dinner"], ["🛁", "have a bath"], ["🛏️", "go to bed"]] },
+    ] },
+  ] },
+  medium: { name: "Medium", e: "🟡", desc: "Grammar, clocks and ordering. 3 answers to choose from.", worlds: [
+  { id: "morning", name: "Morning", e: "🌅", qs: [
+    { t: "order", q: "Put Max’s morning in order.", items: [["⏰", "wake up"], ["🚿", "have a shower"], ["👕", "get dressed"], ["🥣", "have breakfast"]] },
+    { t: "pic", e: "🚿", q: "What does Max do?", a: "He has a shower.", o: ["He has a bath.", "He brushes his teeth."] },
+    { t: "gap", q: "Max gets ___ at 7 o’clock.", a: "up", o: ["on", "in"], kind: "Complete" },
+    { t: "clock", h: 7, m: 30, q: "Max has breakfast at…", a: "half past seven", o: ["seven o’clock", "quarter past seven"] },
+    { t: "gap", q: "Max ___ his teeth after breakfast.", a: "brushes", o: ["brush", "brushs"], kind: "He / she + -s" },
+  ] },
+  { id: "school", name: "School", e: "🏫", qs: [
+    { t: "pic", e: "🚌", q: "How does Max go to school?", a: "He goes to school by bus.", o: ["He walks to school.", "He goes to school by bike."] },
+    { t: "gap", q: "Max ___ to school at 8 o’clock.", a: "goes", o: ["go", "gos"], kind: "He / she + -s" },
+    { t: "clock", h: 11, m: 15, q: "Break time is at…", a: "quarter past eleven", o: ["quarter to eleven", "half past eleven"] },
+    { t: "gap", q: "Max ___ maths and English.", a: "studies", o: ["studys", "study"], kind: "Spelling" },
+    { t: "gap", q: "Max ___ go to school on Sunday.", a: "doesn’t", o: ["don’t", "isn’t"], kind: "Negative" },
+  ] },
+  { id: "afternoon", name: "Afternoon", e: "⚽", qs: [
+    { t: "gap", q: "___ lunch", a: "have", o: ["do", "go"], kind: "Which verb?" },
+    { t: "pic", e: "📚", q: "What does Max do after lunch?", a: "He does his homework.", o: ["He makes his homework.", "He has his homework."] },
+    { t: "clock", h: 17, m: 45, q: "Max plays football at…", a: "quarter to six", o: ["quarter past five", "half past six"] },
+    { t: "gap", q: "Max ___ TV with his sister.", a: "watches", o: ["watchs", "watch"], kind: "Spelling" },
+    { t: "gap", q: "Max ___ plays video games. (100%)", a: "always", o: ["never", "sometimes"], kind: "How often?" },
+    { t: "order", q: "Put Max’s afternoon in order.", items: [["🍽️", "have lunch"], ["🏠", "go home"], ["📚", "do homework"], ["⚽", "play football"]] },
+  ] },
+  { id: "evening", name: "Evening", e: "🌙", qs: [
+    { t: "pic", e: "🛁", q: "What does Max do?", a: "He has a bath.", o: ["He has a shower.", "He goes to bed."] },
+    { t: "gap", q: "___ to bed", a: "go", o: ["have", "get"], kind: "Which verb?" },
+    { t: "gap", q: "___ Max have dinner at 8? Yes, he does.", a: "Does", o: ["Do", "Is"], kind: "Question" },
+    { t: "clock", h: 22, m: 0, q: "Max goes to bed at…", a: "ten o’clock", o: ["half past ten", "twelve o’clock"] },
+    { t: "gap", q: "Max is ___ tired at night.", a: "usually", o: ["usual", "use"], kind: "How often?" },
+    { t: "order", q: "Put Max’s evening in order.", items: [["🍝", "have dinner"], ["🛁", "have a bath"], ["📖", "read a book"], ["🛏️", "go to bed"]] },
+  ] },
+  ] },
+  hard: { name: "Hard", e: "🔴", desc: "Write the verbs, tricky times and 4 answers to choose from.", worlds: [
+    { id: "morning", name: "Morning", e: "🌅", qs: [
+      { t: "order", q: "Put Max’s morning in order.", items: [["⏰", "wake up"], ["🛏️", "get up"], ["🚿", "have a shower"], ["👕", "get dressed"], ["🥣", "have breakfast"]] },
+      { t: "type", q: "Max ___ (wash) his face.", a: ["washes"], kind: "Write the verb" },
+      { t: "clock", h: 7, m: 20, q: "Max gets dressed at…", a: "twenty past seven", o: ["twenty to seven", "quarter past seven", "twenty to eight"] },
+      { t: "gap", q: "Which sentence is correct?", a: "Max always has breakfast at home.", o: ["Max has always breakfast at home.", "Always Max has breakfast at home.", "Max has breakfast always at home."], kind: "Word order" },
+      { t: "type", q: "Max ___ (not / drink) coffee.", a: ["doesn't drink", "does not drink"], kind: "Negative" },
+    ] },
+    { id: "school", name: "School", e: "🏫", qs: [
+      { t: "type", q: "Max ___ (catch) the bus at 8:05.", a: ["catches"], kind: "Write the verb" },
+      { t: "clock", h: 13, m: 40, q: "Max has lunch at…", a: "twenty to two", o: ["twenty past one", "twenty to one", "quarter to two"] },
+      { t: "gap", q: "Does Max study French? — No, he ___.", a: "doesn’t", o: ["don’t", "isn’t", "doesn’t study"], kind: "Short answer" },
+      { t: "type", q: "Max ___ (study) science on Mondays.", a: ["studies"], kind: "Write the verb" },
+      { t: "gap", q: "Which sentence is correct?", a: "Max is never late for school.", o: ["Max never is late for school.", "Max is late never for school.", "Never Max is late for school."], kind: "Word order" },
+    ] },
+    { id: "afternoon", name: "Afternoon", e: "⚽", qs: [
+      { t: "type", q: "Max ___ (do) his homework at five.", a: ["does"], kind: "Write the verb" },
+      { t: "clock", h: 16, m: 55, q: "Max finishes his homework at…", a: "five to five", o: ["five past five", "five to six", "five past four"] },
+      { t: "gap", q: "How often ___ Max play football? — Twice a week.", a: "does", o: ["do", "is", "has"], kind: "Question" },
+      { t: "type", q: "Max’s sisters ___ (watch) TV every day.", a: ["watch"], kind: "Careful!" },
+      { t: "order", q: "Put Max’s afternoon in order.", items: [["🏠", "get home"], ["🍪", "have a snack"], ["📝", "do homework"], ["⚽", "play football"], ["🚿", "have a shower"]] },
+    ] },
+    { id: "evening", name: "Evening", e: "🌙", qs: [
+      { t: "type", q: "Max ___ (have) dinner at eight.", a: ["has"], kind: "Write the verb" },
+      { t: "clock", h: 22, m: 25, q: "Max goes to sleep at…", a: "twenty-five past ten", o: ["twenty-five to ten", "twenty-five past eleven", "twenty past ten"] },
+      { t: "gap", q: "Which question is correct?", a: "What time does Max go to bed?", o: ["What time Max goes to bed?", "What time does Max goes to bed?", "What time do Max go to bed?"], kind: "Question" },
+      { t: "type", q: "Max ___ (not / go) to bed late.", a: ["doesn't go", "does not go"], kind: "Negative" },
+      { t: "order", q: "Put Max’s evening in order.", items: [["🍝", "have dinner"], ["🛁", "have a bath"], ["🪥", "brush his teeth"], ["📖", "read a book"], ["😴", "go to sleep"]] },
+    ] },
+  ] },
+};
+/* Max tells his routine: the clue for every ordering challenge */
+const ORDER_TEXT = {
+  "easy-morning": "I wake up at 7:00. Then I have a shower. After that, I have breakfast.",
+  "easy-afternoon": "I have lunch at 2:00. Then I do my homework. At 5:00, I play football.",
+  "easy-evening": "I have dinner at 8:00. Then I have a bath. At 9:30, I go to bed.",
+  "medium-morning": "First, I wake up. Then I have a shower and I get dressed. Finally, I have breakfast.",
+  "medium-afternoon": "First, I have lunch at school. Then I go home and I do my homework. Finally, I play football.",
+  "medium-evening": "First, I have dinner. Then I have a bath. After that, I read a book. Finally, I go to bed.",
+  "hard-morning": "My alarm rings at 7:00 and I wake up, but I get up ten minutes later. I have a shower before I get dressed. I have breakfast at the end, at 7:40.",
+  "hard-afternoon": "When I get home, I have a snack. I play football after I do my homework. I have a shower after football.",
+  "hard-evening": "After dinner, I have a bath and then I brush my teeth. I always read a book before I go to sleep.",
+};
+const ORDER_TIMES = { "easy-morning": ["7:00", "7:15", "7:30"], "easy-afternoon": ["2:00", "3:00", "5:00"], "easy-evening": ["8:00", "8:45", "9:30"] };
+Object.entries(LEVELS).forEach(([l, L]) => L.worlds.forEach(w => w.qs.forEach(q => { if (q.t === "order") { q.text = ORDER_TEXT[l + "-" + w.id]; q.times = ORDER_TIMES[l + "-" + w.id]; } })));
+const SEQ = /\b(First|Then|then|After that|Finally|Later|before|after|After|When|at the end|ten minutes later|At \d{1,2}:\d\d|at \d{1,2}:\d\d)\b/g;
+let WORLDS = LEVELS.medium.worlds;
+const maxStars = () => WORLDS.reduce((s, w) => s + w.qs.length * 3, 0);
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+const G = { view: "level", level: null, w: 0, i: 0, all: { easy: {}, medium: {}, hard: {} }, stars: {}, streak: 0, best: 0, tries: 0, opts: null, ord: null };
+function setLevel(l) { G.level = l; WORLDS = LEVELS[l].worlds; G.stars = G.all[l]; WORLDS.forEach(w => { if (!G.stars[w.id]) G.stars[w.id] = []; }); G.streak = 0; }
+const mainEl = document.getElementById("main");
+const total = () => Object.values(G.stars).flat().reduce((s, x) => s + (x || 0), 0);
+const worldDone = w => G.stars[w.id].length === w.qs.length && G.stars[w.id].every(x => x !== undefined);
+const unlocked = k => k === 0 || worldDone(WORLDS[k - 1]);
+function hud() {
+  document.getElementById("sStars").textContent = "⭐ " + total();
+  document.getElementById("sStreak").textContent = "🔥 " + G.streak;
+}
+function starStr(n, max) { return "★".repeat(n) + "☆".repeat(Math.max(0, max - n)); }
+
+function render() { hud(); ({ level: rLevel, map: rMap, play: rPlay, end: rEnd })[G.view](); }
+
+/* level choice */
+function rLevel() {
+  mainEl.innerHTML = `<div class="panel">
+    <div class="intro"><span class="av" aria-hidden="true">🧒</span><p>This is <b>Max</b>. Help him through his day! First, choose your level.</p></div>
+    <div class="levels">${Object.entries(LEVELS).map(([k, L]) => {
+      const got = Object.values(G.all[k]).flat().reduce((s, x) => s + (x || 0), 0);
+      return `<button type="button" class="lvl lvl-${k}" data-l="${k}"><span class="e" aria-hidden="true">${L.e}</span><b>${L.name}</b><span class="d">${L.desc}</span>${got ? `<span class="got">⭐ ${got}</span>` : ""}</button>`;
+    }).join("")}</div></div>`;
+  mainEl.querySelectorAll(".lvl").forEach(b => b.addEventListener("click", () => { setLevel(b.dataset.l); G.view = "map"; render(); }));
+}
+
+/* map */
+function rMap() {
+  const nextK = WORLDS.findIndex(w => !worldDone(w));
+  mainEl.innerHTML = `<div class="panel">
+    <div class="intro"><span class="av" aria-hidden="true">🧒</span><p>Help Max through his day! Each world has ${Math.min(...WORLDS.map(w => w.qs.length))}–${Math.max(...WORLDS.map(w => w.qs.length))} challenges. Get ⭐⭐⭐ when you are right the first time.</p><span class="lvbadge lvl-${G.level}">${LEVELS[G.level].e} ${LEVELS[G.level].name}</span></div>
+    <div class="map">${WORLDS.map((w, k) => {
+      const got = G.stars[w.id].reduce((s, x) => s + (x || 0), 0), lock = !unlocked(k);
+      return `<button type="button" class="node ${worldDone(w) ? "done" : k === nextK ? "next" : ""}" data-k="${k}" ${lock ? "disabled" : ""}><span class="e" aria-hidden="true">${w.e}</span><b>${w.name}</b><small>${w.qs.length} challenges</small><span class="stars">${worldDone(w) ? got + " ★" : ""}</span>${lock ? '<span class="lock">🔒 Finish the last world first</span>' : ""}</button>`;
+    }).join("")}</div>
+    <div class="foot"><button class="btn" type="button" id="chg">Change level</button>${nextK === -1 ? '<button class="btn main" type="button" id="toEnd">See my results ⭐</button>' : `<button class="btn main" type="button" id="play">Play: ${WORLDS[nextK].name} →</button>`}</div></div>`;
+  mainEl.querySelectorAll(".node").forEach(b => b.addEventListener("click", () => startWorld(+b.dataset.k)));
+  document.getElementById("chg").addEventListener("click", () => { G.view = "level"; render(); });
+  const pl = document.getElementById("play"); if (pl) pl.addEventListener("click", () => startWorld(nextK));
+  const te = document.getElementById("toEnd"); if (te) te.addEventListener("click", () => { G.view = "end"; render(); });
+}
+function startWorld(k) { G.view = "play"; G.w = k; G.i = 0; G.stars[WORLDS[k].id] = []; resetQ(); render(); window.scrollTo({ top: 0 }); }
+function resetQ() { G.tries = 0; G.opts = null; G.ord = null; }
+
+/* clock svg */
+function clockSvg(h, m) {
+  const ma = m / 60 * 360, ha = ((h % 12) + m / 60) / 12 * 360;
+  const ticks = Array.from({ length: 12 }, (_, k) => { const a = k / 12 * Math.PI * 2; return `<line x1="${50 + 40 * Math.sin(a)}" y1="${50 - 40 * Math.cos(a)}" x2="${50 + 45 * Math.sin(a)}" y2="${50 - 45 * Math.cos(a)}" stroke="currentColor" stroke-width="${k % 3 ? 1.5 : 3}"/>`; }).join("");
+  const nums = [12, 3, 6, 9].map((n, k) => { const a = k / 4 * Math.PI * 2; return `<text x="${50 + 33 * Math.sin(a)}" y="${50 - 33 * Math.cos(a) + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Nunito, sans-serif">${n}</text>`; }).join("");
+  return `<svg class="clock" viewBox="0 0 100 100" role="img" aria-label="A clock"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#1D2A47" stroke-width="3"/><g style="color:#1D2A47">${ticks}${nums}</g>
+    <line x1="50" y1="50" x2="${50 + 17 * Math.sin(ha * Math.PI / 180)}" y2="${50 - 17 * Math.cos(ha * Math.PI / 180)}" stroke="#2F5E9E" stroke-width="5" stroke-linecap="round"/>
+    <line x1="50" y1="50" x2="${50 + 27 * Math.sin(ma * Math.PI / 180)}" y2="${50 - 27 * Math.cos(ma * Math.PI / 180)}" stroke="#E0670E" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="4" fill="#1D2A47"/></svg>`;
+}
+
+/* play */
+function rPlay() {
+  const w = WORLDS[G.w], q = w.qs[G.i];
+  const head = `<div class="qhead"><span class="w"><span aria-hidden="true">${w.e}</span>${w.name} · ${G.i + 1} / ${w.qs.length}</span><span class="prog"><i style="width:${G.i / w.qs.length * 100}%"></i></span><button class="btn" type="button" id="toMap" style="padding:6px 14px;font-size:15px">🗺️ Map</button></div>`;
+  if (q.t === "order") return rOrder(w, q, head);
+  if (q.t === "type") return rType(w, q, head);
+  if (!G.opts) G.opts = shuffle([q.a, ...q.o]);
+  const kind = q.t === "pic" ? "Look and choose" : q.t === "clock" ? "What time is it?" : q.kind;
+  const qText = q.t === "gap" ? esc(q.q).replace("___", '<span class="gap" id="gp">&nbsp;</span>') : esc(q.q);
+  const scene = q.t === "pic" ? `<div class="scene"><span class="emo" aria-hidden="true">${q.e}</span></div>` : q.t === "clock" ? `<div class="scene">${clockSvg(q.h, q.m)}</div>` : "";
+  mainEl.innerHTML = `<div class="panel">${head}<p class="kind">${kind}</p><p class="q">${qText}</p>${scene}
+    <div class="opts">${G.opts.map(o => `<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="foot"><span class="earned" id="earned"></span><button class="btn main" type="button" id="nx" hidden>Next →</button></div></div>`;
+  wireCommon();
+  mainEl.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    const fb = document.getElementById("fb");
+    if (b.dataset.o === q.a) {
+      const st = G.tries === 0 ? 3 : G.tries === 1 ? 1 : 0;
+      award(st); b.classList.add("ok"); mainEl.querySelectorAll(".opt").forEach(x => x.disabled = true);
+      const gp = document.getElementById("gp"); if (gp) gp.textContent = q.a;
+      fb.className = "fb ok"; fb.textContent = st === 3 ? "Excellent! First try!" : "Correct!";
+      showStars(st);
+    } else {
+      G.tries++; G.streak = 0; hud(); b.classList.add("bad"); b.disabled = true;
+      fb.className = "fb bad"; fb.textContent = hint(q);
+    }
+  }));
+}
+function hint(q) {
+  if (q.t === "clock") return "Look again: the long orange hand shows the minutes.";
+  if (/-s|Spelling/.test(q.kind || "")) return "Remember: he / she + -s (-es after sh, ch; y → ies).";
+  if (q.kind === "Which verb?") return "Think: have lunch, have a shower, do homework, go to bed, get dressed.";
+  if (q.kind === "Negative" || q.kind === "Question" || q.kind === "Short answer") return "Remember: he / she → does / doesn’t + verb (no -s).";
+  if (q.kind === "Write the verb") return "Remember: he / she + -s. wash → washes, study → studies, have → has, do → does.";
+  if (q.kind === "Careful!") return "Careful! Who is it? Max’s sisters = they.";
+  if (q.kind === "Word order") return "Remember: the adverb goes before the main verb, but after be.";
+  if (q.kind === "How often?") return "Look again: always 100%, usually 90%… We need an adverb of frequency.";
+  return "Try again!";
+}
+function award(st) {
+  G.stars[WORLDS[G.w].id][G.i] = st;
+  if (st === 3) { G.streak++; G.best = Math.max(G.best, G.streak); } else G.streak = 0;
+  hud();
+}
+function showStars(st) {
+  const e = document.getElementById("earned"); e.textContent = starStr(st, 3); e.classList.add("pop");
+  const nx = document.getElementById("nx"); nx.hidden = false;
+  nx.textContent = G.i < WORLDS[G.w].qs.length - 1 ? "Next →" : "Finish the world →";
+}
+function wireCommon() {
+  document.getElementById("toMap").addEventListener("click", () => { G.view = "map"; render(); });
+  document.getElementById("nx").addEventListener("click", () => {
+    const w = WORLDS[G.w];
+    if (G.i < w.qs.length - 1) { G.i++; resetQ(); render(); }
+    else { G.view = "map"; render(); window.scrollTo({ top: 0 }); }
+  });
+}
+
+/* write the answer */
+const normA = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, " ").replace(/[.!?]$/, "").trim();
+function rType(w, q, head) {
+  mainEl.innerHTML = `<div class="panel">${head}<p class="kind">${q.kind}</p><p class="q">${esc(q.q).replace("___", '<span class="gap" id="gp">&nbsp;</span>')}</p>
+    <div class="typer"><input id="ty" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Write your answer"><button class="btn" type="button" id="tyc">Check</button></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="foot"><span class="earned" id="earned"></span><button class="btn main" type="button" id="nx" hidden>Next →</button></div></div>`;
+  wireCommon();
+  const inp = document.getElementById("ty"); inp.focus();
+  const check = () => {
+    const v = normA(inp.value), fb = document.getElementById("fb");
+    if (!v) { fb.className = "fb bad"; fb.textContent = "Write your answer first."; return; }
+    if (q.a.map(normA).includes(v)) {
+      const st = G.tries === 0 ? 3 : G.tries === 1 ? 1 : 0;
+      award(st); inp.disabled = true; document.getElementById("tyc").disabled = true;
+      document.getElementById("gp").textContent = q.a[0].replace("'", "’");
+      fb.className = "fb ok"; fb.textContent = st === 3 ? "Excellent! First try!" : "Correct!"; showStars(st);
+    } else {
+      G.tries++; G.streak = 0; hud(); fb.className = "fb bad";
+      fb.textContent = G.tries >= 2 ? `The answer is: ${q.a[0].replace("'", "’")}. Write it and press Check.` : hint(q);
+    }
+  };
+  document.getElementById("tyc").addEventListener("click", check);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(); } });
+}
+
+/* order challenge */
+function rOrder(w, q, head) {
+  if (!G.ord) G.ord = { placed: 0, mistakes: 0, pool: shuffle(q.items.map((_, k) => k)) };
+  const o = G.ord;
+  mainEl.innerHTML = `<div class="panel">${head}<p class="kind">Read and order</p><p class="q">${esc(q.q)}</p>
+    ${q.text ? `<div class="say"><span class="av" aria-hidden="true">🧒</span><p><b class="who">Max says:</b> “${esc(q.text).replace(SEQ, "<mark>$1</mark>")}”</p></div>` : ""}
+    <div class="slots">${q.items.map(([e, t], k) => `<div class="slot ${k < o.placed ? "f" : ""}"><span class="n">${k + 1}</span>${k < o.placed ? `<span class="e" aria-hidden="true">${e}</span>${t}` : ""}</div>`).join("")}</div>
+    <div class="cards">${o.pool.filter(k => k >= o.placed).map(k => `<button type="button" class="pc" data-k="${k}"><span class="e" aria-hidden="true">${q.items[k][0]}</span>${q.items[k][1]}${q.times ? `<span class="tm">${q.times[k]}</span>` : ""}</button>`).join("")}</div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="foot"><span class="earned" id="earned"></span><button class="btn main" type="button" id="nx" hidden>Next →</button></div></div>`;
+  wireCommon();
+  if (o.placed === q.items.length) { const st = G.stars[w.id][G.i]; document.getElementById("fb").className = "fb ok"; document.getElementById("fb").textContent = o.mistakes ? `Done! Mistakes: ${o.mistakes}` : "Perfect order!"; showStars(st); return; }
+  mainEl.querySelectorAll(".pc").forEach(b => b.addEventListener("click", () => {
+    if (+b.dataset.k === o.placed) {
+      o.placed++;
+      if (o.placed === q.items.length) award(o.mistakes === 0 ? 3 : o.mistakes <= 2 ? 2 : 1);
+      rOrder(w, q, head);
+    } else {
+      o.mistakes++; G.streak = 0; hud(); b.classList.remove("no"); void b.offsetWidth; b.classList.add("no");
+      const fb = document.getElementById("fb"); fb.className = "fb bad"; fb.textContent = o.placed === 0 ? "Not yet! Read what Max says: what does he do first?" : "Not yet! Read what Max says: what does he do next?";
+    }
+  }));
+}
+
+/* end */
+function summary() {
+  const nm = (document.getElementById("nm") || {}).value || "", cl = (document.getElementById("cls") || {}).value || "";
+  const lines = ["Routine Quest – Results", "Name: " + (nm.trim() || "No name"), "Class: " + (cl.trim() || "-"),
+    "Date: " + new Date().toLocaleDateString("en-GB") + " " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), "Level: " + LEVELS[G.level].name, "",
+    ...WORLDS.map(w => `${w.name}: ${G.stars[w.id].reduce((s, x) => s + (x || 0), 0)}/${w.qs.length * 3} stars`), "",
+    `TOTAL: ${total()}/${maxStars()} stars`, `Best streak: ${G.best}`];
+  return lines.join("\n");
+}
+function rEnd() {
+  const t = total(), pc = t / maxStars();
+  const medal = pc >= .9 ? ["🏆", "Routine champion!"] : pc >= .7 ? ["🥈", "Great job!"] : ["🥉", "Good work! Play again to get more stars."];
+  mainEl.innerHTML = `<div class="panel"><div class="big"><div class="e" aria-hidden="true">${medal[0]}</div><h2>${medal[1]}</h2><p><b>${t} / ${maxStars()}</b> stars · best streak 🔥 ${G.best}</p></div>
+    <table class="rt">${WORLDS.map(w => { const g = G.stars[w.id].reduce((s, x) => s + (x || 0), 0); return `<tr><td>${w.e} <b>${w.name}</b></td><td class="s">${starStr(Math.round(g / (w.qs.length * 3) * 5), 5)}</td><td class="n">${g}/${w.qs.length * 3}</td></tr>`; }).join("")}</table>
+    <div class="namef"><label for="nm">Name <input id="nm" type="text" autocomplete="off"></label><label for="cls">Class <input id="cls" type="text" autocomplete="off" placeholder="e.g. 1r A"></label></div>
+    <p>Copy your results and paste them in your Google Classroom assignment.</p>
+    <textarea class="restext" id="rt" readonly aria-label="Your results"></textarea>
+    <div class="foot"><span><button class="btn" type="button" id="again">Play again</button> <button class="btn" type="button" id="chg2">Change level</button></span><span><span class="copymsg" id="cm" aria-live="polite"></span> <button class="btn main" type="button" id="cpy">Copy my results</button></span></div></div>`;
+  const rt = document.getElementById("rt"); const upd = () => rt.value = summary(); upd();
+  ["nm", "cls"].forEach(id => document.getElementById(id).addEventListener("input", upd));
+  document.getElementById("cpy").addEventListener("click", () => {
+    const s = summary(), m = document.getElementById("cm"); rt.value = s;
+    const fb = () => { rt.focus(); rt.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} m.textContent = ok ? "Copied!" : "Select and copy (Ctrl+C)."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(() => { m.textContent = "Copied!"; }, fb); else fb();
+  });
+  document.getElementById("again").addEventListener("click", () => { WORLDS.forEach(w => G.stars[w.id] = []); G.streak = 0; G.best = 0; G.view = "map"; render(); });
+  document.getElementById("chg2").addEventListener("click", () => { G.view = "level"; render(); });
+}
+
+render();
+</script>
+
+</body></html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Have Got and Has Got</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&amp;display=swap">
+<style>*,*::before,*::after{margin:0;box-sizing:border-box}</style>
+<style></style>
+<style>
+html,body{margin:0;height:100%;background:#0E2A23;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute!important;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none!important;overflow:hidden}
+#stage>section.on{display:flex!important}
+#stage aside{display:none}
+x-icon{display:inline-flex;width:1em;height:1em;color:inherit;flex:none}
+x-icon svg{width:100%;height:100%}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,42,35,.82);color:#E9F7F1;
+ font:600 14px 'Atkinson Hyperlegible',Arial,sans-serif;border-radius:999px;padding:6px 10px;opacity:0;transition:opacity .25s;z-index:10}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{background:#E9F7F1;color:#0E2A23;border:0;border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #FFC93C}
+#notes{position:fixed;right:16px;top:16px;width:min(440px,40vw);max-height:70vh;overflow:auto;background:#FBFDFC;color:#0E2A23;border:3px solid #0E2A23;
+ border-radius:14px;padding:16px 18px;font:16px/1.45 'Atkinson Hyperlegible',Arial,sans-serif;display:none;z-index:11;box-shadow:0 6px 0 #0E2A23}
+#notes.on{display:block}
+#notes b{display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Have Got and Has Got">
+<section id="cover" data-transition="fade" style="background:#1D2A47;color:#FFF8EE;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:row;align-items:center;gap:80px">
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<p style="font-size:32px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:#F5A04A">English · 1 ESO · Grammar</p>
+<h1 style="font-family:'Fredoka', Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.05;color:#FFF8EE">Have got and has got</h1>
+<p style="font-size:44px;color:#C9D6EA">Describing people</p>
+<div style="display:flex;flex-direction:row;gap:16px">
+<p style="font-size:32px;font-weight:800;color:#141B2E;background:#F5A04A;padding:14px 32px;border-radius:999px">She’s got long red hair!</p>
+</div>
+</div>
+<div style="width:760px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div style="background:#FFF8EE;border-radius:32px;padding:20px;display:flex;align-items:center;justify-content:center"><img src="img/867c95d6f4.png" alt="Holly, a girl with long curly red hair" style="width:320px;height:320px;object-fit:contain"></div>
+<div style="background:#FFF8EE;border-radius:32px;padding:20px;display:flex;align-items:center;justify-content:center"><img src="img/b51d617848.png" alt="Harry, a man with grey hair and a beard" style="width:320px;height:320px;object-fit:contain"></div>
+<div style="background:#FFF8EE;border-radius:32px;padding:20px;display:flex;align-items:center;justify-content:center"><img src="img/a109272f94.png" alt="Lucy, a girl with blonde hair and glasses" style="width:320px;height:320px;object-fit:contain"></div>
+<div style="background:#FFF8EE;border-radius:32px;padding:20px;display:flex;align-items:center;justify-content:center"><img src="img/5a7330964b.png" alt="Tom, a boy with short black hair and freckles" style="width:320px;height:320px;object-fit:contain"></div>
+</div>
+<aside>Grammar presentation for 1 ESO: have got / has got to describe people. Colour code in the whole deck: blue = have got (I, you, we, they); orange = has got (he, she, it).</aside>
+</section>
+
+<section id="uses" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Introduction</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">What is have got for?</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:40px;align-items:stretch">
+<div style="width:420px;background:#FFFFFF;border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px">
+<img src="img/a109272f94.png" alt="Lucy, a girl with long wavy blonde hair, glasses and blue eyes" style="width:360px;height:360px;object-fit:contain">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">Lucy</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div style="background:#FFFFFF;border-left:12px solid #E0670E;border-radius:16px;padding:28px 36px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:36px">Lucy <b style="color:#B34E0A">has got</b> long wavy blonde <b>hair</b>.</p>
+<p style="font-size:36px">She <b style="color:#B34E0A">has got</b> blue <b>eyes</b>.</p>
+<p style="font-size:36px">She <b style="color:#B34E0A">has got</b> <b>glasses</b>.</p>
+</div>
+<p style="font-size:36px;color:#4A5568">We use <b style="color:#1D2A47">have got</b> to talk about things a person <b style="color:#1D2A47">has</b>: hair, eyes, glasses, freckles, a beard, a moustache…</p>
+<div style="display:flex;flex-direction:row;gap:12px;flex-wrap:wrap">
+<p style="font-size:32px;font-weight:800;background:#FFFFFF;border:3px solid #E0670E;border-radius:999px;padding:8px 24px">hair</p>
+<p style="font-size:32px;font-weight:800;background:#FFFFFF;border:3px solid #E0670E;border-radius:999px;padding:8px 24px">eyes</p>
+<p style="font-size:32px;font-weight:800;background:#FFFFFF;border:3px solid #E0670E;border-radius:999px;padding:8px 24px">glasses</p>
+<p style="font-size:32px;font-weight:800;background:#FFFFFF;border:3px solid #E0670E;border-radius:999px;padding:8px 24px">freckles</p>
+<p style="font-size:32px;font-weight:800;background:#FFFFFF;border:3px solid #E0670E;border-radius:999px;padding:8px 24px">a beard</p>
+<p style="font-size:32px;font-weight:800;background:#FFFFFF;border:3px solid #E0670E;border-radius:999px;padding:8px 24px">a moustache</p>
+</div>
+</div>
+</div>
+<aside>Elicit first: “What does Lucy look like?” Write the students’ ideas on the board, then show the three sentences. Point out that hair is always singular in English: long hair, never long hairs.</aside>
+</section>
+
+<section id="affirm" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Grammar 1</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Affirmative</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border-top:12px solid #2F5E9E;border-radius:24px;padding:36px">
+<p style="font-size:32px;font-weight:800;color:#4A5568">I · You · We · They</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#2F5E9E">have got</p>
+<p style="font-size:32px;color:#4A5568">Short form: <b style="color:#2F5E9E">’ve got</b></p>
+<p style="font-size:36px">I <b style="color:#2F5E9E">have got</b> brown eyes.</p>
+<p style="font-size:36px">They<b style="color:#2F5E9E">’ve got</b> curly hair.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border-top:12px solid #E0670E;border-radius:24px;padding:36px">
+<p style="font-size:32px;font-weight:800;color:#4A5568">He · She · It</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;color:#B34E0A">has got</p>
+<p style="font-size:32px;color:#4A5568">Short form: <b style="color:#B34E0A">’s got</b></p>
+<p style="font-size:36px">She <b style="color:#B34E0A">has got</b> long hair.</p>
+<p style="font-size:36px">He<b style="color:#B34E0A">’s got</b> a beard.</p>
+</div>
+</div>
+<p style="font-size:32px;color:#4A5568">Colour code: <b style="color:#2F5E9E">blue = have</b> (I, you, we, they) · <b style="color:#B34E0A">orange = has</b> (he, she, it)</p>
+<aside>Drill quickly: say a subject (I, my sister, my friends, Mr Smith, we…) and students answer “have” or “has”. Remind them: he, she and it take has, like the -s in the present simple.</aside>
+</section>
+
+<section id="negative" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Grammar 2</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Negative</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px;align-items:stretch">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border-top:12px solid #2F5E9E;border-radius:24px;padding:36px">
+<p style="font-size:32px;font-weight:800;color:#4A5568">I · You · We · They</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:64px;font-weight:600;color:#2F5E9E">haven’t got</p>
+<p style="font-size:32px;color:#4A5568">= have not got</p>
+<p style="font-size:36px">I <b style="color:#2F5E9E">haven’t got</b> glasses.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border-top:12px solid #E0670E;border-radius:24px;padding:36px">
+<p style="font-size:32px;font-weight:800;color:#4A5568">He · She · It</p>
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:64px;font-weight:600;color:#B34E0A">hasn’t got</p>
+<p style="font-size:32px;color:#4A5568">= has not got</p>
+<p style="font-size:36px">Tom <b style="color:#B34E0A">hasn’t got</b> glasses.</p>
+</div>
+<div style="width:340px;background:#FFFFFF;border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+<img src="img/5a7330964b.png" alt="Tom, a boy with short black hair, freckles and no glasses" style="width:300px;height:300px;object-fit:contain">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">Tom</p>
+</div>
+</div>
+<p style="font-size:32px;color:#4A5568">Tom <b style="color:#B34E0A">has got</b> freckles, but he <b style="color:#B34E0A">hasn’t got</b> long hair.</p>
+<aside>Ask students to say true negative sentences about Tom: He hasn’t got glasses / a beard / long hair / blonde hair. Then about themselves: I haven’t got…</aside>
+</section>
+
+<section id="questions" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Grammar 3</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Questions and short answers</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#FFFFFF;border-top:12px solid #2F5E9E;border-radius:24px;padding:36px">
+<p style="font-size:44px;font-weight:800"><b style="color:#2F5E9E">Have</b> you <b style="color:#2F5E9E">got</b> freckles?</p>
+<div style="display:flex;flex-direction:row;gap:16px;flex-wrap:wrap">
+<p style="font-size:36px;font-weight:800;background:#EAF2FB;border-radius:16px;padding:12px 24px">Yes, I <span style="color:#2F5E9E">have</span>.</p>
+<p style="font-size:36px;font-weight:800;background:#EAF2FB;border-radius:16px;padding:12px 24px">No, I <span style="color:#2F5E9E">haven’t</span>.</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#FFFFFF;border-top:12px solid #E0670E;border-radius:24px;padding:36px">
+<p style="font-size:44px;font-weight:800"><b style="color:#B34E0A">Has</b> she <b style="color:#B34E0A">got</b> red hair?</p>
+<div style="display:flex;flex-direction:row;gap:16px;flex-wrap:wrap">
+<p style="font-size:36px;font-weight:800;background:#FDEBDD;border-radius:16px;padding:12px 24px">Yes, she <span style="color:#B34E0A">has</span>.</p>
+<p style="font-size:36px;font-weight:800;background:#FDEBDD;border-radius:16px;padding:12px 24px">No, she <span style="color:#B34E0A">hasn’t</span>.</p>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px;align-items:center;background:#1D2A47;border-radius:24px;padding:32px 40px">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#F5A04A">Remember</p>
+<p style="font-size:36px;color:#FFF8EE">Have / Has goes <b>first</b>. No <b>got</b> in short answers: <b>Yes, she has.</b></p>
+</div>
+<aside>Common error: “Yes, she has got.” Short answers stop at have / has. Practise in a chain: student A asks student B “Have you got…?”, B answers and asks C.</aside>
+</section>
+
+<section id="watchout" data-transition="fade" style="background:#EAF2FB;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Watch out!</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Common mistakes</h2>
+</div>
+<table style="font-family:'Nunito', Verdana, sans-serif;font-size:34px;color:#1D2A47;background:#FFFFFF;border-radius:24px">
+<tr style="background:#1D2A47"><th style="width:50%;color:#FFF8EE">Wrong</th><th style="width:50%;color:#FFF8EE">Right</th></tr>
+<tr><td style="color:#B34E0A">He have got blue eyes.</td><td>He <b>has got</b> blue eyes.</td></tr>
+<tr><td style="color:#B34E0A">Yes, she has got.</td><td>Yes, she <b>has</b>.</td></tr>
+<tr><td style="color:#B34E0A">She has got long hairs.</td><td>She has got long <b>hair</b>.</td></tr>
+<tr><td style="color:#B34E0A">Do you have got glasses?</td><td><b>Have</b> you <b>got</b> glasses?</td></tr>
+<tr><td style="color:#B34E0A">I have got 13 years.</td><td>I <b>am</b> 13 (years old).</td></tr>
+<tr><td style="color:#B34E0A">She has got tall.</td><td>She <b>is</b> tall.</td></tr>
+</table>
+<aside>Show only the left column first and ask students to correct each sentence. The last two: age, height and build go with be, not have got (in Catalan we say “tinc 13 anys”, in English “I am 13”).</aside>
+</section>
+
+<section id="practice" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Practice 1</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Have or has?</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;background:#FFFFFF;border-radius:24px;padding:40px 48px">
+<p style="font-size:36px"><b>1</b>  Lucy ______ got glasses.</p>
+<p style="font-size:36px"><b>5</b>  ______ you got freckles?</p>
+<p style="font-size:36px"><b>2</b>  I ______ got brown eyes.</p>
+<p style="font-size:36px"><b>6</b>  Tom ______n’t got glasses.</p>
+<p style="font-size:36px"><b>3</b>  My cousins ______ got curly hair.</p>
+<p style="font-size:36px"><b>7</b>  We ______ got blue eyes.</p>
+<p style="font-size:36px"><b>4</b>  Harry ______ got a beard.</p>
+<p style="font-size:36px"><b>8</b>  ______ Holly got red hair? Yes, she ______.</p>
+</div>
+<p style="font-size:32px;color:#4A5568">Write the answers in your notebook. Then check with your partner.</p>
+<aside>Answers on the next slide: 1 has, 2 have, 3 have, 4 has, 5 Have, 6 has, 7 have, 8 Has / has.</aside>
+</section>
+
+<section id="answers" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Practice 1 · Answers</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Have or has?</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;background:#FFFFFF;border-radius:24px;padding:40px 48px">
+<p style="font-size:36px"><b>1</b>  Lucy <b style="color:#B34E0A">has</b> got glasses.</p>
+<p style="font-size:36px"><b>5</b>  <b style="color:#2F5E9E">Have</b> you got freckles?</p>
+<p style="font-size:36px"><b>2</b>  I <b style="color:#2F5E9E">have</b> got brown eyes.</p>
+<p style="font-size:36px"><b>6</b>  Tom <b style="color:#B34E0A">has</b>n’t got glasses.</p>
+<p style="font-size:36px"><b>3</b>  My cousins <b style="color:#2F5E9E">have</b> got curly hair.</p>
+<p style="font-size:36px"><b>7</b>  We <b style="color:#2F5E9E">have</b> got blue eyes.</p>
+<p style="font-size:36px"><b>4</b>  Harry <b style="color:#B34E0A">has</b> got a beard.</p>
+<p style="font-size:36px"><b>8</b>  <b style="color:#B34E0A">Has</b> Holly got red hair? Yes, she <b style="color:#B34E0A">has</b>.</p>
+</div>
+<p style="font-size:32px;color:#4A5568"><b style="color:#2F5E9E">blue = have</b> (I, you, we, they, my cousins) · <b style="color:#B34E0A">orange = has</b> (he, she, Lucy, Tom…)</p>
+<aside>Ask why 3 is have: “my cousins” = they. Ask why 8 has no got at the end: it is a short answer.</aside>
+</section>
+
+<section id="describe" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Practice 2</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">What do they look like?</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:#FFFFFF;border-radius:24px;padding:24px">
+<img src="img/867c95d6f4.png" alt="Holly, a girl with long curly red hair and green eyes" style="width:300px;height:300px;object-fit:contain">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">Holly</p>
+<p style="font-size:32px;text-align:center">She <b style="color:#B34E0A">has got</b> long curly red hair.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:#FFFFFF;border-radius:24px;padding:24px">
+<img src="img/6d284d102e.png" alt="Jack, a boy with short brown hair, glasses and brown eyes" style="width:300px;height:300px;object-fit:contain">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">Jack</p>
+<p style="font-size:32px;text-align:center;color:#4A5568">He ______ …</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:#FFFFFF;border-radius:24px;padding:24px">
+<img src="img/b51d617848.png" alt="Harry, a man with short grey hair, a beard, a moustache and blue eyes" style="width:300px;height:300px;object-fit:contain">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600">Harry</p>
+<p style="font-size:32px;text-align:center;color:#4A5568">He ______ …</p>
+</div>
+</div>
+<p style="font-size:32px;color:#4A5568">Say two sentences about each person: one with <b style="color:#B34E0A">has got</b> and one with <b style="color:#B34E0A">hasn’t got</b>.</p>
+<aside>Model answers. Holly: She has got long curly red hair and green eyes. She hasn’t got glasses. Jack: He has got short brown hair, brown eyes and glasses. He hasn’t got freckles. Harry: He has got short grey hair, a beard, a moustache and blue eyes. He hasn’t got long hair.</aside>
+</section>
+
+<section id="guesswho" data-transition="fade" style="background:#1D2A47;color:#FFF8EE;font-family:'Nunito', Verdana, sans-serif;padding:96px 128px;display:flex;flex-direction:row;gap:56px;align-items:center">
+<div style="width:560px;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#F5A04A">Game</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:96px;font-weight:600;line-height:1.05;color:#FFF8EE">Guess who!</h2>
+<p style="font-size:32px;color:#C9D6EA">Your partner chooses a person. Ask yes / no questions to find out who it is.</p>
+<p style="font-size:36px;font-weight:800;background:#FFF8EE;color:#1D2A47;border-radius:20px;padding:16px 24px"><span style="color:#B34E0A">Has</span> she <span style="color:#B34E0A">got</span> glasses?</p>
+<p style="font-size:36px;font-weight:800;background:#F5A04A;color:#141B2E;border-radius:20px;padding:16px 24px">No, she <span style="color:#141B2E">hasn’t</span>.</p>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
+<div style="background:#FFF8EE;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:4px"><img src="img/a109272f94.png" alt="Lucy" style="width:260px;height:260px;object-fit:contain"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:36px;font-weight:600;color:#1D2A47">Lucy</p></div>
+<div style="background:#FFF8EE;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:4px"><img src="img/5a7330964b.png" alt="Tom" style="width:260px;height:260px;object-fit:contain"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:36px;font-weight:600;color:#1D2A47">Tom</p></div>
+<div style="background:#FFF8EE;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:4px"><img src="img/867c95d6f4.png" alt="Holly" style="width:260px;height:260px;object-fit:contain"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:36px;font-weight:600;color:#1D2A47">Holly</p></div>
+<div style="background:#FFF8EE;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:4px"><img src="img/6d284d102e.png" alt="Jack" style="width:260px;height:260px;object-fit:contain"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:36px;font-weight:600;color:#1D2A47">Jack</p></div>
+<div style="background:#FFF8EE;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:4px"><img src="img/7bf91f055f.png" alt="Sophie" style="width:260px;height:260px;object-fit:contain"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:36px;font-weight:600;color:#1D2A47">Sophie</p></div>
+<div style="background:#FFF8EE;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:4px"><img src="img/b51d617848.png" alt="Harry" style="width:260px;height:260px;object-fit:contain"><p style="font-family:'Fredoka', Verdana, sans-serif;font-size:36px;font-weight:600;color:#1D2A47">Harry</p></div>
+</div>
+<aside>Play once with the whole class (you choose the person), then in pairs. Useful questions: Has he/she got glasses / freckles / a beard / long hair / curly hair / red hair / blue eyes? Is it a boy or a girl? Answers: Lucy – long wavy blonde hair, glasses, blue eyes. Tom – short black hair, freckles, brown eyes. Holly – long curly red hair, green eyes. Jack – short brown hair, glasses, brown eyes. Sophie – black hair in a ponytail, freckles, brown eyes. Harry – short grey hair, beard, moustache, blue eyes.</aside>
+</section>
+
+<section id="speak" data-transition="fade" style="background:#FFF8EE;color:#1D2A47;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#B34E0A">Speaking · Pairs</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#1D2A47">Me and my partner</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border-top:12px solid #2F5E9E;border-radius:24px;padding:36px">
+<h3 style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#2F5E9E">1 · Ask</h3>
+<p style="font-size:36px"><b style="color:#2F5E9E">Have</b> you <b style="color:#2F5E9E">got</b> brown eyes?</p>
+<p style="font-size:36px"><b style="color:#2F5E9E">Have</b> you <b style="color:#2F5E9E">got</b> glasses?</p>
+<p style="font-size:36px"><b style="color:#2F5E9E">Have</b> you <b style="color:#2F5E9E">got</b> a brother or a sister?</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border-top:12px solid #E0670E;border-radius:24px;padding:36px">
+<h3 style="font-family:'Fredoka', Verdana, sans-serif;font-size:44px;font-weight:600;color:#B34E0A">2 · Tell the class</h3>
+<p style="font-size:36px">I<b style="color:#2F5E9E">’ve got</b> ______ hair and ______ eyes.</p>
+<p style="font-size:36px">My partner <b style="color:#B34E0A">has got</b> ______ .</p>
+<p style="font-size:36px">He / She <b style="color:#B34E0A">hasn’t got</b> ______ .</p>
+</div>
+</div>
+<aside>Give pairs three minutes to ask and answer. Then ask some students to describe their partner to the class. Remind them: I → have got, my partner → has got.</aside>
+</section>
+
+<section id="exit" data-transition="fade" style="background:#1D2A47;color:#FFF8EE;font-family:'Nunito', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px;justify-content:center">
+<p style="font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#F5A04A">Exit ticket</p>
+<h2 style="font-family:'Fredoka', Verdana, sans-serif;font-size:96px;font-weight:600;line-height:1.05;color:#FFF8EE">Write three sentences</h2>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;background:#FFF8EE;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#2F5E9E">1</p>
+<p style="font-size:36px;color:#1D2A47">About <b>you</b>: I’ve got…</p>
+</div>
+<div style="flex:1;background:#FFF8EE;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">2</p>
+<p style="font-size:36px;color:#1D2A47">About <b>a friend</b>: He / She has got…</p>
+</div>
+<div style="flex:1;background:#FFF8EE;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'Fredoka', Verdana, sans-serif;font-size:56px;font-weight:600;color:#B34E0A">3</p>
+<p style="font-size:36px;color:#1D2A47">A <b>negative</b>: … hasn’t got …</p>
+</div>
+</div>
+<aside>Collect the sentences at the door. Check: have / has with the right subject, adjective order for hair (length, type, colour) and hair in the singular.</aside>
+</section>
+
+</main>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<nav id="bar" aria-label="Slide controls"><button id="bp" aria-label="Previous">◀</button><span id="cnt">1</span><button id="bn" aria-label="Next">▶</button><button id="bnotes">Notes (N)</button><button id="bfs">Full screen (F)</button></nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),S=[...stage.children],cnt=document.getElementById('cnt'),notes=document.getElementById('notes');
+let i=0;
+function frags(s){return [...s.querySelectorAll('.fragment')].map((f,k)=>({f,k,ix:f.dataset.fragmentIndex!==undefined?+f.dataset.fragmentIndex:null}))
+  .sort((a,b)=>((a.ix??a.k)-(b.ix??b.k))||a.k-b.k).map(o=>o.f)}
+function groups(s){const g=[];let last=null;frags(s).forEach(f=>{const ix=f.dataset.fragmentIndex;if(ix!==undefined&&ix===last&&g.length)g[g.length-1].push(f);else g.push([f]);last=ix});return g}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n,all){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  groups(s).forEach(g=>g.forEach(f=>{f.classList.toggle('visible',!!all);f.classList.remove('current-fragment')}));
+  s.classList.add('on');cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
+  const a=s.querySelector('aside');notes.innerHTML='<b>Notes · slide '+(i+1)+'</b>'+(a?a.innerHTML:'—')}
+function next(){const g=groups(S[i]),h=g.find(x=>!x[0].classList.contains('visible'));
+  if(h){S[i].querySelectorAll('.current-fragment').forEach(f=>f.classList.remove('current-fragment'));h.forEach(f=>f.classList.add('visible','current-fragment'))}
+  else if(i<S.length-1)show(i+1,false)}
+function prev(){const g=groups(S[i]).filter(x=>x[0].classList.contains('visible'));
+  if(g.length){g[g.length-1].forEach(f=>f.classList.remove('visible','current-fragment'))}else if(i>0)show(i-1,true)}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))if(e.key===' '||e.key==='Enter')return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1,true);
+  else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+stage.addEventListener('click',e=>{if(e.clientX<innerWidth/3)prev();else next()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null});
+document.getElementById('bp').onclick=prev;document.getElementById('bn').onclick=next;
+document.getElementById('bnotes').onclick=()=>notes.classList.toggle('on');
+document.getElementById('bfs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('resize',fit);fit();const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>

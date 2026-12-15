@@ -1,0 +1,367 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Create Your Own Superhero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* Layout: comic-book workbook in four stages (A design · B questions · C write · share), same look as the printed worksheet.
+   Deliberately single-theme: a printed comic page. */
+:root {
+  --paper: #FFF6EA; --panel: #FFFFFF; --ink: #1B2033; --muted: #4E5873; --line: #D8DCE6;
+  --red: #D62839; --red-soft: #FBE3E5; --yellow: #F6C344; --yellow-soft: #FFF0B8; --blue: #2B5C9E; --blue-soft: #E3ECF8;
+  --ok: #24744A; --ok-soft: #E1F2E7;
+  --display: "Bangers", "Impact", "Arial Black", sans-serif; --body: "Nunito", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; }
+button, input, textarea, select { font-family: inherit; color: var(--ink); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding-block: 0 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* hero banner: halftone sunburst + skyline */
+.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 18px); position: relative; overflow: hidden;
+  background: radial-gradient(circle, rgba(214,40,57,.18) 1.4px, transparent 1.6px) 0 0/12px 12px, repeating-conic-gradient(from 0deg at 50% 70%, #F6C344 0 8deg, #F9D26C 8deg 16deg); border-bottom: 4px solid var(--ink); }
+.hero .in { max-width: 1000px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: 64px; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.kicker { font-weight: 900; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; background: var(--ink); color: var(--yellow); padding: 5px 12px; border-radius: 999px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(42px, 9vw, 84px); line-height: .95; margin: 12px 0 6px; letter-spacing: .02em; color: var(--red);
+  -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--ink); transform: rotate(-2deg); text-wrap: balance; }
+.hero p.lede { font-weight: 800; margin: 6px 0 0; max-width: 46ch; background: var(--panel); border: 3px solid var(--ink); border-radius: 14px; padding: 8px 14px; box-shadow: 4px 4px 0 var(--ink); }
+.skyline { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; z-index: 0; }
+
+/* stepper */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+.step { position: relative; background: var(--panel); border: 3px solid var(--ink); border-radius: 14px; padding: 10px 12px 10px 50px; text-align: left; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); min-width: 0; }
+.step .badge { position: absolute; left: 10px; top: 50%; transform: translateY(-50%) rotate(-8deg); width: 32px; height: 32px; display: grid; place-items: center; font-family: var(--display); font-size: 20px; color: #fff; background: var(--red); border: 2.5px solid var(--ink);
+  clip-path: polygon(50% 0, 61% 28%, 86% 14%, 76% 40%, 100% 50%, 74% 61%, 87% 87%, 60% 75%, 50% 100%, 39% 74%, 13% 87%, 26% 60%, 0 50%, 27% 39%, 14% 13%, 40% 27%); }
+.step b { display: block; font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: .03em; line-height: 1; }
+.step small { display: block; font-weight: 800; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.step[aria-current="step"] { background: var(--yellow-soft); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.step.done .badge { background: var(--ok); }
+
+/* panels */
+.panel { background: var(--panel); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 20px; margin-top: 22px; position: relative; }
+.ptitle { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; }
+.ptitle .burst { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-family: var(--display); font-size: 26px; color: #fff; background: var(--red); transform: rotate(-8deg);
+  clip-path: polygon(50% 0, 61% 28%, 86% 14%, 76% 40%, 100% 50%, 74% 61%, 87% 87%, 60% 75%, 50% 100%, 39% 74%, 13% 87%, 26% 60%, 0 50%, 27% 39%, 14% 13%, 40% 27%); }
+.ptitle h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 5vw, 38px); letter-spacing: .03em; margin: 0; line-height: 1; }
+.how { color: var(--muted); font-weight: 700; margin: 4px 0 16px; }
+.tag { display: inline-block; font-family: var(--display); font-weight: 400; letter-spacing: .05em; font-size: 18px; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 8px; padding: 2px 10px; }
+
+/* stage A: designer */
+.designer { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.stage { background: repeating-conic-gradient(from 0deg at 50% 60%, #FFF0B8 0 10deg, #FFE7A0 10deg 20deg); border: 3px solid var(--ink); border-radius: 16px; padding: 10px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); }
+.stage svg { width: 100%; height: auto; display: block; }
+.stage .nm { text-align: center; font-family: var(--display); font-size: 28px; letter-spacing: .04em; color: var(--red); -webkit-text-stroke: 1px var(--ink); paint-order: stroke fill; min-height: 34px; }
+.opts { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.opt-row h3 { margin: 0 0 6px; font-weight: 900; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.swatches, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--ink); cursor: pointer; padding: 0; position: relative; }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--panel), 0 0 0 6px var(--blue); }
+.sw.none { background: var(--panel); }
+.sw.none::after { content: ""; position: absolute; inset: 7px 15px; background: var(--red); transform: rotate(45deg); border-radius: 2px; }
+.chip { font-weight: 800; font-size: 15px; border: 2.5px solid var(--ink); background: var(--panel); border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+.chip:hover { background: var(--blue-soft); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+.chip small { font-weight: 700; color: var(--muted); }
+.chip[aria-pressed="true"] small { color: #FFE7A0; }
+label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 900; }
+input.big, textarea { font-size: 17px; font-weight: 700; border: 2.5px solid var(--ink); border-radius: 12px; padding: 10px 12px; background: var(--panel); width: 100%; }
+textarea { resize: vertical; line-height: 1.6; }
+
+/* stage B: questions */
+.qs { display: flex; flex-direction: column; gap: 16px; }
+.q { border: 2.5px solid var(--ink); border-radius: 16px; padding: 14px 16px; }
+.qh { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.qn { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; border: 2.5px solid var(--ink); display: grid; place-items: center; font-family: var(--display); font-size: 20px; }
+.qh p { margin: 4px 0 0; font-weight: 900; font-size: 18px; }
+.sub { font-weight: 900; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 6px; }
+.sub:first-child { margin-top: 0; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.powers { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+.pw { text-align: left; border: 2.5px solid var(--ink); border-radius: 14px; padding: 10px; background: var(--panel); cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pw .e { font-size: 24px; }
+.pw b { font-weight: 900; font-size: 15px; }
+.pw span.x { font-size: 13px; font-weight: 700; color: var(--muted); }
+.pw[aria-pressed="true"] { background: var(--yellow-soft); box-shadow: 3px 3px 0 var(--ink); }
+.pw:disabled { opacity: .45; cursor: default; }
+.note { font-size: 14px; font-weight: 800; color: var(--muted); margin-top: 8px; }
+.wear { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.wear span { font-weight: 800; background: var(--blue-soft); border: 2px solid var(--blue); color: var(--blue); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+
+/* stage C: write */
+.write { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 18px; align-items: start; }
+.starters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.st { font-weight: 800; font-size: 14px; border: 2px dashed var(--ink); background: var(--panel); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.st:hover { background: var(--yellow-soft); }
+.side { display: flex; flex-direction: column; gap: 14px; }
+.box { border: 2.5px solid var(--ink); border-radius: 16px; padding: 12px 14px; background: var(--panel); }
+.box h3 { margin: 0 0 8px; }
+.notes p { margin: 0 0 6px; font-size: 14px; line-height: 1.4; }
+.notes b { font-weight: 900; }
+.check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.check li { display: flex; gap: 10px; align-items: flex-start; font-weight: 800; font-size: 14px; line-height: 1.35; }
+.check .tk { flex: none; width: 22px; height: 22px; border: 2.5px solid var(--ink); border-radius: 6px; display: grid; place-items: center; font-size: 14px; background: var(--panel); }
+.check li.ok .tk { background: var(--ok); border-color: var(--ok); color: #fff; }
+.check li.ok { color: var(--ok); }
+.count { font-weight: 900; font-size: 14px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+details.model { border: 2.5px dashed var(--blue); border-radius: 14px; padding: 10px 14px; margin-top: 14px; }
+details.model summary { font-weight: 900; cursor: pointer; color: var(--blue); }
+details.model p { margin: 8px 0 0; line-height: 1.6; }
+
+/* share */
+.card { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.card .stage { position: static; }
+.card .story { font-size: 17px; line-height: 1.7; white-space: pre-wrap; margin: 8px 0 0; min-height: 3em; }
+.who { display: grid; grid-template-columns: 1fr 140px; gap: 12px; margin-bottom: 14px; }
+.copybar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.msg { font-weight: 900; color: var(--ok); }
+.copytext { position: absolute; left: -9999px; width: 1px; height: 1px; }
+
+/* nav */
+.nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.btn { font-family: var(--display); font-weight: 400; letter-spacing: .05em; font-size: 22px; border: 3px solid var(--ink); border-radius: 14px; padding: 6px 18px; background: var(--panel); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.btn.go { background: var(--red); color: #fff; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.warn { font-weight: 800; color: var(--red); margin: 10px 0 0; }
+
+@media (max-width: 760px) {
+  .designer, .write, .card { grid-template-columns: 1fr; }
+  .stage { position: static; max-width: 320px; margin: 0 auto; }
+  .cols2 { grid-template-columns: 1fr; }
+  .steps { gap: 6px; }
+  .step { padding: 8px 2px; text-align: center; }
+  .step .badge { position: static; transform: rotate(-8deg); margin: 0 auto 4px; }
+  .step b { font-size: 15px; letter-spacing: .01em; } .step small { display: none; }
+  .who { grid-template-columns: 1fr; }
+  .panel { padding: 16px; box-shadow: 4px 4px 0 var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { .step[aria-current="step"] { transform: none; } }
+</style>
+
+<header class="hero">
+  <div class="in">
+    <span class="kicker">1st ESO · English project</span>
+    <h1>Create your own superhero!</h1>
+    <p class="lede">Design your hero, answer the questions and write your description. Your work is saved on this device.</p>
+  </div>
+  <svg class="skyline" viewBox="0 0 1000 54" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#1B2033" d="M0 54V30h40V14h34v16h22V22h30v32h20V8h40v46h24V26h28v28h22V18h36v36h18V30h46V12h30v42h26V24h34v30h20V6h44v48h22V28h30v26h28V16h38v38h20V32h36V20h30v34h26V10h40v44h18V26h34v28h24V18h40v36h20V30h42v24z"/>
+  </svg>
+</header>
+
+<div class="wrap">
+  <nav class="steps" id="steps" aria-label="Stages"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+const SKIN = ["#F6D5B8", "#E2B48C", "#B77B52", "#7A4A2C"];
+const HAIRC = { black: "#1E1E24", brown: "#6B3E1F", blonde: "#E5B94E", red: "#B7411E" };
+const COLOURS = { red: "#D62839", blue: "#2B5C9E", green: "#2E9E5B", purple: "#7247A8", yellow: "#F2B705", black: "#2A2D38", orange: "#E8731A", pink: "#E05A9E" };
+const EMBLEMS = { star: "⭐ star", bolt: "⚡ lightning", heart: "❤️ heart", moon: "🌙 moon" };
+const POWERS = [
+  ["🕊️", "fly", "can fly", "He can fly very high."], ["💪", "super strength", "has super strength", "She has super strength."],
+  ["⚡", "super speed", "can run super fast", "He can run super fast."], ["👻", "invisibility", "can become invisible", "She can become invisible."],
+  ["👀", "laser eyes", "has laser eyes", "He has laser eyes."], ["🚪", "teleportation", "can teleport anywhere", "She can teleport anywhere."],
+  ["🧠", "mind reading", "can read minds", "He can read minds."], ["🌊", "water control", "can control water", "She can control water."],
+  ["🔥", "fire control", "can create fire", "He can create fire with his hands."], ["❄️", "freezing powers", "can freeze anything", "She can freeze anything."],
+  ["🐶", "talking to animals", "can talk to animals", "He can talk to animals."], ["🛡️", "force field", "can create a force field", "She can create a force field."],
+  ["🐺", "shape-shifting", "can change shape", "He can change shape."], ["👂", "super hearing", "has super hearing", "She has super hearing."],
+  ["🐠", "breathe underwater", "can breathe underwater", "He can breathe underwater."]
+];
+const APPEAR = ["tall", "short", "strong", "slim", "young", "old"];
+const PERSON = ["brave", "kind", "funny", "clever", "shy", "friendly", "serious", "calm"];
+const EYES = ["blue", "brown", "green", "black", "grey"];
+const EXTRA = [["gloves", "guants"], ["belt", "cinturó"], ["helmet", "casc"], ["goggles", "ulleres protectores"], ["shield", "escut"], ["backpack", "motxilla"]];
+const PLACES = ["in a big city", "in a small town", "by the sea", "in the mountains", "on a secret island", "in space"];
+const HELPS = ["saves people in danger", "stops bad guys", "helps animals", "protects the city", "puts out fires", "helps old people"];
+const STAGES = [["A", "Design", "Your hero’s look"], ["B", "Questions", "7 questions"], ["C", "Write", "6–10 sentences"], ["★", "Share", "Copy your work"]];
+
+const DEFAULT = {
+  cur: 0, skin: 0, hairStyle: "short", hair: "brown", suit: "red", cape: "blue", mask: "black", boots: "blue", emblem: "star", ideas: "",
+  name: "", gender: "", appear: [], person: [], eyes: "", extra: [], powers: [], place: "", placeOwn: "", helps: [], text: "", student: "", cls: ""
+};
+let S = Object.assign({}, DEFAULT);
+try { const saved = JSON.parse(localStorage.getItem("hero-lab") || "null"); if (saved) S = Object.assign({}, DEFAULT, saved); } catch (e) {}
+const save = () => { try { localStorage.setItem("hero-lab", JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const he = () => S.gender === "girl" ? "She" : S.gender === "boy" ? "He" : "He / She";
+const his = () => S.gender === "girl" ? "her" : S.gender === "boy" ? "his" : "his / her";
+
+/* ---------- the hero drawing ---------- */
+function heroSVG() {
+  const suit = COLOURS[S.suit], skin = SKIN[S.skin], hair = HAIRC[S.hair], boots = COLOURS[S.boots];
+  const cape = S.cape ? `<path d="M70 108 Q100 98 130 108 L150 248 Q100 236 50 248 Z" fill="${COLOURS[S.cape]}" stroke="#1B2033" stroke-width="4" stroke-linejoin="round"/>` : "";
+  const longHair = S.hairStyle === "long" ? `<path d="M68 58 Q66 112 78 122 L90 100 L110 100 L122 122 Q134 112 132 58 Z" fill="${hair}" stroke="#1B2033" stroke-width="4"/>` : "";
+  const top = S.hairStyle === "curly"
+    ? `<g fill="${hair}" stroke="#1B2033" stroke-width="3.5">${[[74,52],[84,40],[100,35],[116,40],[126,52],[70,66],[130,66]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11"/>`).join("")}</g>`
+    : `<path d="M70 66 Q70 34 100 32 Q130 34 130 66 Q118 52 100 52 Q82 52 70 66 Z" fill="${hair}" stroke="#1B2033" stroke-width="4" stroke-linejoin="round"/>`;
+  const mask = S.mask ? `<path d="M74 66 Q100 58 126 66 L126 78 Q112 84 100 76 Q88 84 74 78 Z" fill="${COLOURS[S.mask]}" stroke="#1B2033" stroke-width="3.5" stroke-linejoin="round"/>` : "";
+  const emb = { star: `<path d="M100 132 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2z" fill="#F6C344" stroke="#1B2033" stroke-width="3" stroke-linejoin="round"/>`,
+    bolt: `<path d="M104 128 L90 152 H101 L96 172 L112 146 H101 Z" fill="#F6C344" stroke="#1B2033" stroke-width="3" stroke-linejoin="round"/>`,
+    heart: `<path d="M100 170 C80 156 84 136 96 138 Q100 139 100 146 Q100 139 104 138 C116 136 120 156 100 170Z" fill="#F6C344" stroke="#1B2033" stroke-width="3"/>`,
+    moon: `<path d="M106 132 A20 20 0 1 0 108 170 A15 15 0 1 1 106 132 Z" fill="#F6C344" stroke="#1B2033" stroke-width="3"/>` }[S.emblem];
+  return `<svg viewBox="0 0 200 270" role="img" aria-label="Your superhero">
+    ${cape}${longHair}
+    <rect x="76" y="196" width="20" height="44" rx="4" fill="${suit}" stroke="#1B2033" stroke-width="4"/>
+    <rect x="104" y="196" width="20" height="44" rx="4" fill="${suit}" stroke="#1B2033" stroke-width="4"/>
+    <path d="M70 232 h28 v22 h-34 q0 -12 6 -22z" fill="${boots}" stroke="#1B2033" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M102 232 h28 q6 10 6 22 h-34z" fill="${boots}" stroke="#1B2033" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 116 Q46 150 50 184 M140 116 Q154 150 150 184" fill="none" stroke="#1B2033" stroke-width="23" stroke-linecap="round"/>
+    <path d="M60 116 Q46 150 50 184 M140 116 Q154 150 150 184" fill="none" stroke="${suit}" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="50" cy="188" r="10" fill="${skin}" stroke="#1B2033" stroke-width="3.5"/><circle cx="150" cy="188" r="10" fill="${skin}" stroke="#1B2033" stroke-width="3.5"/>
+    <path d="M68 112 Q100 100 132 112 L128 200 H72 Z" fill="${suit}" stroke="#1B2033" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="70" y="182" width="60" height="10" rx="3" fill="#1B2033"/><rect x="94" y="181" width="12" height="12" rx="2" fill="#F6C344" stroke="#1B2033" stroke-width="2.5"/>
+    ${emb}
+    <rect x="92" y="92" width="16" height="16" fill="${skin}" stroke="#1B2033" stroke-width="3.5"/>
+    <ellipse cx="100" cy="68" rx="30" ry="32" fill="${skin}" stroke="#1B2033" stroke-width="4"/>
+    ${top}${mask}
+    <circle cx="89" cy="71" r="3.5" fill="#1B2033"/><circle cx="111" cy="71" r="3.5" fill="#1B2033"/>
+    <path d="M91 86 Q100 93 109 86" fill="none" stroke="#1B2033" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* ---------- notes from the answers ---------- */
+function clothes() {
+  const c = [`a ${S.suit} suit`];
+  if (S.cape) c.push(`a ${S.cape} cape`);
+  if (S.mask) c.push(`a ${S.mask} mask`);
+  c.push(`${S.boots} boots`);
+  return c.concat(S.extra.map(x => x === "goggles" ? "goggles" : (/^[aeiou]/.test(x) ? "an " : "a ") + x));
+}
+const place = () => S.placeOwn.trim() || S.place;
+function notesHtml() {
+  const row = (k, v) => `<p><b>${k}:</b> ${v ? esc(v) : "<i>—</i>"}</p>`;
+  return row("Name", S.name) + row("Boy / girl", S.gender) + row("Appearance", S.appear.concat(S.eyes ? [S.eyes + " eyes"] : [], [S.hairStyle + " " + S.hair + " hair"]).join(", "))
+    + row("Personality", S.person.join(", ")) + row("Clothes", clothes().join(", ")) + row("Powers", S.powers.map(i => POWERS[i][2]).join(", "))
+    + row("Lives", place()) + row("Helps people", S.helps.join(", "));
+}
+
+/* ---------- checklist ---------- */
+function checks(t) {
+  const sents = t.split(/[.!?]+/).map(x => x.trim()).filter(x => x.split(/\s+/).length >= 2);
+  const n = sents.length;
+  const verbS = /\b(he|she)\s+(lives|wears|helps|has|saves|protects|stops|puts|flies|runs|likes|loves|works|goes|fights)\b/i.test(t);
+  const can = /\bcan\s+(?!not\b)[a-z]+/i.test(t);
+  const caps = n > 0 && t.trim().split(/(?<=[.!?])\s+/).filter(Boolean).every(x => /^[A-Z“"]/.test(x.trim()));
+  const stop = /[.!?]\s*$/.test(t.trim());
+  return { n, list: [[n >= 6 && n <= 10, `I wrote 6–10 sentences.`], [verbS, "He / She + verb-s: he lives, she wears…"], [can, "I used can + verb for powers: She can fly."], [caps && stop, "I used capital letters and full stops."]] };
+}
+
+/* ---------- render ---------- */
+const doneStage = i => i === 0 ? true : i === 1 ? !!(S.name && S.gender && S.powers.length && (S.place || S.placeOwn.trim())) : i === 2 ? checks(S.text).list.every(x => x[0]) : false;
+function stepsHtml() {
+  return STAGES.map(([b, t, s], i) => `<button class="step${i < 3 && doneStage(i) && i !== S.cur ? " done" : ""}" type="button" data-go="${i}"${i === S.cur ? ' aria-current="step"' : ""}><span class="badge">${b}</span><b>${t}</b><small>${s}</small></button>`).join("");
+}
+const nav = (next, label) => `<div class="nav">${S.cur > 0 ? `<button class="btn" type="button" data-go="${S.cur - 1}">← Back</button>` : "<span></span>"}${next != null ? `<button class="btn go" type="button" data-go="${next}">${label}</button>` : ""}</div>`;
+const swatches = (key, list, none) => (none ? `<button class="sw none" type="button" aria-label="none" aria-pressed="${!S[key]}" data-set="${key}" data-v=""></button>` : "") +
+  list.map(([v, c]) => `<button class="sw" type="button" style="background:${c}" aria-label="${v}" title="${v}" aria-pressed="${S[key] === v}" data-set="${key}" data-v="${v}"></button>`).join("");
+const chips = (key, list, multi, max) => list.map(v => { const on = multi ? S[key].includes(v) : S[key] === v;
+  return `<button class="chip" type="button" aria-pressed="${on}" data-${multi ? "tog" : "set"}="${key}" data-v="${esc(v)}"${multi && max && !on && S[key].length >= max ? " disabled" : ""}>${esc(v)}</button>`; }).join("");
+const cEntries = Object.entries(COLOURS);
+
+function render() {
+  document.getElementById("steps").innerHTML = stepsHtml();
+  const m = document.getElementById("main");
+  if (S.cur === 0) {
+    m.innerHTML = `<section class="panel"><div class="ptitle"><span class="burst">A</span><h2>Think of your superhero</h2></div>
+      <p class="how">Who is your hero? What do they look like? Design the look.</p>
+      <div class="designer"><div class="stage">${heroSVG()}<div class="nm">${esc(S.name) || "&nbsp;"}</div></div>
+      <div class="opts">
+        <div class="opt-row"><h3>Skin</h3><div class="swatches">${SKIN.map((c, i) => `<button class="sw" type="button" style="background:${c}" aria-label="skin tone ${i + 1}" aria-pressed="${S.skin === i}" data-set="skin" data-v="${i}" data-num="1"></button>`).join("")}</div></div>
+        <div class="opt-row"><h3>Hair</h3><div class="chips" style="margin-bottom:8px">${chips("hairStyle", ["short", "long", "curly"])}</div><div class="swatches">${swatches("hair", Object.entries(HAIRC))}</div></div>
+        <div class="opt-row"><h3>Suit</h3><div class="swatches">${swatches("suit", cEntries)}</div></div>
+        <div class="opt-row"><h3>Cape</h3><div class="swatches">${swatches("cape", cEntries, true)}</div></div>
+        <div class="opt-row"><h3>Mask</h3><div class="swatches">${swatches("mask", cEntries, true)}</div></div>
+        <div class="opt-row"><h3>Boots</h3><div class="swatches">${swatches("boots", cEntries)}</div></div>
+        <div class="opt-row"><h3>Symbol</h3><div class="chips">${Object.entries(EMBLEMS).map(([k, v]) => `<button class="chip" type="button" aria-pressed="${S.emblem === k}" data-set="emblem" data-v="${k}">${v}</button>`).join("")}</div></div>
+        <label class="field" for="ideas">My ideas <span style="font-weight:700;color:var(--muted);font-size:14px">Write some words about your hero (optional).</span>
+          <textarea id="ideas" rows="3" data-in="ideas" placeholder="fast, red cape, saves cats…">${esc(S.ideas)}</textarea></label>
+      </div></div>${nav(1, "Next: questions →")}</section>`;
+  } else if (S.cur === 1) {
+    const q = (n, t, body) => `<div class="q"><div class="qh"><span class="qn">${n}</span><p>${t}</p></div>${body}</div>`;
+    m.innerHTML = `<section class="panel"><div class="ptitle"><span class="burst">B</span><h2>Answer the questions</h2></div>
+      <p class="how">Choose or write your answers. You will use them in part C.</p>
+      <div class="qs">
+      ${q(1, "What is your superhero’s name?", `<input class="big" id="hname" type="text" maxlength="40" data-in="name" value="${esc(S.name)}" placeholder="Captain Spark">`)}
+      ${q(2, "Is your superhero a boy or a girl?", `<div class="chips">${chips("gender", ["boy", "girl"])}</div>`)}
+      ${q(3, "What does he / she look like? Describe his / her appearance and personality.", `<div class="cols2"><div><p class="sub"><span class="tag">Appearance</span></p><div class="chips">${chips("appear", APPEAR, true)}</div><p class="sub">Eyes</p><div class="chips">${chips("eyes", EYES)}</div><p class="note">Hair (from your design): ${S.hairStyle} ${S.hair} hair</p></div><div><p class="sub"><span class="tag">Personality</span></p><div class="chips">${chips("person", PERSON, true)}</div></div></div>`)}
+      ${q(4, "What clothes or colours does your hero wear?", `<p class="sub">From your design</p><div class="wear">${clothes().slice(0, 4 - (S.cape ? 0 : 1) - (S.mask ? 0 : 1)).map(c => `<span>${esc(c)}</span>`).join("")}</div><p class="sub">Add accessories</p><div class="chips">${EXTRA.map(([e, ca]) => `<button class="chip" type="button" aria-pressed="${S.extra.includes(e)}" data-tog="extra" data-v="${e}">${e} <small>${ca}</small></button>`).join("")}</div>`)}
+      ${q(5, "What powers does your superhero have? Choose 1–3.", `<div class="powers">${POWERS.map((p, i) => { const on = S.powers.includes(i); return `<button class="pw" type="button" aria-pressed="${on}" data-pw="${i}"${!on && S.powers.length >= 3 ? " disabled" : ""}><span class="e" aria-hidden="true">${p[0]}</span><b>${p[1]}</b><span class="x">${p[3]}</span></button>`; }).join("")}</div>`)}
+      ${q(6, "Where does your hero live?", `<div class="chips">${chips("place", PLACES)}</div><input class="big" style="margin-top:10px" id="pown" type="text" maxlength="60" data-in="placeOwn" value="${esc(S.placeOwn)}" placeholder="Or write a place: in Barcelona…">`)}
+      ${q(7, "How does your superhero help people? Choose 1–2.", `<div class="chips">${chips("helps", HELPS, true, 2)}</div>`)}
+      </div>${doneStage(1) ? "" : `<p class="warn">Answer questions 1, 2, 5 and 6 before you write.</p>`}${nav(2, "Next: write →")}</section>`;
+  } else if (S.cur === 2) {
+    const P = he();
+    const starters = [`My superhero is called ${S.name || "…"}.`, `${P} is `, `${P} is very `, `${P} has got `, `${P} wears `, `${P} can `, `${P} lives `, `${P} helps people because `];
+    m.innerHTML = `<section class="panel"><div class="ptitle"><span class="burst">C</span><h2>Final description</h2></div>
+      <p class="how">Write 6–10 sentences about your superhero. Use your notes. Tap a sentence starter to add it to your text.</p>
+      <div class="write"><div>
+        <div class="starters">${starters.map((s, i) => `<button class="st" type="button" data-st="${i}">${esc(/[.]$/.test(s.trim()) ? s.trim() : s.trim() + "…")}</button>`).join("")}</div>
+        <textarea id="story" rows="12" data-in="text" placeholder="My superhero is called…">${esc(S.text)}</textarea>
+        <p class="count" id="count"></p>
+        <details class="model"><summary>See an example: Luna</summary><p>This is Luna. She is short and very brave. She has short dark hair and glasses. She wears a red cape and blue boots. She can fly and she can control lightning. She lives in a big city. She helps people at night and keeps the city safe.</p></details>
+      </div>
+      <div class="side">
+        <div class="box notes"><h3><span class="tag">My notes</span></h3>${notesHtml()}</div>
+        <div class="box"><h3><span class="tag">Check your text</span></h3><ul class="check" id="check"></ul></div>
+      </div></div>${nav(3, "Next: share →")}</section>`;
+    m._starters = starters; updateCheck();
+  } else {
+    m.innerHTML = `<section class="panel"><div class="ptitle"><span class="burst">★</span><h2>Share your superhero</h2></div>
+      <p class="how">Write your name and class. Press <b>Copy my work</b> and paste it in your Google Classroom assignment.</p>
+      <div class="who"><label class="field" for="stu">Name<input class="big" id="stu" type="text" data-in="student" value="${esc(S.student)}"></label><label class="field" for="cls">Class<input class="big" id="cls" type="text" data-in="cls" value="${esc(S.cls)}"></label></div>
+      <div class="card"><div class="stage">${heroSVG()}<div class="nm">${esc(S.name) || "&nbsp;"}</div></div>
+        <div><span class="tag">My superhero</span><p class="story">${S.text.trim() ? esc(S.text.trim()) : "<i>Your description is empty. Go back to part C and write it.</i>"}</p></div></div>
+      <div class="copybar"><button class="btn go" type="button" id="copy">Copy my work</button><span class="msg" id="msg" aria-live="polite"></span></div>
+      <textarea class="copytext" id="copytext" aria-hidden="true" tabindex="-1"></textarea>
+      ${nav(null)}</section>`;
+  }
+}
+function updateCheck() {
+  const el = document.getElementById("check"); if (!el) return;
+  const c = checks(S.text);
+  el.innerHTML = c.list.map(([ok, t]) => `<li class="${ok ? "ok" : ""}"><span class="tk">${ok ? "✓" : ""}</span><span>${t}</span></li>`).join("");
+  document.getElementById("count").textContent = `Sentences: ${c.n} · Words: ${S.text.trim() ? S.text.trim().split(/\s+/).length : 0}`;
+  document.querySelector(`.step[data-go="2"]`)?.classList.toggle("done", doneStage(2) && S.cur !== 2);
+}
+function workText() {
+  const c = clothes().join(", ");
+  return [`Create your own superhero – ${S.student || "(name)"} – ${S.cls || "(class)"}`, "",
+    `Hero: ${S.name || "-"} (${S.gender || "-"})`, `Look: ${S.hairStyle} ${S.hair} hair; ${c}; symbol: ${S.emblem}`,
+    `Powers: ${S.powers.map(i => POWERS[i][1]).join(", ") || "-"}`, "", "My description:", S.text.trim() || "(empty)", "",
+    `Checklist: ${checks(S.text).list.map(([ok, t]) => (ok ? "✓ " : "✗ ") + t).join(" | ")}`].join("\n");
+}
+
+document.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]");
+  if (go) { S.cur = +go.dataset.go; save(); render(); window.scrollTo(0, document.getElementById("steps").offsetTop - 10); return; }
+  const set = e.target.closest("[data-set]");
+  if (set) { const k = set.dataset.set; S[k] = set.dataset.num ? +set.dataset.v : (S[k] === set.dataset.v && ["gender", "place", "eyes"].includes(k) ? "" : set.dataset.v); save(); render(); return; }
+  const tog = e.target.closest("[data-tog]");
+  if (tog) { const k = tog.dataset.tog, v = tog.dataset.v; S[k] = S[k].includes(v) ? S[k].filter(x => x !== v) : S[k].concat(v); save(); render(); return; }
+  const pw = e.target.closest("[data-pw]");
+  if (pw) { const i = +pw.dataset.pw; S.powers = S.powers.includes(i) ? S.powers.filter(x => x !== i) : (S.powers.length < 3 ? S.powers.concat(i) : S.powers); save(); render(); return; }
+  const st = e.target.closest("[data-st]");
+  if (st) { const ta = document.getElementById("story"); const add = document.getElementById("main")._starters[+st.dataset.st];
+    const pre = ta.value && !/\s$/.test(ta.value) ? " " : ""; ta.value += pre + add; S.text = ta.value; save(); updateCheck(); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); return; }
+  if (e.target.id === "copy") {
+    const t = workText(), msg = document.getElementById("msg"), ta = document.getElementById("copytext"); ta.value = t;
+    const fallback = () => { ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (err) {} msg.textContent = ok ? "Copied! Now paste it in Classroom." : "Copy did not work here. Select your description and copy it (Ctrl+C)."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => { msg.textContent = "Copied! Now paste it in Classroom."; }, fallback); else fallback();
+  }
+});
+document.addEventListener("input", e => {
+  const k = e.target.dataset && e.target.dataset.in; if (!k) return;
+  S[k] = e.target.value;
+  if (k === "placeOwn" && S.placeOwn.trim()) { S.place = ""; document.querySelectorAll('[data-set="place"]').forEach(b => b.setAttribute("aria-pressed", "false")); }
+  save();
+  if (k === "text") updateCheck();
+  if (k === "name") { const n = document.querySelector(".stage .nm"); if (n) n.textContent = S.name; }
+});
+render();
+</script>
+
+</body></html>

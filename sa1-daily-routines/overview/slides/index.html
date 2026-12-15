@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily routines · 1st term</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>*,*::before,*::after{margin:0;box-sizing:border-box}</style>
+<style>/* Daily routines · 1st term
+   Colour = type of word (same code as the glossary):
+   verbs blue · time green · adverbs orange · question words red · connectors purple · adjectives teal · project navy */
+section {
+  --ink: #1D2A47;
+  --paper: #FFF8EE;
+  --card: #FFFDF8;
+  --muted: #4A5570;
+  --line: #E4DCCD;
+  --orange: #E0670E;
+  --k: #2F5E9E;
+  --kl: #E6EEF8;
+  counter-increment: page;
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Nunito', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.k-verb { --k: #2F5E9E; --kl: #E6EEF8; }
+.k-time { --k: #2E7D4F; --kl: #E3F2E8; }
+.k-adv  { --k: #B34E0A; --kl: #FBEADD; }
+.k-qw   { --k: #C0392B; --kl: #FAE5E2; }
+.k-cn   { --k: #6B4FA0; --kl: #EEE8F7; }
+.k-adj  { --k: #0E7C86; --kl: #DFF2F3; }
+.k-hero { --k: #1D2A47; --kl: #E9ECF3; }
+
+/* coloured words */
+.v { color: #2F5E9E; font-weight: 800; }
+.tm { color: #2E7D4F; font-weight: 800; }
+.adv { color: #B34E0A; font-weight: 800; }
+.qw { color: #C0392B; font-weight: 800; }
+.cn { color: #6B4FA0; font-weight: 800; }
+.adj { color: #0E7C86; font-weight: 800; }
+
+/* headings */
+.eyebrow { font-size: 28px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--k); margin: 0 0 8px; }
+.title { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 72px; line-height: 1.1; color: var(--ink); margin: 0; }
+.lead { font-size: 32px; line-height: 1.4; color: var(--muted); margin: 16px 0 0; }
+
+/* footer */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; align-items: center; }
+.foot .blk { font-size: 24px; font-weight: 800; color: var(--k); margin: 0; }
+.foot .pg { font-size: 24px; font-weight: 700; color: var(--muted); margin: 0; }
+.foot .pg::after { content: counter(page); }
+
+/* animation */
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.anim { animation: rise 550ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+/* cards */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 48px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; margin-top: 48px; }
+.card { background: var(--card); border: 3px solid var(--ink); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px; box-shadow: 8px 8px 0 var(--k); }
+.card.soft { background: var(--kl); border-color: var(--k); box-shadow: none; }
+.card .h { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 44px; line-height: 1.15; margin: 0; color: var(--k); }
+.card .t { font-size: 32px; line-height: 1.4; margin: 0; color: var(--ink); }
+.card .s { font-size: 26px; line-height: 1.35; margin: 0; color: var(--muted); }
+.pill { font-size: 26px; font-weight: 800; color: var(--k); background: var(--kl); border-radius: 999px; padding: 6px 20px; margin: 0; align-self: flex-start; }
+
+/* cover */
+.cover { background: var(--ink); padding: 128px; justify-content: center; }
+.cover .eyebrow { color: #F4A261; }
+.cover h1 { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 168px; line-height: 1; color: var(--paper); margin: 0; width: 900px; animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; }
+.cover .sub { font-size: 44px; font-weight: 700; color: #BFD3E6; margin: 28px 0 0; width: 900px; }
+.icons { position: absolute; left: 1120px; top: 200px; width: 672px; height: 680px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.ib { background: var(--paper); border-radius: 32px; display: flex; align-items: center; justify-content: center; animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.ib img { width: 150px; height: 150px; object-fit: contain; }
+
+/* menu */
+.tiles { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 44px; }
+.tile { background: var(--kl); border: 3px solid var(--k); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
+.tile .n { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 32px; width: 60px; height: 60px; border-radius: 30px; background: var(--k); color: var(--paper); display: flex; align-items: center; justify-content: center; margin: 0; }
+.tile .h { font-size: 34px; font-weight: 800; line-height: 1.15; margin: 0; color: var(--ink); }
+.tile .s { font-size: 24px; line-height: 1.35; margin: 0; color: var(--muted); }
+
+/* block covers */
+.bc { background: var(--k); padding: 128px; justify-content: center; }
+.bc .num { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 200px; line-height: 1; color: var(--paper); margin: 0; opacity: .35; }
+.bc h2 { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 120px; line-height: 1.05; color: var(--paper); margin: 8px 0 0; width: 1500px; animation: rise 650ms cubic-bezier(.2,.7,.2,1) both; }
+.bc .topics { display: flex; gap: 16px; margin-top: 48px; flex-wrap: wrap; }
+.bc .topics p { font-size: 32px; font-weight: 800; color: var(--k); background: var(--paper); border-radius: 999px; padding: 10px 28px; margin: 0; animation: fade 500ms ease both; animation-delay: calc(300ms + var(--i, 0) * 100ms); }
+
+/* tables of forms */
+.forms { display: flex; flex-direction: column; gap: 6px; }
+.forms p { font-size: 32px; line-height: 1.45; margin: 0; color: var(--ink); }
+.forms .sub2 { color: var(--muted); }
+.ex { font-size: 30px; line-height: 1.45; margin: 0; color: var(--ink); }
+.ex .ca { color: var(--muted); font-weight: 400; }
+.band { margin-top: 40px; background: var(--kl); border-radius: 20px; padding: 24px 32px; display: flex; gap: 24px; align-items: center; }
+.band p { font-size: 30px; line-height: 1.4; margin: 0; color: var(--ink); }
+.band .lab { font-weight: 800; color: var(--k); white-space: nowrap; }
+
+/* routines */
+.rt { background: var(--card); border: 3px solid var(--ink); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 6px 6px 0 #2F5E9E; }
+.rt img { width: 120px; height: 120px; object-fit: contain; }
+.rt p { font-size: 38px; font-weight: 800; margin: 0; color: #2F5E9E; text-align: center; }
+.rt .s { font-size: 26px; font-weight: 600; color: var(--muted); }
+
+/* clocks */
+.clk { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.clk .h { font-size: 36px; font-weight: 800; margin: 0; color: #2E7D4F; }
+.clk .t { font-size: 28px; margin: 0; color: var(--ink); text-align: center; }
+.clk .d { font-size: 28px; font-weight: 800; color: var(--muted); margin: 0; }
+.rows { display: flex; flex-direction: column; gap: 14px; }
+.rw { display: flex; align-items: center; gap: 24px; border-bottom: 2px solid var(--line); padding-bottom: 14px; }
+.rw .d { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 40px; width: 120px; margin: 0; color: var(--ink); }
+.rw .t { font-size: 32px; margin: 0; color: var(--ink); }
+
+/* adverb scale */
+.scale { display: flex; flex-direction: column; gap: 18px; margin-top: 44px; }
+.sc { display: flex; align-items: center; gap: 28px; }
+.sc .w { font-size: 38px; font-weight: 800; color: #B34E0A; width: 300px; margin: 0; white-space: nowrap; }
+.sc .track { width: 1040px; height: 44px; background: #F1E6D8; border-radius: 22px; overflow: hidden; display: flex; }
+.sc .fill { background: #E0670E; border-radius: 22px; height: 44px; animation: fade 600ms ease both; animation-delay: calc(var(--i, 0) * 100ms); }
+.sc .p { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 36px; width: 120px; margin: 0; color: var(--ink); }
+
+/* structure chips */
+.struct { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; }
+.chip { font-size: 30px; font-weight: 800; border-radius: 14px; padding: 8px 20px; margin: 0; background: #EFEAE0; color: var(--ink); }
+.chip.c-qw { background: #FAE5E2; color: #C0392B; }
+.chip.c-v { background: #E6EEF8; color: #2F5E9E; }
+.chip.c-adv { background: #FBEADD; color: #B34E0A; }
+.chip.c-tm { background: #E3F2E8; color: #2E7D4F; }
+.chip.c-cn { background: #EEE8F7; color: #6B4FA0; }
+.chip.c-adj { background: #DFF2F3; color: #0E7C86; }
+.plus { font-size: 30px; font-weight: 800; color: #A39A8A; margin: 0; }
+
+/* question words */
+.qcard { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+.qcard .w { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 44px; margin: 0; color: #C0392B; }
+.qcard .ca { font-size: 24px; margin: 0; color: var(--muted); }
+.qcard .e { font-size: 26px; line-height: 1.35; margin: 4px 0 0; color: var(--ink); }
+
+/* text model */
+.model { background: var(--card); border: 3px solid var(--ink); border-radius: 24px; padding: 40px 48px; margin-top: 40px; }
+.model p { font-size: 34px; line-height: 1.6; margin: 0; color: var(--ink); }
+.key { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+
+/* checklist */
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; margin-top: 32px; }
+.ck { display: flex; align-items: center; gap: 16px; }
+.ck x-icon { width: 40px; height: 40px; color: var(--k); }
+.ck p { font-size: 30px; margin: 0; color: var(--ink); }
+
+/* personality pairs */
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 48px; margin-top: 40px; }
+.pr { display: flex; align-items: center; gap: 18px; border-bottom: 2px solid var(--line); padding-bottom: 12px; }
+.pr p { font-size: 36px; font-weight: 800; color: #0E7C86; margin: 0; width: 300px; }
+.pr .vs { font-size: 30px; color: #A39A8A; width: 50px; text-align: center; }
+
+/* project steps */
+.stp { display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 3px solid var(--ink); border-radius: 24px; padding: 30px; box-shadow: 8px 8px 0 #D62839; }
+.stp .b { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 40px; width: 72px; height: 72px; border-radius: 36px; background: #D62839; color: var(--paper); display: flex; align-items: center; justify-content: center; margin: 0; }
+.stp .h { font-size: 38px; font-weight: 800; margin: 0; color: var(--ink); line-height: 1.15; }
+.stp .s { font-size: 26px; line-height: 1.4; margin: 0; color: var(--muted); }
+
+/* levels */
+.lv { display: flex; gap: 14px; margin-top: 36px; }
+.lv p { font-size: 28px; font-weight: 800; border-radius: 999px; padding: 8px 24px; margin: 0; }
+
+/* end */
+.end { background: var(--ink); padding: 128px; justify-content: center; }
+.end .eyebrow { color: #F4A261; }
+.end h2 { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 120px; line-height: 1.05; color: var(--paper); margin: 0; }
+.can { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 48px; margin-top: 48px; }
+.can .ck p { color: var(--paper); font-size: 34px; }
+.can .ck x-icon { color: #7FD1F0; }
+.credit { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: #9FB0C8; margin: 0; }
+</style>
+<style>
+html,body{margin:0;height:100%;background:#0E2A23;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute!important;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none!important;overflow:hidden}
+#stage>section.on{display:flex!important}
+#stage aside{display:none}
+x-icon{display:inline-flex;width:1em;height:1em;color:inherit;flex:none}
+x-icon svg{width:100%;height:100%}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,42,35,.82);color:#E9F7F1;
+ font:600 14px 'Atkinson Hyperlegible',Arial,sans-serif;border-radius:999px;padding:6px 10px;opacity:0;transition:opacity .25s;z-index:10}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{background:#E9F7F1;color:#0E2A23;border:0;border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #FFC93C}
+#notes{position:fixed;right:16px;top:16px;width:min(440px,40vw);max-height:70vh;overflow:auto;background:#FBFDFC;color:#0E2A23;border:3px solid #0E2A23;
+ border-radius:14px;padding:16px 18px;font:16px/1.45 'Atkinson Hyperlegible',Arial,sans-serif;display:none;z-index:11;box-shadow:0 6px 0 #0E2A23}
+#notes.on{display:block}
+#notes b{display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Daily routines · 1st term">
+<section id="cover" class="cover" data-transition="fade">
+<div class="icons">
+<div class="ib" style="--i:0"><img src="img/d9a6d8e431.svg" alt="Alarm clock"></div>
+<div class="ib" style="--i:1"><img src="img/4e91f736a3.svg" alt="Shower"></div>
+<div class="ib" style="--i:2"><img src="img/45aa094cd9.svg" alt="Croissant"></div>
+<div class="ib" style="--i:3"><img src="img/0daf1ebd7b.svg" alt="School"></div>
+<div class="ib" style="--i:4"><img src="img/1ebc7ac8a1.svg" alt="Superhero"></div>
+<div class="ib" style="--i:5"><img src="img/d987d86ec3.svg" alt="Bed"></div>
+</div>
+<p class="eyebrow">Learning scenario · 1st term</p>
+<h1>Daily routines</h1>
+<p class="sub">English · 1st ESO</p>
+<aside>Welcome to the learning scenario of the first term. Use the menu on the next slide to go to each part.</aside>
+</section>
+
+<section id="menu" class="menu">
+<p class="eyebrow" style="color:#B34E0A">Menu</p>
+<h2 class="title">What will we learn?</h2>
+<div class="tiles">
+<div class="tile k-verb anim" style="--i:0"><p class="n">1</p><p class="h">To be and present simple</p><p class="s">am / is / are · plays · don’t / doesn’t</p></div>
+<div class="tile k-verb anim" style="--i:1"><p class="n">2</p><p class="h">Daily routines</p><p class="s">wake up, have breakfast, go to bed…</p></div>
+<div class="tile k-time anim" style="--i:2"><p class="n">3</p><p class="h">Telling the time</p><p class="s">o’clock, half past, quarter to…</p></div>
+<div class="tile k-adv anim" style="--i:3"><p class="n">4</p><p class="h">Adverbs of frequency</p><p class="s">always, usually, sometimes, never…</p></div>
+<div class="tile k-qw anim" style="--i:4"><p class="n">5</p><p class="h">Question words</p><p class="s">What, Where, How often… · interview</p></div>
+<div class="tile k-cn anim" style="--i:5"><p class="n">6</p><p class="h">Writing: my daily routine</p><p class="s">First, then, after that, finally…</p></div>
+<div class="tile k-adj anim" style="--i:6"><p class="n">7</p><p class="h">Describing people</p><p class="s">appearance and personality</p></div>
+<div class="tile k-hero anim" style="--i:7"><p class="n">8</p><p class="h">Superhero project</p><p class="s">create your own superhero</p></div>
+</div>
+<aside>In Genially, turn each tile into a button that links to the first slide of its block. The colour of each block is the colour of its type of word: verbs blue, time green, adverbs orange, question words red, connectors purple, adjectives teal.</aside>
+</section>
+
+<section id="b1" class="bc k-verb" data-transition="fade">
+<p class="num">1</p>
+<h2>To be and present simple</h2>
+<div class="topics"><p style="--i:0">am · is · are</p><p style="--i:1">I play · she plays</p><p style="--i:2">don’t · doesn’t</p><p style="--i:3">Do you…? Does she…?</p></div>
+<aside>Block 1: the grammar we need to talk about routines.</aside>
+</section>
+
+<section id="tobe" class="k-verb">
+<p class="eyebrow">Grammar</p>
+<h2 class="title">The verb to be</h2>
+<div class="grid3">
+<div class="card anim" style="--i:0"><p class="h">Affirmative</p><div class="forms"><p>I <span class="v">am</span> <span class="sub2">(I’m)</span></p><p>You <span class="v">are</span> <span class="sub2">(you’re)</span></p><p>He / She / It <span class="v">is</span> <span class="sub2">(she’s)</span></p><p>We / You / They <span class="v">are</span> <span class="sub2">(we’re)</span></p></div></div>
+<div class="card anim" style="--i:1"><p class="h">Negative</p><div class="forms"><p>I <span class="v">’m not</span></p><p>You <span class="v">aren’t</span></p><p>He / She / It <span class="v">isn’t</span></p><p>We / You / They <span class="v">aren’t</span></p></div></div>
+<div class="card anim" style="--i:2"><p class="h">Questions</p><div class="forms"><p><span class="v">Am</span> I…?</p><p><span class="v">Are</span> you…?</p><p><span class="v">Is</span> he / she / it…?</p><p><span class="v">Are</span> we / you / they…?</p></div></div>
+</div>
+<div class="band"><p class="lab">We use it for</p><p>age, feelings and descriptions: I’m twelve. · She’s tall. · We aren’t tired.</p></div>
+<div class="foot"><p class="blk">1 · To be and present simple</p><p class="pg"></p></div>
+<aside>Short forms are very common when we speak: I’m, you’re, she’s, isn’t, aren’t.</aside>
+</section>
+
+<section id="present" class="k-verb">
+<p class="eyebrow">Grammar</p>
+<h2 class="title">Present simple: affirmative</h2>
+<div class="grid2">
+<div class="card anim" style="--i:0"><p class="h">The form</p><div class="forms"><p>I / You / We / They <span class="v">play</span></p><p>He / She / It <span class="v">plays</span></p></div><p class="pill">he / she / it → verb + -s</p></div>
+<div class="grid2" style="margin-top:0;gap:20px">
+<div class="card soft anim" style="--i:1"><p class="h">+ s</p><p class="s">get → <span class="v">gets</span><br>play → <span class="v">plays</span></p></div>
+<div class="card soft anim" style="--i:2"><p class="h">+ es</p><p class="s">watch → <span class="v">watches</span><br>go → <span class="v">goes</span></p></div>
+<div class="card soft anim" style="--i:3"><p class="h">y → ies</p><p class="s">study → <span class="v">studies</span><br>tidy → <span class="v">tidies</span></p></div>
+<div class="card soft anim" style="--i:4"><p class="h">Irregular</p><p class="s">have → <span class="v">has</span><br>do → <span class="v">does</span></p></div>
+</div>
+</div>
+<div class="band"><p class="lab">We use it for</p><p>routines and habits: I <span class="v">get up</span> at seven. · She <span class="v">walks</span> to school.</p></div>
+<div class="foot"><p class="blk">1 · To be and present simple</p><p class="pg"></p></div>
+<aside>-es after -ch, -sh, -s, -x and -o (watches, washes, goes). Consonant + y changes to -ies (studies), but vowel + y only adds -s (plays).</aside>
+</section>
+
+<section id="negq" class="k-verb">
+<p class="eyebrow">Grammar</p>
+<h2 class="title">Negatives and questions</h2>
+<div class="grid2">
+<div class="card anim" style="--i:0"><p class="h">Negative</p>
+<div class="struct"><p class="chip">I / you / we / they</p><p class="chip c-v">don’t</p><p class="plus">+</p><p class="chip">verb</p></div>
+<div class="struct"><p class="chip">he / she / it</p><p class="chip c-v">doesn’t</p><p class="plus">+</p><p class="chip">verb</p></div>
+<p class="ex" style="margin-top:12px">I <span class="v">don’t play</span> tennis.<br>She <span class="v">doesn’t play</span> tennis. <span class="ca">(no -s!)</span></p></div>
+<div class="card anim" style="--i:1"><p class="h">Questions</p>
+<div class="struct"><p class="chip c-v">Do / Does</p><p class="plus">+</p><p class="chip">subject</p><p class="plus">+</p><p class="chip">verb?</p></div>
+<p class="ex" style="margin-top:12px"><span class="v">Do</span> you get up early? — Yes, I <span class="v">do</span>. / No, I <span class="v">don’t</span>.<br><span class="v">Does</span> he walk to school? — Yes, he <span class="v">does</span>. / No, he <span class="v">doesn’t</span>.</p></div>
+</div>
+<div class="foot"><p class="blk">1 · To be and present simple</p><p class="pg"></p></div>
+<aside>The -s goes on doesn’t and does, so the main verb stays in the base form: She doesn’t play. Does she play?</aside>
+</section>
+
+<section id="b2" class="bc k-verb" data-transition="fade">
+<p class="num">2</p>
+<h2>Daily routines</h2>
+<div class="topics"><p style="--i:0">in the morning</p><p style="--i:1">in the afternoon</p><p style="--i:2">in the evening</p></div>
+<aside>Block 2: the vocabulary of our daily routines.</aside>
+</section>
+
+<section id="morning" class="k-verb">
+<p class="eyebrow">Daily routines</p>
+<h2 class="title">In the morning</h2>
+<div class="grid3">
+<div class="rt anim" style="--i:0"><img src="img/d9a6d8e431.svg" alt="Alarm clock"><p>wake up</p><p class="s">despertar-se</p></div>
+<div class="rt anim" style="--i:1"><img src="img/e9cfe5af40.svg" alt="Sunrise"><p>get up</p><p class="s">llevar-se</p></div>
+<div class="rt anim" style="--i:2"><img src="img/4e91f736a3.svg" alt="Shower"><p>have a shower</p><p class="s">dutxar-se</p></div>
+<div class="rt anim" style="--i:3"><img src="img/c14b7fc3c9.svg" alt="Toothbrush"><p>brush my teeth</p><p class="s">rentar-se les dents</p></div>
+<div class="rt anim" style="--i:4"><img src="img/ad05fb8d60.svg" alt="T-shirt"><p>get dressed</p><p class="s">vestir-se</p></div>
+<div class="rt anim" style="--i:5"><img src="img/45aa094cd9.svg" alt="Croissant"><p>have breakfast</p><p class="s">esmorzar</p></div>
+</div>
+<div class="foot"><p class="blk">2 · Daily routines</p><p class="pg"></p></div>
+<aside>Ask: What do you do in the morning? Students answer with the present simple: First, I wake up at seven. Then I have a shower…</aside>
+</section>
+
+<section id="evening" class="k-verb">
+<p class="eyebrow">Daily routines</p>
+<h2 class="title">In the afternoon and evening</h2>
+<div class="grid3">
+<div class="rt anim" style="--i:0"><img src="img/0daf1ebd7b.svg" alt="School"><p>go to school</p><p class="s">anar a l’escola</p></div>
+<div class="rt anim" style="--i:1"><img src="img/51eda10d78.svg" alt="Plate and cutlery"><p>have lunch</p><p class="s">dinar</p></div>
+<div class="rt anim" style="--i:2"><img src="img/cbbcade0b9.svg" alt="Notebook and pencil"><p>do homework</p><p class="s">fer els deures</p></div>
+<div class="rt anim" style="--i:3"><img src="img/dbf40e4c33.svg" alt="Television"><p>watch TV</p><p class="s">mirar la tele</p></div>
+<div class="rt anim" style="--i:4"><img src="img/9db6c2bef7.svg" alt="Spaghetti"><p>have dinner</p><p class="s">sopar</p></div>
+<div class="rt anim" style="--i:5"><img src="img/d987d86ec3.svg" alt="Bed"><p>go to bed</p><p class="s">anar a dormir</p></div>
+</div>
+<div class="foot"><p class="blk">2 · Daily routines</p><p class="pg"></p></div>
+<aside>Remember: go home (no “to”), and with he / she: goes, does, has, watches.</aside>
+</section>
+
+<section id="b3" class="bc k-time" data-transition="fade">
+<p class="num">3</p>
+<h2>Telling the time</h2>
+<div class="topics"><p style="--i:0">o’clock</p><p style="--i:1">half past</p><p style="--i:2">quarter past · quarter to</p><p style="--i:3">past · to</p></div>
+<aside>Block 3: how to ask and say the time.</aside>
+</section>
+
+<section id="time1" class="k-time">
+<p class="eyebrow">Telling the time</p>
+<h2 class="title">What time is it?</h2>
+<div class="grid4">
+<div class="card clk anim" style="--i:0"><svg aria-label="Clock showing 7:00" viewBox="0 0 200 200" width="200" height="200" style="width:200px;height:200px"><circle cx="100" cy="100" r="92" fill="#FFFDF8" stroke="#1D2A47" stroke-width="6"/><line x1="100.0" y1="16.0" x2="100.0" y2="28.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="142.0" y1="27.3" x2="138.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="172.7" y1="58.0" x2="166.7" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="184.0" y1="100.0" x2="172.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="172.7" y1="142.0" x2="166.7" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="142.0" y1="172.7" x2="138.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="100.0" y1="184.0" x2="100.0" y2="172.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="58.0" y1="172.7" x2="61.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="27.3" y1="142.0" x2="33.3" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="16.0" y1="100.0" x2="28.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="27.3" y1="58.0" x2="33.3" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="58.0" y1="27.3" x2="61.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="100" x2="77.0" y2="139.8" stroke="#1D2A47" stroke-width="11" stroke-linecap="round"/><line x1="100" y1="100" x2="100.0" y2="30.0" stroke="#2E7D4F" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#1D2A47"/></svg><p class="h">o’clock</p><p class="t">It’s seven o’clock.</p><p class="d">7:00</p></div>
+<div class="card clk anim" style="--i:1"><svg aria-label="Clock showing 7:15" viewBox="0 0 200 200" width="200" height="200" style="width:200px;height:200px"><circle cx="100" cy="100" r="92" fill="#FFFDF8" stroke="#1D2A47" stroke-width="6"/><line x1="100.0" y1="16.0" x2="100.0" y2="28.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="142.0" y1="27.3" x2="138.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="172.7" y1="58.0" x2="166.7" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="184.0" y1="100.0" x2="172.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="172.7" y1="142.0" x2="166.7" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="142.0" y1="172.7" x2="138.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="100.0" y1="184.0" x2="100.0" y2="172.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="58.0" y1="172.7" x2="61.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="27.3" y1="142.0" x2="33.3" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="16.0" y1="100.0" x2="28.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="27.3" y1="58.0" x2="33.3" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="58.0" y1="27.3" x2="61.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="100" x2="72.0" y2="136.5" stroke="#1D2A47" stroke-width="11" stroke-linecap="round"/><line x1="100" y1="100" x2="170.0" y2="100.0" stroke="#2E7D4F" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#1D2A47"/></svg><p class="h">quarter past</p><p class="t">It’s quarter past seven.</p><p class="d">7:15</p></div>
+<div class="card clk anim" style="--i:2"><svg aria-label="Clock showing 7:30" viewBox="0 0 200 200" width="200" height="200" style="width:200px;height:200px"><circle cx="100" cy="100" r="92" fill="#FFFDF8" stroke="#1D2A47" stroke-width="6"/><line x1="100.0" y1="16.0" x2="100.0" y2="28.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="142.0" y1="27.3" x2="138.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="172.7" y1="58.0" x2="166.7" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="184.0" y1="100.0" x2="172.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="172.7" y1="142.0" x2="166.7" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="142.0" y1="172.7" x2="138.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="100.0" y1="184.0" x2="100.0" y2="172.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="58.0" y1="172.7" x2="61.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="27.3" y1="142.0" x2="33.3" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="16.0" y1="100.0" x2="28.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="27.3" y1="58.0" x2="33.3" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="58.0" y1="27.3" x2="61.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="100" x2="67.5" y2="132.5" stroke="#1D2A47" stroke-width="11" stroke-linecap="round"/><line x1="100" y1="100" x2="100.0" y2="170.0" stroke="#2E7D4F" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#1D2A47"/></svg><p class="h">half past</p><p class="t">It’s half past seven.</p><p class="d">7:30</p></div>
+<div class="card clk anim" style="--i:3"><svg aria-label="Clock showing 7:45" viewBox="0 0 200 200" width="200" height="200" style="width:200px;height:200px"><circle cx="100" cy="100" r="92" fill="#FFFDF8" stroke="#1D2A47" stroke-width="6"/><line x1="100.0" y1="16.0" x2="100.0" y2="28.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="142.0" y1="27.3" x2="138.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="172.7" y1="58.0" x2="166.7" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="184.0" y1="100.0" x2="172.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="172.7" y1="142.0" x2="166.7" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="142.0" y1="172.7" x2="138.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="100.0" y1="184.0" x2="100.0" y2="172.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="58.0" y1="172.7" x2="61.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="27.3" y1="142.0" x2="33.3" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="16.0" y1="100.0" x2="28.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="27.3" y1="58.0" x2="33.3" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="58.0" y1="27.3" x2="61.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="100" x2="63.5" y2="128.0" stroke="#1D2A47" stroke-width="11" stroke-linecap="round"/><line x1="100" y1="100" x2="30.0" y2="100.0" stroke="#2E7D4F" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#1D2A47"/></svg><p class="h">quarter to</p><p class="t">It’s quarter to eight.</p><p class="d">7:45</p></div>
+</div>
+<div class="band"><p class="lab">Ask and answer</p><p><b>What time</b> do you get up? — I get up <span class="tm">at seven o’clock</span>.</p></div>
+<div class="foot"><p class="blk">3 · Telling the time</p><p class="pg"></p></div>
+<aside>Short hand = hours, long green hand = minutes. With quarter to, we say the NEXT hour: 7:45 = quarter to eight.</aside>
+</section>
+
+<section id="time2" class="k-time">
+<p class="eyebrow">Telling the time</p>
+<h2 class="title">Past and to</h2>
+<div style="display:flex;gap:72px;align-items:center;margin-top:40px">
+<div style="display:flex;align-items:center;gap:24px" class="anim">
+<p style="font-family:'Fredoka',Arial,sans-serif;font-weight:600;font-size:56px;color:#1D2A47;margin:0;width:90px;text-align:right">to</p>
+<svg aria-label="Clock divided in two halves: past on the right, to on the left" viewBox="0 0 200 200" width="200" height="200" style="width:380px;height:380px"><path d="M100 8 A92 92 0 0 1 100 192 Z" fill="#CFE9D8"/><path d="M100 8 A92 92 0 0 0 100 192 Z" fill="#F6E3CF"/><circle cx="100" cy="100" r="92" fill="none" stroke="#1D2A47" stroke-width="6"/><line x1="100" y1="8" x2="100" y2="192" stroke="#1D2A47" stroke-width="3" stroke-dasharray="6 6"/><line x1="100.0" y1="16.0" x2="100.0" y2="28.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="142.0" y1="27.3" x2="138.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="172.7" y1="58.0" x2="166.7" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="184.0" y1="100.0" x2="172.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="172.7" y1="142.0" x2="166.7" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="142.0" y1="172.7" x2="138.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="100.0" y1="184.0" x2="100.0" y2="172.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="58.0" y1="172.7" x2="61.5" y2="166.7" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="27.3" y1="142.0" x2="33.3" y2="138.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="16.0" y1="100.0" x2="28.0" y2="100.0" stroke="#1D2A47" stroke-width="5" stroke-linecap="round"/><line x1="27.3" y1="58.0" x2="33.3" y2="61.5" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><line x1="58.0" y1="27.3" x2="61.5" y2="33.3" stroke="#1D2A47" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#1D2A47"/></svg>
+<p style="font-family:'Fredoka',Arial,sans-serif;font-weight:600;font-size:56px;color:#2E7D4F;margin:0;width:120px">past</p>
+</div>
+<div class="rows" style="flex:1">
+<div class="rw anim" style="--i:1"><p class="d">8:10</p><p class="t">It’s ten <span class="tm">past</span> eight.</p></div>
+<div class="rw anim" style="--i:2"><p class="d">8:20</p><p class="t">It’s twenty <span class="tm">past</span> eight.</p></div>
+<div class="rw anim" style="--i:3"><p class="d">8:25</p><p class="t">It’s twenty-five <span class="tm">past</span> eight.</p></div>
+<div class="rw anim" style="--i:4"><p class="d">8:40</p><p class="t">It’s twenty <b>to</b> nine.</p></div>
+<div class="rw anim" style="--i:5"><p class="d">8:50</p><p class="t">It’s ten <b>to</b> nine.</p></div>
+</div>
+</div>
+<div class="band"><p class="lab">Remember</p><p>1 to 30 minutes → <span class="tm">past</span> + this hour · 31 to 59 minutes → <b>to</b> + the next hour</p></div>
+<div class="foot"><p class="blk">3 · Telling the time</p><p class="pg"></p></div>
+<aside>Point at the right half of the clock for past and the left half for to. Practise with real times from the school timetable.</aside>
+</section>
+
+<section id="b4" class="bc k-adv" data-transition="fade">
+<p class="num">4</p>
+<h2>Adverbs of frequency</h2>
+<div class="topics"><p style="--i:0">always · usually · often</p><p style="--i:1">sometimes · rarely · never</p><p style="--i:2">How often…?</p></div>
+<aside>Block 4: how often we do things.</aside>
+</section>
+
+<section id="adv1" class="k-adv">
+<p class="eyebrow">Adverbs of frequency</p>
+<h2 class="title">How often?</h2>
+<div class="scale">
+<div class="sc"><p class="w">always</p><div class="track"><div class="fill" style="width:1040px;--i:0"></div></div><p class="p">100%</p></div>
+<div class="sc"><p class="w">usually</p><div class="track"><div class="fill" style="width:936px;--i:1"></div></div><p class="p">90%</p></div>
+<div class="sc"><p class="w">often</p><div class="track"><div class="fill" style="width:728px;--i:2"></div></div><p class="p">70%</p></div>
+<div class="sc"><p class="w">sometimes</p><div class="track"><div class="fill" style="width:520px;--i:3"></div></div><p class="p">50%</p></div>
+<div class="sc"><p class="w">rarely</p><div class="track"><div class="fill" style="width:104px;--i:4"></div></div><p class="p">10%</p></div>
+<div class="sc"><p class="w">hardly ever</p><div class="track"><div class="fill" style="width:52px;--i:5"></div></div><p class="p">5%</p></div>
+<div class="sc"><p class="w">never</p><div class="track"></div><p class="p">0%</p></div>
+</div>
+<div class="foot"><p class="blk">4 · Adverbs of frequency</p><p class="pg"></p></div>
+<aside>Catalan: always = sempre, usually = normalment, often = sovint, sometimes = de vegades, rarely = rarament, hardly ever = gairebé mai, never = mai.</aside>
+</section>
+
+<section id="adv2" class="k-adv">
+<p class="eyebrow">Adverbs of frequency</p>
+<h2 class="title">Where does the adverb go?</h2>
+<div class="grid2">
+<div class="card anim" style="--i:0"><p class="h">Before the main verb</p>
+<div class="struct"><p class="chip">subject</p><p class="plus">+</p><p class="chip c-adv">adverb</p><p class="plus">+</p><p class="chip c-v">verb</p></div>
+<p class="ex" style="margin-top:12px">She <span class="adv">always</span> <span class="v">gets up</span> at seven.<br>I <span class="adv">never</span> <span class="v">play</span> video games at night.</p></div>
+<div class="card anim" style="--i:1"><p class="h">After am / is / are</p>
+<div class="struct"><p class="chip">subject</p><p class="plus">+</p><p class="chip c-v">am / is / are</p><p class="plus">+</p><p class="chip c-adv">adverb</p></div>
+<p class="ex" style="margin-top:12px">He <span class="v">is</span> <span class="adv">never</span> late.<br>We <span class="v">are</span> <span class="adv">usually</span> tired on Mondays.</p></div>
+</div>
+<div class="band"><p class="lab">How often…?</p><p><span class="tm">every day</span> · <span class="tm">once a week</span> · <span class="tm">twice a week</span> · <span class="tm">three times a month</span> → at the end: I play football <span class="tm">twice a week</span>.</p></div>
+<div class="foot"><p class="blk">4 · Adverbs of frequency</p><p class="pg"></p></div>
+<aside>Common mistake: “I go always to school by bus.” Correct: “I always go to school by bus.”</aside>
+</section>
+
+<section id="b5" class="bc k-qw" data-transition="fade">
+<p class="num">5</p>
+<h2>Question words</h2>
+<div class="topics"><p style="--i:0">What · When · Where</p><p style="--i:1">Who · How · How often · Why</p><p style="--i:2">interview and report</p></div>
+<aside>Block 5: asking questions about routines and reporting the answers.</aside>
+</section>
+
+<section id="qwords" class="k-qw">
+<p class="eyebrow">Question words</p>
+<h2 class="title">Ask about routines</h2>
+<div class="grid4">
+<div class="qcard anim" style="--i:0"><p class="w">What</p><p class="ca">què</p><p class="e">What do you have for breakfast?</p></div>
+<div class="qcard anim" style="--i:1"><p class="w">What time</p><p class="ca">a quina hora</p><p class="e">What time do you get up?</p></div>
+<div class="qcard anim" style="--i:2"><p class="w">When</p><p class="ca">quan</p><p class="e">When do you do your homework?</p></div>
+<div class="qcard anim" style="--i:3"><p class="w">Where</p><p class="ca">on</p><p class="e">Where do you have lunch?</p></div>
+<div class="qcard anim" style="--i:4"><p class="w">Who</p><p class="ca">qui</p><p class="e">Who do you live with?</p></div>
+<div class="qcard anim" style="--i:5"><p class="w">How</p><p class="ca">com</p><p class="e">How do you go to school?</p></div>
+<div class="qcard anim" style="--i:6"><p class="w">How often</p><p class="ca">cada quant</p><p class="e">How often do you play sport?</p></div>
+<div class="qcard anim" style="--i:7"><p class="w">Why</p><p class="ca">per què</p><p class="e">Why do you get up early? — Because…</p></div>
+</div>
+<div class="foot"><p class="blk">5 · Question words</p><p class="pg"></p></div>
+<aside>The interactive Question Words activity practises these eight words in four stages: learn, match, build and do or does.</aside>
+</section>
+
+<section id="interview" class="k-qw">
+<p class="eyebrow">Question words</p>
+<h2 class="title">Interview and report</h2>
+<div class="struct" style="margin-top:32px"><p class="chip c-qw">question word</p><p class="plus">+</p><p class="chip c-v">do / does</p><p class="plus">+</p><p class="chip">subject</p><p class="plus">+</p><p class="chip">verb?</p></div>
+<div style="display:flex;align-items:center;gap:32px;margin-top:40px">
+<div class="card anim" style="--i:0;flex:1"><p class="h">1 · Interview your partner</p><p class="ex"><span class="qw">What time</span> <span class="v">do</span> you get up?<br>— I get up at half past seven.<br><span class="qw">How</span> <span class="v">do</span> you go to school?<br>— I walk.</p></div>
+<x-shape kind="arrow-right" style="background:#C0392B;width:96px;height:48px"></x-shape>
+<div class="card anim" style="--i:1;flex:1"><p class="h">2 · Report: he / she</p><p class="ex">She <span class="v">gets up</span> at half past seven.<br>She <span class="v">walks</span> to school.<br><br><span class="ca">I → she · get → gets · walk → walks</span></p></div>
+</div>
+<div class="foot"><p class="blk">5 · Question words</p><p class="pg"></p></div>
+<aside>First, students ask and note the answers. Then they write the report in the third person: remember the -s.</aside>
+</section>
+
+<section id="b6" class="bc k-cn" data-transition="fade">
+<p class="num">6</p>
+<h2>Writing: my daily routine</h2>
+<div class="topics"><p style="--i:0">connectors</p><p style="--i:1">a model text</p><p style="--i:2">plan and check</p></div>
+<aside>Block 6: we put everything together in a text about our day.</aside>
+</section>
+
+<section id="connectors" class="k-cn">
+<p class="eyebrow">Writing</p>
+<h2 class="title">Connectors</h2>
+<div class="grid2">
+<div class="card anim" style="--i:0"><p class="h">Put your day in order</p>
+<p class="ex"><span class="cn">First,</span> I wake up at seven.<br><span class="cn">Then</span> I have a shower.<br><span class="cn">Next,</span> I get dressed.<br><span class="cn">After that,</span> I have breakfast.<br><span class="cn">Finally,</span> I go to school.</p></div>
+<div class="card anim" style="--i:1"><p class="h">Join your ideas</p>
+<p class="ex"><span class="cn">and</span> — I get up <span class="cn">and</span> I have a shower.<br><span class="cn">but</span> — I like tea, <span class="cn">but</span> I don’t like milk.<br><span class="cn">because</span> — I’m tired <span class="cn">because</span> I get up early.<br><span class="cn">so</span> — I live near school, <span class="cn">so</span> I walk.<br><span class="cn">also</span> — I <span class="cn">also</span> play the guitar.</p></div>
+</div>
+<div class="band"><p class="lab">Tip</p><p>Put a comma after First, Next, After that and Finally.</p></div>
+<div class="foot"><p class="blk">6 · Writing: my daily routine</p><p class="pg"></p></div>
+<aside>Catalan: First = primer, Then = després, After that = després d’això, Finally = finalment, but = però, because = perquè, so = així que, also = també.</aside>
+</section>
+
+<section id="model" class="k-cn">
+<p class="eyebrow">Writing</p>
+<h2 class="title">A model text: my school day</h2>
+<div class="model anim" style="--i:0">
+<p><span class="tm">On school days</span>, I <span class="adv">usually</span> <span class="v">wake up</span> <span class="tm">at seven o’clock</span>. <span class="cn">First,</span> I <span class="v">have</span> a shower <span class="cn">and then</span> I <span class="v">have</span> breakfast with my family. I <span class="adv">always</span> <span class="v">go</span> to school by bus <span class="cn">because</span> I <span class="v">live</span> far away. <span class="cn">After that,</span> I <span class="v">have</span> lunch at school <span class="tm">at half past one</span>. <span class="tm">In the afternoon</span>, I <span class="adv">sometimes</span> <span class="v">play</span> football, <span class="cn">but</span> I <span class="adv">never</span> <span class="v">play</span> video games before my homework. <span class="cn">Finally,</span> I <span class="v">go</span> to bed <span class="tm">at ten o’clock</span>.</p>
+</div>
+<div class="key"><p class="chip c-v">verbs</p><p class="chip c-adv">adverbs</p><p class="chip c-tm">time expressions</p><p class="chip c-cn">connectors</p></div>
+<div class="foot"><p class="blk">6 · Writing: my daily routine</p><p class="pg"></p></div>
+<aside>Read the text together. Ask students to find one example of each colour and say why it goes there.</aside>
+</section>
+
+<section id="plan" class="k-cn">
+<p class="eyebrow">Writing</p>
+<h2 class="title">Plan and check your text</h2>
+<div class="grid3" style="margin-top:40px">
+<div class="card soft anim" style="--i:0"><p class="h">Morning</p><p class="s">What time do you wake up? What do you have for breakfast? How do you go to school?</p></div>
+<div class="card soft anim" style="--i:1"><p class="h">Afternoon</p><p class="s">Where do you have lunch? What do you do after school? How often?</p></div>
+<div class="card soft anim" style="--i:2"><p class="h">Evening</p><p class="s">When do you do your homework? What time do you have dinner and go to bed?</p></div>
+</div>
+<div class="checks">
+<div class="ck"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>Present simple verbs</p></div>
+<div class="ck"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>At least 3 adverbs of frequency</p></div>
+<div class="ck"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>Times: at seven o’clock, at half past…</p></div>
+<div class="ck"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>Connectors: First, Then, Finally…</p></div>
+<div class="ck"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>Capital letters and full stops</p></div>
+<div class="ck"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>One paragraph for each part of the day</p></div>
+</div>
+<div class="foot"><p class="blk">6 · Writing: my daily routine</p><p class="pg"></p></div>
+<aside>Students plan with the questions, write, and then use the checklist before they hand in the text. Peer feedback can use the same checklist.</aside>
+</section>
+
+<section id="b7" class="bc k-adj" data-transition="fade">
+<p class="num">7</p>
+<h2>Describing people</h2>
+<div class="topics"><p style="--i:0">What does he look like?</p><p style="--i:1">What is she like?</p></div>
+<aside>Block 7: appearance and personality, which we need for the superhero project.</aside>
+</section>
+
+<section id="looks" class="k-adj">
+<p class="eyebrow">Describing people</p>
+<h2 class="title">What does he / she look like?</h2>
+<div class="grid2">
+<div class="card anim" style="--i:0"><p class="h">is</p><p class="s">height, body and age</p>
+<p class="ex"><span class="adj">tall</span> · <span class="adj">short</span> · <span class="adj">slim</span> · <span class="adj">strong</span> · <span class="adj">young</span> · <span class="adj">old</span></p>
+<p class="ex" style="margin-top:12px">She <span class="v">is</span> <span class="adj">tall</span> and <span class="adj">slim</span>.<br>My grandpa <span class="v">is</span> <span class="adj">old</span> and <span class="adj">bald</span>.</p></div>
+<div class="card anim" style="--i:1"><p class="h">has got</p><p class="s">hair, eyes and other features</p>
+<div class="struct"><p class="chip c-adj">length</p><p class="plus">+</p><p class="chip c-adj">style</p><p class="plus">+</p><p class="chip c-adj">colour</p><p class="plus">+</p><p class="chip">hair</p></div>
+<p class="ex" style="margin-top:12px">He <span class="v">has got</span> <span class="adj">short curly brown</span> hair.<br>She <span class="v">has got</span> <span class="adj">green</span> eyes and glasses.</p></div>
+</div>
+<div class="band"><p class="lab">Hair</p><p><span class="adj">long / short</span> · <span class="adj">straight / wavy / curly</span> · <span class="adj">black / brown / blonde / red / grey</span></p></div>
+<div class="foot"><p class="blk">7 · Describing people</p><p class="pg"></p></div>
+<aside>Common mistake: “She has long hair blonde.” The order is length, style, colour: She has got long blonde hair.</aside>
+</section>
+
+<section id="personality" class="k-adj">
+<p class="eyebrow">Describing people</p>
+<h2 class="title">What is he / she like?</h2>
+<div class="pairs">
+<div class="pr anim" style="--i:0"><p>hard-working</p><p class="vs">↔</p><p>lazy</p></div>
+<div class="pr anim" style="--i:1"><p>patient</p><p class="vs">↔</p><p>impatient</p></div>
+<div class="pr anim" style="--i:2"><p>polite</p><p class="vs">↔</p><p>rude</p></div>
+<div class="pr anim" style="--i:3"><p>generous</p><p class="vs">↔</p><p>selfish</p></div>
+<div class="pr anim" style="--i:4"><p>optimistic</p><p class="vs">↔</p><p>pessimistic</p></div>
+<div class="pr anim" style="--i:5"><p>outgoing</p><p class="vs">↔</p><p>shy</p></div>
+</div>
+<div class="band"><p class="lab">More words</p><p><span class="adj">brave</span> · <span class="adj">kind</span> · <span class="adj">funny</span> · <span class="adj">clever</span> · <span class="adj">friendly</span> · <span class="adj">calm</span> · <span class="adj">talkative</span></p></div>
+<p class="lead">My best friend <span class="v">is</span> very <span class="adj">funny</span> and a bit <span class="adj">shy</span>.</p>
+<div class="foot"><p class="blk">7 · Describing people</p><p class="pg"></p></div>
+<aside>“What does he look like?” asks about appearance. “What is he like?” asks about personality. Use very or a bit to make the adjective stronger or softer.</aside>
+</section>
+
+<section id="b8" class="bc k-hero" data-transition="fade">
+<img src="img/1ebc7ac8a1.svg" alt="Superhero" style="position:absolute;left:1320px;top:300px;width:420px;height:420px;object-fit:contain">
+<p class="num">8</p>
+<h2 style="width:1150px">Create your own superhero</h2>
+<div class="topics"><p style="--i:0">design</p><p style="--i:1">answer</p><p style="--i:2">write</p><p style="--i:3">share</p></div>
+<aside>Block 8: the final project of the term. It uses everything we learned: present simple, routines, appearance and personality.</aside>
+</section>
+
+<section id="hero1" class="k-hero">
+<p class="eyebrow" style="color:#C0392B">Final project</p>
+<h2 class="title">Four steps to your superhero</h2>
+<div class="grid4">
+<div class="stp anim" style="--i:0"><p class="b">A</p><p class="h">Design</p><p class="s">Draw your hero: face, hair, clothes, colours and a symbol.</p></div>
+<div class="stp anim" style="--i:1"><p class="b">B</p><p class="h">Answer</p><p class="s">7 questions: name, boy or girl, appearance, personality, clothes, powers, home and how he / she helps people.</p></div>
+<div class="stp anim" style="--i:2"><p class="b">C</p><p class="h">Write</p><p class="s">A description of 6–10 sentences. Use your answers from B.</p></div>
+<div class="stp anim" style="--i:3"><p class="b">★</p><p class="h">Share</p><p class="s">Present your superhero to the class and hand in your text.</p></div>
+</div>
+<div class="foot"><p class="blk" style="color:#1D2A47">8 · Superhero project</p><p class="pg"></p></div>
+<aside>Students can do the project on the worksheet or in the interactive Superhero web activity. Remember to share the link from the activity’s Share menu.</aside>
+</section>
+
+<section id="hero2" class="k-hero">
+<p class="eyebrow" style="color:#C0392B">Final project</p>
+<h2 class="title">A model: Luna</h2>
+<div class="model anim" style="--i:0;margin-top:32px">
+<p>This is Luna. She <span class="v">is</span> <span class="adj">short</span> and very <span class="adj">brave</span>. She <span class="v">has got</span> <span class="adj">short dark</span> hair and glasses. She <span class="v">wears</span> a red cape and blue boots. She <span class="v">can fly</span> and she <span class="v">can control</span> lightning. She <span class="v">lives</span> in a big city. She <span class="v">helps</span> people at night and <span class="v">keeps</span> the city safe.</p>
+</div>
+<div class="grid3" style="margin-top:32px;gap:24px">
+<div class="card soft anim" style="--i:1"><p class="t"><span class="v">is</span> + adjective</p><p class="s">She is brave.</p></div>
+<div class="card soft anim" style="--i:2"><p class="t"><span class="v">has got / wears</span> + noun</p><p class="s">She wears a red cape.</p></div>
+<div class="card soft anim" style="--i:3"><p class="t"><span class="v">can</span> + verb (no -s)</p><p class="s">She can fly.</p></div>
+</div>
+<div class="foot"><p class="blk" style="color:#1D2A47">8 · Superhero project</p><p class="pg"></p></div>
+<aside>Remember he / she + verb-s: she lives, she helps, she wears. But after can, the verb has no -s: she can fly.</aside>
+</section>
+
+<section id="hero3" class="k-hero">
+<p class="eyebrow" style="color:#C0392B">Final project</p>
+<h2 class="title">How is it assessed?</h2>
+<div class="grid3" style="gap:24px">
+<div class="card anim" style="--i:0;box-shadow:6px 6px 0 #D62839"><p class="h" style="color:#1D2A47">Content · 2</p><p class="s">You answer all 7 questions and add details.</p></div>
+<div class="card anim" style="--i:1;box-shadow:6px 6px 0 #D62839"><p class="h" style="color:#1D2A47">Grammar · 2</p><p class="s">is, has got, can + verb, he / she + verb-s.</p></div>
+<div class="card anim" style="--i:2;box-shadow:6px 6px 0 #D62839"><p class="h" style="color:#1D2A47">Vocabulary · 2</p><p class="s">Appearance, personality, clothes, colours, powers.</p></div>
+<div class="card anim" style="--i:3;box-shadow:6px 6px 0 #D62839"><p class="h" style="color:#1D2A47">Writing · 2</p><p class="s">6–10 sentences, capital letters, full stops, connectors.</p></div>
+<div class="card anim" style="--i:4;box-shadow:6px 6px 0 #D62839"><p class="h" style="color:#1D2A47">Creativity · 2</p><p class="s">An original hero, a clear drawing and tidy work.</p></div>
+<div class="card soft anim" style="--i:5"><p class="h" style="color:#1D2A47">Total · 10</p><p class="s">AE 9–10 · AN 7–8.5 · AS 5–6.5 · NA under 5</p></div>
+</div>
+<div class="foot"><p class="blk" style="color:#1D2A47">8 · Superhero project</p><p class="pg"></p></div>
+<aside>These are the five criteria of the teacher’s rubric. Students can use them as a checklist before they hand in the project.</aside>
+</section>
+
+<section id="end" class="end">
+<p class="eyebrow">End of the 1st term</p>
+<h2>Well done! Now I can…</h2>
+<div class="can">
+<div class="ck anim" style="--i:0"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>talk about my daily routine</p></div>
+<div class="ck anim" style="--i:1"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>use the present simple and to be</p></div>
+<div class="ck anim" style="--i:2"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>tell the time</p></div>
+<div class="ck anim" style="--i:3"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>say how often I do things</p></div>
+<div class="ck anim" style="--i:4"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>ask and answer questions</p></div>
+<div class="ck anim" style="--i:5"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>write a text with connectors</p></div>
+<div class="ck anim" style="--i:6"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>describe people</p></div>
+<div class="ck anim" style="--i:7"><x-icon name="CheckCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p>create my own superhero</p></div>
+</div>
+<p class="credit">Icons: OpenMoji (openmoji.org), CC BY-SA 4.0</p>
+<aside>Use this slide as a self-assessment: students show with their fingers from 1 to 3 how well they can do each thing.</aside>
+</section>
+
+</main>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<nav id="bar" aria-label="Slide controls"><button id="bp" aria-label="Previous">◀</button><span id="cnt">1</span><button id="bn" aria-label="Next">▶</button><button id="bnotes">Notes (N)</button><button id="bfs">Full screen (F)</button></nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),S=[...stage.children],cnt=document.getElementById('cnt'),notes=document.getElementById('notes');
+let i=0;
+function frags(s){return [...s.querySelectorAll('.fragment')].map((f,k)=>({f,k,ix:f.dataset.fragmentIndex!==undefined?+f.dataset.fragmentIndex:null}))
+  .sort((a,b)=>((a.ix??a.k)-(b.ix??b.k))||a.k-b.k).map(o=>o.f)}
+function groups(s){const g=[];let last=null;frags(s).forEach(f=>{const ix=f.dataset.fragmentIndex;if(ix!==undefined&&ix===last&&g.length)g[g.length-1].push(f);else g.push([f]);last=ix});return g}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n,all){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  groups(s).forEach(g=>g.forEach(f=>{f.classList.toggle('visible',!!all);f.classList.remove('current-fragment')}));
+  s.classList.add('on');cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
+  const a=s.querySelector('aside');notes.innerHTML='<b>Notes · slide '+(i+1)+'</b>'+(a?a.innerHTML:'—')}
+function next(){const g=groups(S[i]),h=g.find(x=>!x[0].classList.contains('visible'));
+  if(h){S[i].querySelectorAll('.current-fragment').forEach(f=>f.classList.remove('current-fragment'));h.forEach(f=>f.classList.add('visible','current-fragment'))}
+  else if(i<S.length-1)show(i+1,false)}
+function prev(){const g=groups(S[i]).filter(x=>x[0].classList.contains('visible'));
+  if(g.length){g[g.length-1].forEach(f=>f.classList.remove('visible','current-fragment'))}else if(i>0)show(i-1,true)}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))if(e.key===' '||e.key==='Enter')return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1,true);
+  else if(e.key==='n'||e.key==='N')notes.classList.toggle('on');
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+stage.addEventListener('click',e=>{if(e.clientX<innerWidth/3)prev();else next()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null});
+document.getElementById('bp').onclick=prev;document.getElementById('bn').onclick=next;
+document.getElementById('bnotes').onclick=()=>notes.classList.toggle('on');
+document.getElementById('bfs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('resize',fit);fit();const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>
