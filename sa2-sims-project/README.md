@@ -166,6 +166,7 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | Type | Material | Link |
 | --- | --- | --- |
 | PDF | Homework 1 · A · fillable | [File](homework-1/HOMEWORK_1_ADJECTIVES_A.pdf) |
+| PDF | Homework 1 · A+ challenge · fillable, harder: less support, more writing | [File](homework-1/HOMEWORK_1_ADJECTIVES_Aplus_challenge.pdf) |
 | PDF | Homework 1 · B accessible · fillable, with Catalan support | [File](homework-1/HOMEWORK_1_ADJECTIVES_B_accessible.pdf) |
 | PDF | Homework 1 · C adapted · fillable, tick the right words | [File](homework-1/HOMEWORK_1_ADJECTIVES_C_adapted.pdf) |
 | PDF | Homework 1 · F first steps · print: trace, colour, circle | [File](homework-1/HOMEWORK_1_ADJECTIVES_F_first_steps.pdf) |
@@ -175,6 +176,7 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | Type | Material | Link |
 | --- | --- | --- |
 | PDF | Homework 2 · A · fillable | [File](homework-2/HOMEWORK_2_PEOPLE_CLOTHES_A.pdf) |
+| PDF | Homework 2 · A+ challenge · fillable, harder: less support, more writing | [File](homework-2/HOMEWORK_2_PEOPLE_CLOTHES_Aplus_challenge.pdf) |
 | PDF | Homework 2 · B accessible · fillable, with Catalan support | [File](homework-2/HOMEWORK_2_PEOPLE_CLOTHES_B_accessible.pdf) |
 | PDF | Homework 2 · C adapted · fillable, tick the right words | [File](homework-2/HOMEWORK_2_PEOPLE_CLOTHES_C_adapted.pdf) |
 | PDF | Homework 2 · F first steps · print: trace, colour, circle | [File](homework-2/HOMEWORK_2_PEOPLE_CLOTHES_F_first_steps.pdf) |
@@ -184,6 +186,7 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | Type | Material | Link |
 | --- | --- | --- |
 | PDF | Homework 3 · A · fillable | [File](homework-3/HOMEWORK_3_MY_DAY_A.pdf) |
+| PDF | Homework 3 · A+ challenge · fillable, harder: less support, more writing | [File](homework-3/HOMEWORK_3_MY_DAY_Aplus_challenge.pdf) |
 | PDF | Homework 3 · B accessible · fillable, with Catalan support | [File](homework-3/HOMEWORK_3_MY_DAY_B_accessible.pdf) |
 | PDF | Homework 3 · C adapted · fillable, tick the right words | [File](homework-3/HOMEWORK_3_MY_DAY_C_adapted.pdf) |
 | PDF | Homework 3 · F first steps · print: trace, colour, circle | [File](homework-3/HOMEWORK_3_MY_DAY_F_first_steps.pdf) |
@@ -193,6 +196,7 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | Type | Material | Link |
 | --- | --- | --- |
 | PDF | Homework 4 · A · fillable | [File](homework-4/HOMEWORK_4_HOUSE_FURNITURE_A.pdf) |
+| PDF | Homework 4 · A+ challenge · fillable, harder: less support, more writing | [File](homework-4/HOMEWORK_4_HOUSE_FURNITURE_Aplus_challenge.pdf) |
 | PDF | Homework 4 · B accessible · fillable, with Catalan support | [File](homework-4/HOMEWORK_4_HOUSE_FURNITURE_B_accessible.pdf) |
 | PDF | Homework 4 · C adapted · fillable, tick the right words | [File](homework-4/HOMEWORK_4_HOUSE_FURNITURE_C_adapted.pdf) |
 | PDF | Homework 4 · F first steps · print: trace, colour, circle | [File](homework-4/HOMEWORK_4_HOUSE_FURNITURE_F_first_steps.pdf) |
@@ -202,6 +206,7 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | Type | Material | Link |
 | --- | --- | --- |
 | PDF | Homework 5 · A · fillable | [File](homework-5/HOMEWORK_5_THERE_IS_PREPOSITIONS_A.pdf) |
+| PDF | Homework 5 · A+ challenge · fillable, harder: less support, more writing | [File](homework-5/HOMEWORK_5_THERE_IS_PREPOSITIONS_Aplus_challenge.pdf) |
 | PDF | Homework 5 · B accessible · fillable, with Catalan support | [File](homework-5/HOMEWORK_5_THERE_IS_PREPOSITIONS_B_accessible.pdf) |
 | PDF | Homework 5 · C adapted · fillable, tick the right words | [File](homework-5/HOMEWORK_5_THERE_IS_PREPOSITIONS_C_adapted.pdf) |
 | PDF | Homework 5 · F first steps · print: trace, colour, circle | [File](homework-5/HOMEWORK_5_THERE_IS_PREPOSITIONS_F_first_steps.pdf) |
@@ -211,6 +216,7 @@ Slides, games and interactive pages open in the browser from the website. PDFs a
 | Type | Material | Link |
 | --- | --- | --- |
 | PDF | Homework 6 · A · fillable | [File](homework-6/HOMEWORK_6_CITY_DIRECTIONS_A.pdf) |
+| PDF | Homework 6 · A+ challenge · fillable, harder: less support, more writing | [File](homework-6/HOMEWORK_6_CITY_DIRECTIONS_Aplus_challenge.pdf) |
 | PDF | Homework 6 · B accessible · fillable, with Catalan support | [File](homework-6/HOMEWORK_6_CITY_DIRECTIONS_B_accessible.pdf) |
 | PDF | Homework 6 · C adapted · fillable, tick the right words | [File](homework-6/HOMEWORK_6_CITY_DIRECTIONS_C_adapted.pdf) |
 | PDF | Homework 6 · F first steps · print: trace, colour, circle | [File](homework-6/HOMEWORK_6_CITY_DIRECTIONS_F_first_steps.pdf) |
