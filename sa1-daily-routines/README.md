@@ -56,6 +56,10 @@ Slides, games and interactive pages open in the browser from the website. PDFs o
 | Slides | Interview and report · do / does, interview, report and self-assessment | [Open](https://csanc133-netizen.github.io/1ESOANG/sa1-daily-routines/speaking-writing/interview-and-report/) |
 | Interactive | Ben’s Daily Routine · model text, paragraphs and connectors | [Open](https://csanc133-netizen.github.io/1ESOANG/sa1-daily-routines/speaking-writing/bens-daily-routine/) |
 | Slides | Writing: my daily routine · plan, write, check and peer review | [Open](https://csanc133-netizen.github.io/1ESOANG/sa1-daily-routines/speaking-writing/writing-my-daily-routine/) |
+| PDF | Daily routines around the world · A · research: two websites, check them, compare and share | [File](speaking-writing/daily-routines-around-the-world/Daily_Routines_Around_the_World_A.pdf) |
+| PDF | Daily routines around the world · B accessible · Catalan support and word bank | [File](speaking-writing/daily-routines-around-the-world/Daily_Routines_Around_the_World_B_Accessible.pdf) |
+| PDF | Daily routines around the world · C adapted · two websites given by the teacher | [File](speaking-writing/daily-routines-around-the-world/Daily_Routines_Around_the_World_C_Adapted.pdf) |
+| PDF | Daily routines around the world · teacher guide · session plan, checked websites, levels and observation grid | [File](speaking-writing/daily-routines-around-the-world/Daily_Routines_Around_the_World_teacher_guide.pdf) |
 
 ## Block 5 · Describing people
 
