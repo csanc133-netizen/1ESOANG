@@ -199,7 +199,7 @@ body.playing .sky{display:none}body.playing .top{padding-bottom:12px}body.playin
 <div class="flash" id="flash"></div>
 </div>
 
-<script>
+<style>.sa-hear{display:inline-grid;place-items:center;width:34px;height:34px;min-width:34px;border-radius:50%;border:2px solid currentColor;background:#fff;color:inherit;cursor:pointer;vertical-align:middle;margin:0 0 0 6px;padding:0;line-height:1}.sa-hear svg{width:18px;height:18px}.sa-hear:hover{background:#0000000f}.sa-hear:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}</style><script src="../../audio/sims-audio.js"></script><script>var SPK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-say]');if(h){e.preventDefault();e.stopPropagation();SimsAudio.say(h.getAttribute('data-say'))}},true);</script><script>
 const CARDS = [["hospital", "Places", "n", ["doctor", "nurse", "ill", "ambulance"]], ["school", "Places", "n", ["students", "teacher", "learn", "class"]], ["library", "Places", "n", ["books", "read", "borrow", "quiet"]], ["supermarket", "Places", "n", ["food", "buy", "shop", "trolley"]], ["bank", "Places", "n", ["money", "euros", "card", "save"]], ["post office", "Places", "n", ["letter", "send", "stamp", "parcel"]], ["cinema", "Places", "n", ["film", "watch", "screen", "popcorn"]], ["museum", "Places", "n", ["art", "old", "visit", "paintings"]], ["police station", "Places", "n", ["officer", "thief", "car", "help"]], ["fire station", "Places", "n", ["truck", "water", "burn", "emergency"]], ["bus station", "Places", "n", ["ticket", "travel", "wait", "stop"]], ["train station", "Places", "n", ["platform", "ticket", "travel", "railway"]], ["park", "Places", "n", ["trees", "grass", "play", "green"]], ["café", "Places", "n", ["coffee", "drink", "cake", "cup"]], ["restaurant", "Places", "n", ["eat", "food", "dinner", "waiter"]], ["sports centre", "Places", "n", ["gym", "basketball", "exercise", "swim"]], ["swimming pool", "Places", "n", ["water", "summer", "wet", "sport"]], ["hotel", "Places", "n", ["sleep", "room", "holiday", "tourists"]], ["bakery", "Places", "n", ["bread", "cakes", "buy", "morning"]], ["pharmacy", "Places", "n", ["medicine", "ill", "chemist", "pills"]], ["stadium", "Places", "n", ["football", "match", "fans", "big"]], ["zoo", "Places", "n", ["animals", "lions", "monkeys", "visit"]], ["town hall", "Places", "n", ["mayor", "city", "square", "important"]], ["shopping centre", "Places", "n", ["shops", "buy", "clothes", "big"]], ["street", "City", "n", ["road", "cars", "city", "walk"]], ["square", "City", "n", ["centre", "fountain", "people", "meet"]], ["river", "City", "n", ["water", "long", "bridge", "fish"]], ["mountain", "City", "n", ["high", "snow", "climb", "big"]], ["map", "City", "n", ["streets", "find", "places", "paper"]], ["mayor", "City", "n", ["town hall", "city", "boss", "person"]], ["bridge", "City", "n", ["river", "cross", "over", "water"]], ["traffic lights", "Directions", "n", ["red", "green", "stop", "cars"]], ["roundabout", "Directions", "n", ["circle", "cars", "road", "turn"]], ["turn left", "Directions", "x", ["right", "street", "corner", "hand"]], ["go straight on", "Directions", "x", ["forward", "turn", "ahead", "walk"]], ["opposite", "Directions", "x", ["in front of", "across", "street", "side"]], ["next to", "Directions", "x", ["near", "beside", "close", "side"]], ["between", "Directions", "x", ["middle", "two", "next to", "centre"]]];
 const $ = s => document.querySelector(s);
 const KEY = 'cityTaboo.v1';
@@ -223,7 +223,7 @@ function renderTeams() {
   const t = $('#teams'); t.style.setProperty('--n', S.n);
   t.innerHTML = Array.from({length: S.n}, (_, i) => `<div class="team${(screen === 'sPlay' || screen === 'sSum') && i === S.turn ? ' turn' : ''}"><span class="nm">${esc(S.names[i])}</span><span class="pt">${S.pts[i]}</span><span class="adj"><button data-a="${i}" data-d="-1" aria-label="${esc(S.names[i])}: minus one point">−</button><button data-a="${i}" data-d="1" aria-label="${esc(S.names[i])}: plus one point">+</button></span></div>`).join('');
 }
-$('#teams').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b) return; S.pts[+b.dataset.a] += +b.dataset.d; save(); renderTeams(); });
+$('#teams').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b) return; S.pts[+b.dataset.a] = Math.max(0, S.pts[+b.dataset.a] + +b.dataset.d); save(); renderTeams(); });
 function renderNames() {
   $('#tN').textContent = S.n;
   $('#names').innerHTML = Array.from({length: S.n}, (_, i) => `<input aria-label="Name of team ${i + 1}" value="${esc(S.names[i])}" data-i="${i}" maxlength="18">`).join('');
@@ -259,21 +259,21 @@ function tick() {
   $('#clock').classList.toggle('low', R.left <= 10);
 }
 function go() {
-  if (R.run) return; R.run = true; $('#cover').hidden = true; R.cur = draw(); card(R.cur); setBtns(true); tone([523, 784]);
-  timer = setInterval(() => { R.left--; tick(); if (R.left <= 5 && R.left > 0) tone([880], .06, 'square'); if (R.left <= 0) end(); }, 1000);
+  if (R.run) return; R.run = true; $('#cover').hidden = true; R.cur = draw(); card(R.cur); setBtns(true); SimsAudio.sfx('start');
+  timer = setInterval(() => { R.left--; tick(); if (R.left <= 5 && R.left > 0) SimsAudio.sfx('tick', .55); if (R.left <= 0) end(); }, 1000);
 }
 function flash(c) { const f = $('#flash'); f.className = 'flash'; void f.offsetWidth; f.className = 'flash ' + c; }
 function act(kind) {
   if (!R || !R.run) return;
   const w = CARDS[R.cur][0];
-  if (kind === 'g') { R.g++; S.pts[S.turn]++; tone([660, 990]); flash('ok'); }
-  if (kind === 'x') { R.x++; tone([180, 140], .16, 'sawtooth'); flash('bad'); }
-  if (kind === 'p') tone([420], .08, 'triangle');
+  if (kind === 'g') { R.g++; S.pts[S.turn]++; SimsAudio.sfx('correct'); flash('ok'); }
+  if (kind === 'x') { R.x++; SimsAudio.sfx('wrong'); flash('bad'); }
+  if (kind === 'p') SimsAudio.sfx('whoosh', .5);
   R.log.push([w, kind]); $('#nG').textContent = R.g; $('#nX').textContent = R.x; save(); renderTeams();
   R.cur = draw(); card(R.cur);
 }
 function end() {
-  clearInterval(timer); if (!R) return; R.run = false; setBtns(false); tone([392, 330, 262], .2, 'triangle');
+  clearInterval(timer); if (!R) return; R.run = false; setBtns(false); SimsAudio.sfx('timeup');
   $('#sumH').textContent = 'Time’s up, ' + S.names[S.turn] + '!';
   $('#sumP').innerHTML = `<b>${R.g}</b> word${R.g === 1 ? '' : 's'} guessed · ${R.x} taboo · ${R.log.filter(l => l[1] === 'p').length} passed`;
   $('#sumL').innerHTML = R.log.map(([w, k]) => `<span class="${k}">${esc(w)}</span>`).join('') || '<span class="p">No cards this turn</span>';
@@ -291,12 +291,12 @@ function winners() {
   const top = o.slice(0, 3), H = [150, 110, 80], ord = [1, 0, 2].filter(k => k < top.length);
   $('#podium').innerHTML = ord.map(k => `<div class="pod p${place[k]}" style="height:${H[k] + 60}px;animation-delay:${(2 - k) * .25}s"><span class="pl">${place[k]}</span><span class="pn">${esc(top[k].n)}</span><span class="pp">${top[k].p} pts</span></div>`).join('');
   $('#rest').innerHTML = o.slice(3).map((t, k) => `<p>${place[k + 3]}. ${esc(t.n)} · ${t.p} pts</p>`).join('');
-  show('sWin'); tone([523, 659, 784, 1047], .14);
+  show('sWin'); SimsAudio.sfx('fanfare');
 }
 $('#winBtn').onclick = winners; $('#win2Btn').onclick = winners;
 $('#homeBtn').onclick = () => { clearInterval(timer); if (R) R.run = false; show('sHome'); };
 $('#backBtn').onclick = () => show('sHome');
-$('#mute').onclick = e => { mute = !mute; e.target.setAttribute('aria-pressed', mute); e.target.textContent = 'Sound: ' + (mute ? 'off' : 'on'); };
+$('#mute').onclick = e => { mute = !mute; SimsAudio.muted = mute; e.target.setAttribute('aria-pressed', mute); e.target.textContent = 'Sound: ' + (mute ? 'off' : 'on'); };
 document.addEventListener('keydown', e => {
   if (e.target.matches('input,select')) return;
   if (screen === 'sPlay') {

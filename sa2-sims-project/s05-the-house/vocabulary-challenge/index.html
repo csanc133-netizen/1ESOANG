@@ -126,7 +126,7 @@ textarea{width:100%;min-height:160px;margin-top:10px;border:2px solid var(--ink)
  </header>
  <main class="card" id="stage" aria-live="polite"></main>
 </div>
-<script>
+<style>.sa-hear{display:inline-grid;place-items:center;width:34px;height:34px;min-width:34px;border-radius:50%;border:2px solid currentColor;background:#fff;color:inherit;cursor:pointer;vertical-align:middle;margin:0 0 0 6px;padding:0;line-height:1}.sa-hear svg{width:18px;height:18px}.sa-hear:hover{background:#0000000f}.sa-hear:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}</style><script src="../../audio/sims-audio.js"></script><script>var SPK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-say]');if(h){e.preventDefault();e.stopPropagation();SimsAudio.say(h.getAttribute('data-say'))}},true);</script><script>
 {
 const D={"scenes": [{"k": "house", "title": "My house", "where": null, "items": [["roof", ["roofs"], 50, 19], ["chimney", [], 49, 6.5], ["living room", ["lounge", "sitting room"], 29.5, 35], ["bedroom", [], 43.5, 37], ["bathroom", [], 62.5, 35], ["kitchen", [], 30, 62], ["dining room", [], 43.5, 62], ["stairs", ["staircase", "stair"], 61.5, 72], ["hall", ["hallway", "entrance hall"], 67.5, 56], ["garage", [], 87.5, 59], ["garden", ["yard", "backyard"], 7.5, 87]]}, {"k": "living", "title": "The living room", "where": "living room", "items": [["armchair", ["arm chair"], 13.5, 60], ["clock", ["wall clock"], 16, 22], ["ceiling fan", ["fan"], 50, 9], ["cushions", ["cushion", "pillow", "pillows"], 38.5, 55], ["sofa", ["couch", "settee"], 48.5, 70], ["shelf", ["shelves", "bookshelf"], 84, 26], ["computer", ["pc", "monitor", "screen"], 85, 42], ["desk", ["table"], 85, 68]]}, {"k": "kitchen", "title": "The kitchen", "where": "kitchen", "items": [["fridge", ["refrigerator", "fridge freezer"], 10, 50], ["extractor hood", ["cooker hood", "hood", "extractor fan", "extractor"], 32.5, 17], ["cooker", ["stove", "hob"], 32.5, 46], ["oven", [], 32.5, 66], ["window", [], 55, 23.5], ["microwave", ["microwave oven"], 73, 46], ["toaster", [], 89.5, 46], ["table", ["kitchen table"], 80, 72]]}, {"k": "bathroom", "title": "The bathroom", "where": "bathroom", "items": [["cabinet", ["bathroom cabinet", "cupboard"], 7.8, 23.5], ["mirror", [], 26, 21], ["tap", ["taps", "faucet"], 26.5, 41], ["sink", ["washbasin", "basin", "wash basin"], 25.6, 70], ["toilet", ["loo", "wc"], 45, 63], ["towel", [], 62.5, 45], ["shower", ["shower head"], 80, 12.5], ["bath", ["bathtub", "bath tub", "tub"], 87.5, 76]]}, {"k": "bedroom", "title": "The bedroom", "where": "bedroom", "items": [["bed", [], 16, 74], ["pillow", ["pillows", "cushion"], 14, 45], ["blanket", ["duvet", "quilt", "bedspread"], 7, 61], ["bedside table", ["nightstand", "night table", "bedside cabinet"], 30, 56], ["lamp", ["floor lamp", "standard lamp"], 34, 27], ["window", [], 48.8, 24], ["curtains", ["curtain"], 57.5, 38], ["picture", ["poster", "painting"], 68.8, 20], ["chair", [], 68.8, 52], ["wardrobe", ["closet"], 88.5, 40], ["rug", ["carpet", "mat"], 50, 84]]}, {"k": "dining", "title": "The dining room", "where": "dining room", "items": [["television", ["tv", "telly"], 12.5, 31], ["sideboard", ["cupboard", "cabinet", "tv stand", "tv unit"], 12.5, 56], ["picture", ["painting"], 49.6, 19], ["table", ["dining table"], 49, 52], ["chair", ["chairs"], 30, 64], ["plant", ["plant pot", "house plant", "houseplant"], 93.5, 22], ["fireplace", ["fire", "chimney"], 87, 57]]}, {"k": "garage", "title": "The garage", "where": "garage", "items": [["window", [], 8, 14.5], ["key", ["keys"], 18.8, 22], ["washing machine", ["washer"], 8.8, 58], ["broom", ["brush"], 24, 64], ["hammer", [], 37.5, 43], ["iron", [], 50.6, 38], ["workbench", ["work bench", "table", "bench"], 42.5, 63], ["bin", ["rubbish bin", "dustbin", "trash can", "bin", "litter bin", "wastebasket"], 62, 57], ["car", [], 83.5, 52]]}, {"k": "garden", "title": "The garden", "where": "garden", "items": [["tree", [], 15, 45], ["cloud", ["clouds"], 7.8, 10.5], ["sun", [], 50, 19], ["sunflowers", ["sunflower", "flowers", "flower"], 40, 63], ["mailbox", ["postbox", "letterbox", "mail box", "post box", "letter box"], 59.4, 57], ["swing", ["swings"], 85, 74], ["grass", ["lawn"], 50, 92]]}], "places": ["living room", "kitchen", "bathroom", "bedroom", "dining room", "garage", "garden", "hall"], "extra": ["stairs", "roof", "lamp", "mirror", "sofa", "fridge", "bath", "wardrobe", "desk", "oven", "shelf", "towel", "chair", "car", "tree", "clock", "sink", "rug", "window", "table", "picture", "cooker", "toilet", "bed", "iron", "key", "plant"]};
 const SC=D.scenes;
@@ -196,7 +196,7 @@ function sceneView(){
   }else{
    inner=`<input class="typ" id="t${j}" data-typ="${j}" value="${esc(a[j])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Number ${j+1}"${ch?' readonly':''}>`;
   }
-  if(ch&&!S.res[k].ok[j])inner+=`<span class="fix">✓ <b>${esc(it[0])}</b></span>`;
+  if(ch&&!S.res[k].ok[j])inner+=`<span class="fix">✓ <b>${esc(it[0])}</b></span>`;if(ch)inner+=`<button class="sa-hear" type="button" data-say="${esc(it[0])}" aria-label="Listen">${SPK}</button>`;
   return `<li class="${c}"><span class="num" aria-hidden="true">${j+1}</span><span class="sbody">${inner}</span></li>`}).join('')+`</ol>`;
  if(ch){
   const r=S.res[k];const max=s.items.length+(s.where?1:0);
@@ -261,8 +261,8 @@ stage.addEventListener('click',e=>{
  const act=b.dataset.act;
  if(act==='lvl'){S.lvl=Number(b.dataset.v)}
  else if(act==='begin'){if(!S.lvl||!S.name.trim())return;S.phase='scene';S.i=0}
- else if(act==='room'){S.room[S.i]=b.dataset.v}
- else if(act==='chip'){S.sel=S.sel===b.dataset.w?null:b.dataset.w}
+ else if(act==='room'){S.room[S.i]=b.dataset.v;SimsAudio.say(b.dataset.v)}
+ else if(act==='chip'){S.sel=S.sel===b.dataset.w?null:b.dataset.w;if(S.sel)SimsAudio.say(S.sel)}
  else if(act==='pin'||act==='slot'){
   const j=Number(b.dataset.j);
   if(S.lvl===2){const t=document.getElementById('t'+j);if(t)t.focus();return}
@@ -270,8 +270,8 @@ stage.addEventListener('click',e=>{
   if(act==='slot'&&S.ans[S.i][j]){S.ans[S.i][j]=''}
   else{const bank=document.getElementById('bank');if(bank){bank.querySelector('.chip')?.focus()}return}
  }
- else if(act==='check'){check()}
- else if(act==='next'){if(S.i<SC.length-1){S.i++}else{S.phase='end'}}
+ else if(act==='check'){check();const r=S.res[S.i],s=SC[S.i];SimsAudio.sfx(r.pts===s.items.length+(s.where?1:0)?'correct':'reveal')}
+ else if(act==='next'){if(S.i<SC.length-1){S.i++}else{S.phase='end';SimsAudio.sfx('fanfare')}}
  else if(act==='feel'){S.feel=b.dataset.v}
  else if(act==='again'||act==='lvl2'){const n=S.name,l=act==='lvl2'?2:S.lvl;S=fresh();S.name=n;S.lvl=l;S.phase='scene'}
  else if(act==='copy'){

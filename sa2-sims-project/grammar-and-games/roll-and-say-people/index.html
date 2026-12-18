@@ -135,7 +135,7 @@ button { cursor: pointer }
   <footer class="legend"><b style="color:var(--ink)">Colour key</b><span><i style="background:var(--voc-bg);border-color:var(--voc)"></i>Vocabulary: describe the person</span><span><i style="background:var(--ink);border-color:var(--ink)"></i>Black dice: column</span><span><i style="background:var(--surface);border-color:var(--ink)"></i>White dice: row</span></footer>
 </div>
 
-<script>
+<style>.sa-hear{display:inline-grid;place-items:center;width:34px;height:34px;min-width:34px;border-radius:50%;border:2px solid currentColor;background:#fff;color:inherit;cursor:pointer;vertical-align:middle;margin:0 0 0 6px;padding:0;line-height:1}.sa-hear svg{width:18px;height:18px}.sa-hear:hover{background:#0000000f}.sa-hear:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}</style><script src="../../audio/sims-audio.js"></script><script>var SPK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-say]');if(h){e.preventDefault();e.stopPropagation();SimsAudio.say(h.getAttribute('data-say'))}},true);</script><script>
 /* ---------- the 36 people (original drawings made from these descriptions) ---------- */
 // len: long|short|none · type: straight|wavy|curly|spiky · col: hair colour · hat: cap|hat|woolly|band|scarf
 const SKIN = ['#f6d6bd', '#ecbd96', '#d39a6a', '#a8704a', '#74472c'];
@@ -396,6 +396,7 @@ function stage() {
         if (chosen && o[2]) { pts++; el.classList.add('right'); el.querySelector('.mk').textContent = '✓ true'; }
         else if (chosen) { el.classList.add('wrong'); el.querySelector('.mk').textContent = '✗ not true'; wrong.push(sentence(p, o[1])); }
         else if (o[2]) { el.classList.add('missed'); el.querySelector('.mk').textContent = 'true'; }
+        el.insertAdjacentHTML('beforeend', `<button class="sa-hear" type="button" data-say="${esc(sentence(p, o[1]))}" aria-label="Listen">${SPK}</button>`);
       });
       finishTurn(i, pts, wrong);
     });
@@ -407,13 +408,14 @@ function stage() {
       <p style="margin:0;font-weight:700">How many true sentences?</p>
       <div class="pts">${[0, 1, 2, 3].map(k => `<button data-p="${k}" aria-label="${k} true sentences">${k}</button>`).join('')}</div>
       <button class="btn ghost" id="ideas" type="button">Show ideas</button><div id="idbox"></div></div>`;
-    $('#ideas').addEventListener('click', () => { $('#idbox').innerHTML = `<ul class="ideas">${facts(p).map(f => `<li>${esc(sentence(p, f[1]))}</li>`).join('')}</ul>`; });
+    $('#ideas').addEventListener('click', () => { $('#idbox').innerHTML = `<ul class="ideas">${facts(p).map(f => `<li>${esc(sentence(p, f[1]))} <button class="sa-hear" type="button" data-say="${esc(sentence(p, f[1]))}" aria-label="Listen">${SPK}</button></li>`).join('')}</ul>`; });
     st.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => finishTurn(i, +b.dataset.p, [])));
   }
 }
 
 function finishTurn(i, pts, wrong) {
   const pl = G.ps[G.cur], p = P[i];
+  SimsAudio.sfx(pts === 3 ? 'correct' : pts ? 'reveal' : 'wrong', .55);
   pl.pts += pts; pl.turns.push({ who: p.n, pts, wrong });
   if (!G.seen.includes(i)) G.seen.push(i);
   const last = G.ps.every(q => q.turns.length >= G.rounds);
@@ -437,7 +439,7 @@ async function roll() {
   for (let k = 0; k < 6 && G.seen.includes((r - 1) * 6 + (c - 1)) && G.seen.length < 30; k++) { c = 1 + Math.floor(Math.random() * 6); r = 1 + Math.floor(Math.random() * 6); }
   if (!reduce) {
     $('#d1').classList.add('rolling'); $('#d2').classList.add('rolling');
-    for (let k = 0; k < 7; k++) { $('#d1').innerHTML = miniDie(1 + Math.floor(Math.random() * 6), 'col'); $('#d2').innerHTML = miniDie(1 + Math.floor(Math.random() * 6), 'row'); await wait(60); }
+    for (let k = 0; k < 7; k++) { $('#d1').innerHTML = miniDie(1 + Math.floor(Math.random() * 6), 'col'); $('#d2').innerHTML = miniDie(1 + Math.floor(Math.random() * 6), 'row'); SimsAudio.sfx('tick', .3); await wait(60); }
     $('#d1').classList.remove('rolling'); $('#d2').classList.remove('rolling');
   }
   $('#d1').innerHTML = miniDie(c, 'col'); $('#d2').innerHTML = miniDie(r, 'row');
@@ -459,6 +461,7 @@ async function roll() {
 }
 
 function over() {
+  SimsAudio.sfx('fanfare');
   const ranked = G.ps.map((q, k) => ({ q, k })).sort((a, b) => b.q.pts - a.q.pts);
   const top = ranked[0], tie = ranked.length > 1 && ranked[1].q.pts === top.q.pts;
   $('#stage').innerHTML = `<div class="card win">${tie ? '' : tokHTML(top.q, top.k)}<div class="big">${G.ps.length === 1 ? `${top.q.pts} points!` : tie ? 'It’s a draw!' : esc(top.q.name) + ' wins!'}</div>
